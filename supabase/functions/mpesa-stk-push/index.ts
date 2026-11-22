@@ -113,12 +113,10 @@ Deno.serve(async (req) => {
           status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         })
       }
-      // Boost prices differ per provider type, so the type must match the listing.
-      const seg = listing.segment
-      const fits = seg === 'service' ? role === 'service_provider'
-        : seg === 'short_stay' ? role === 'host'
-        : seg === 'corporate' ? ['landlord', 'agency', 'host'].includes(role)
-        : role === 'landlord' || role === 'agency'
+      // Service listings use service boost prices; homes (any segment, posted by a
+      // landlord, agency or host) use that provider's home boost prices.
+      const isService = listing.segment === 'service'
+      const fits = isService ? role === 'service_provider' : role !== 'service_provider'
       if (!fits) return bad('This boost does not match your listing type')
     }
 
