@@ -73,16 +73,20 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { setLoading(false); return; }
-      const { data } = await supabase
+      const base = supabase
         .from("listings")
         .select("id, title, view_count, status")
         .eq("owner_id", user.id)
         .eq("status", "active")
         .order("created_at", { ascending: false });
+      // Service boosts are for services; home boosts are for any home type.
+      const isServiceRole = role === "serviceprovider" || role === "service_provider";
+      const query = isServiceRole ? base.eq("segment", "service") : base.neq("segment", "service");
+      const { data } = await query;
       setMyListings((data ?? []).map((l) => ({ id: l.id, title: l.title, views: l.view_count, status: l.status })));
       setLoading(false);
     })();
-  }, []);
+  }, [role]);
 
   if (showPayment && selectedListing) {
     return (
