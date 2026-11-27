@@ -19,7 +19,7 @@
 ## Legal content
 - Translate app-owned display copy through the shared language store and catalog at render time; preserve canonical stored values and user-authored content so switching languages never changes account or listing data.
 - Use shared LegalContent for signup, Settings and public policy pages to prevent conflicting disclosures.
-- Public /privacy, /terms and /delete-account pages bypass onboarding and the desktop blocker so store reviewers and former users can access them without an account.
+- Public /privacy, /terms and /delete-account pages bypass onboarding and the app shell so store reviewers and former users can access them without an account.
 - Deletion requests currently use the existing support email; do not present email initiation as completed account deletion or store-compliant automated deletion.
 
 ## Services
@@ -34,3 +34,6 @@
 ## Fair availability
 - Booking conflicts (taken homes, overlapping stay nights, full service slots, request expiry) are enforced by the bookings and listings triggers, and auto-closed requests carry a close reason; the app's shared availability module only mirrors these rules for display, because local state can't stop two tenants getting the same slot.
 - Provider inboxes read requests through the incoming-requests database function, so providers see only a tenant's first name, never the full profile.
+
+## Desktop layout
+- Desktop mode (width >768px and user agent without "despia") wraps the same Index screens in DesktopShell/DesktopFrame; mobile and Despia render untouched, because the Despia build must stay identical. DesktopFrame's transform keeps screens' fixed headers and sheets inside the content column.

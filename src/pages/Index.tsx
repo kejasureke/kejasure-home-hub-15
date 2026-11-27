@@ -1,6 +1,8 @@
 import { translate, useLanguage } from "@/lib/language";
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense, type ReactNode } from "react";
 import BottomNav from "@/components/BottomNav";
+import DesktopShell from "@/components/desktop/DesktopShell";
+import { useDesktopMode } from "@/lib/desktopMode";
 import HomeFeed from "@/components/HomeFeed";
 import ChatList, { fetchConversations } from "@/components/ChatList";
 import { useParams } from "react-router-dom";
@@ -51,6 +53,7 @@ import { setAppBadgeCount } from "@/lib/despia";
 const Index = () => {
   useLanguage();
   const [activeTab, setActiveTab] = useState("home");
+  const isDesktop = useDesktopMode();
   const [showChat, setShowChat] = useState(false);
   const [chatContact, setChatContact] = useState<ChatContact | null>(null);
   const { favoriteIds, toggleFavorite, isFavorite } = useFavorites();
@@ -187,8 +190,21 @@ const Index = () => {
   useHardwareBack(showChat, () => setShowChat(false));
   useHardwareBack(!selectedProperty && !showChat && activeTab !== "home", () => changeTab("home"));
 
+  const wrapDesktop = (content: ReactNode) =>
+    isDesktop ? (
+      <DesktopShell
+        activeTab={activeTab}
+        chatBadge={chatBadge}
+        profileBadge={profileBadge}
+        showDashboard={!isTenant}
+        onTabChange={(tab) => { setSelectedProperty(null); setShowChat(false); changeTab(tab); }}
+      >
+        {content}
+      </DesktopShell>
+    ) : content;
+
   if (selectedProperty) {
-    return (
+    return wrapDesktop(
       <Suspense fallback={<ScreenFallback />}>
         <ListingDetail
           property={selectedProperty}
@@ -202,7 +218,7 @@ const Index = () => {
   }
 
   if (showChat && chatContact) {
-    return (
+    return wrapDesktop(
       <Suspense fallback={<ScreenFallback />}>
         <ChatScreen
           onBack={() => setShowChat(false)}
@@ -237,8 +253,8 @@ const Index = () => {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-background max-w-lg mx-auto relative">
+  return wrapDesktop(
+    <div className={isDesktop ? "min-h-full bg-background relative" : "min-h-screen bg-background max-w-lg mx-auto relative"}>
       {/* In-app notification toast */}
       {toast && (
         <NotificationToast
@@ -317,13 +333,13 @@ const Index = () => {
       </Suspense>
       </div>
 
-      <BottomNav
+      {!isDesktop && <BottomNav
         activeTab={activeTab}
         chatBadge={chatBadge}
         profileBadge={profileBadge}
         showDashboard={!isTenant}
         onTabChange={changeTab}
-      />
+      />}
     </div>
   );
 };

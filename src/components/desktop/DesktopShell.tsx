@@ -1,0 +1,70 @@
+import type { ReactNode } from "react";
+import { Home, Search, MessageCircle, User, Heart, LayoutDashboard } from "lucide-react";
+import { translate, useLanguage } from "@/lib/language";
+import logoIcon from "@/assets/logo-icon-green.png";
+import DesktopFrame from "./DesktopFrame";
+
+interface Props {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  chatBadge?: number;
+  profileBadge?: number;
+  showDashboard?: boolean;
+  children: ReactNode;
+}
+
+const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, showDashboard = false, children }: Props) => {
+  useLanguage();
+  const tabs = [
+    { id: "home", icon: Home, label: "Home" },
+    ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Dashboard" }] : []),
+    { id: "search", icon: Search, label: "Search" },
+    { id: "favorites", icon: Heart, label: "Saved" },
+    { id: "chats", icon: MessageCircle, label: "Chats" },
+    { id: "profile", icon: User, label: "Profile" },
+  ];
+  const badge = (id: string) => (id === "chats" ? chatBadge : id === "profile" ? profileBadge : 0);
+
+  return (
+    <div className="flex h-screen bg-muted/30">
+      <aside className="w-64 shrink-0 border-r border-border bg-card flex flex-col">
+        <div className="flex items-center gap-3 px-6 py-6">
+          <img src={logoIcon} alt="" className="w-9 h-9 object-contain" />
+          <div>
+            <p className="font-bold text-foreground leading-tight">KejaSure</p>
+            <p className="text-[11px] text-muted-foreground">Pata Keja, Be Sure.</p>
+          </div>
+        </div>
+        <nav className="flex-1 px-3 space-y-1">
+          {tabs.map((t) => {
+            const active = activeTab === t.id;
+            const b = badge(t.id);
+            return (
+              <button
+                key={t.id}
+                onClick={() => onTabChange(t.id)}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <t.icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />
+                <span className="flex-1 text-left">{translate(t.label)}</span>
+                {b > 0 && (
+                  <span className="min-w-[20px] h-5 rounded-full bg-accent text-accent-foreground text-[11px] font-bold flex items-center justify-center px-1.5">
+                    {b > 99 ? "99+" : b}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+        <p className="px-6 py-5 text-[11px] text-muted-foreground">Kenya's Trusted Rental Marketplace</p>
+      </aside>
+      <main className="flex-1 min-w-0 flex justify-center">
+        <DesktopFrame className="w-full max-w-3xl bg-background border-x border-border">{children}</DesktopFrame>
+      </main>
+    </div>
+  );
+};
+
+export default DesktopShell;

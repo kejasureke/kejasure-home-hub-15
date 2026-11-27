@@ -5,7 +5,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import SplashScreen from "@/components/SplashScreen";
-import DesktopBlocker from "@/components/DesktopBlocker";
+import DesktopFrame from "@/components/desktop/DesktopFrame";
+import { useDesktopMode } from "@/lib/desktopMode";
 import OfflineBanner from "@/components/OfflineBanner";
 import NativeGestures from "@/components/NativeGestures";
 import LegalPage from "@/pages/LegalPage";
@@ -13,27 +14,14 @@ import type { LegalDocument } from "@/components/LegalContent";
 import OnboardingFlow, { isOnboarded } from "@/components/onboarding/OnboardingFlow";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import { useEffect } from "react";
 
 const queryClient = new QueryClient();
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  return isMobile;
-};
 
 const App = () => {
   const [showSplash, setShowSplash] = useState(true);
   const [onboarded, setOnboarded] = useState(() => isOnboarded());
   const handleSplashComplete = useCallback(() => setShowSplash(false), []);
-  const isMobile = useIsMobile();
+  const isDesktop = useDesktopMode();
 
   // Policies must be accessible without signup, splash or a phone-sized browser.
   const publicDocuments: Record<string, LegalDocument> = {
@@ -41,10 +29,6 @@ const App = () => {
   };
   const publicDocument = publicDocuments[window.location.pathname.replace(/\/$/, "")];
   if (publicDocument) return <LegalPage document={publicDocument} />;
-
-  if (!isMobile) {
-    return <DesktopBlocker />;
-  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -54,9 +38,15 @@ const App = () => {
         <OfflineBanner />
         <NativeGestures />
         {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
-        {!showSplash && !onboarded && (
+        {!showSplash && !onboarded && (isDesktop ? (
+          <div className="flex justify-center bg-muted/30">
+            <DesktopFrame className="w-full max-w-xl bg-background border-x border-border">
+              <OnboardingFlow onComplete={() => setOnboarded(true)} />
+            </DesktopFrame>
+          </div>
+        ) : (
           <OnboardingFlow onComplete={() => setOnboarded(true)} />
-        )}
+        ))}
         {onboarded && (
           <BrowserRouter>
             <Routes>
