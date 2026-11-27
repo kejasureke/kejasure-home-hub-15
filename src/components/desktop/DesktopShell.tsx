@@ -26,8 +26,8 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
   const badge = (id: string) => (id === "chats" ? chatBadge : id === "profile" ? profileBadge : 0);
 
   return (
-    <div className="flex h-screen bg-muted/30">
-      <aside className="w-64 shrink-0 border-r border-border bg-card flex flex-col">
+    <div className="flex h-screen bg-background">
+      <aside className="w-64 shrink-0 bg-background flex flex-col">
         <div className="flex items-center gap-3 px-6 py-6">
           <img src={logoIcon} alt="" className="w-9 h-9 object-contain" />
           <div>
@@ -61,7 +61,7 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
         <p className="px-6 py-5 text-[11px] text-muted-foreground">Kenya's Trusted Rental Marketplace</p>
       </aside>
       <main className="flex-1 min-w-0 flex justify-center">
-        <DesktopFrame className="w-full max-w-3xl bg-background border-x border-border">{children}</DesktopFrame>
+        <DesktopFrame className="w-full max-w-3xl bg-background">{children}</DesktopFrame>
       </main>
     </div>
   );

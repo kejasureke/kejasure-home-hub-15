@@ -39,8 +39,8 @@ const App = () => {
         <NativeGestures />
         {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
         {!showSplash && !onboarded && (isDesktop ? (
-          <div className="flex justify-center bg-muted/30">
-            <DesktopFrame className="w-full max-w-xl bg-background border-x border-border">
+          <div className="flex justify-center bg-background">
+            <DesktopFrame className="w-full max-w-xl bg-background">
               <OnboardingFlow onComplete={() => setOnboarded(true)} />
             </DesktopFrame>
           </div>
