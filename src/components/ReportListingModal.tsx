@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 import {
   AlertTriangle, Flag, ShieldAlert, Camera, Send, CheckCircle2, X,
   ImageOff, MapPinOff, DollarSign, UserX, FileWarning
@@ -8,7 +10,24 @@ interface ReportListingModalProps {
   listingTitle: string;
   listingId: string;
   onClose: () => void;
+  /** listing = the property/service itself; person = the landlord, host or provider behind it */
+  kind?: "listing" | "service" | "person";
 }
+
+const personReasons = [
+  { id: "scam", icon: ShieldAlert, label: "Scam / asked for money", desc: "Asked for payment outside the app" },
+  { id: "impersonation", icon: UserX, label: "Fake identity", desc: "Not who they claim to be" },
+  { id: "abuse", icon: AlertTriangle, label: "Harassment or abuse", desc: "Rude, threatening or unsafe behaviour" },
+  { id: "no-show", icon: MapPinOff, label: "No-show / unreliable", desc: "Didn't turn up or kept cancelling" },
+  { id: "other", icon: FileWarning, label: "Other problem", desc: "Something else is wrong" },
+];
+const serviceReasons = [
+  { id: "fake", icon: ImageOff, label: "Fake service / photos", desc: "Work shown isn't theirs" },
+  { id: "scam", icon: ShieldAlert, label: "Scam / fraud attempt", desc: "Asking for payment upfront or outside the app" },
+  { id: "wrong-price", icon: DollarSign, label: "Misleading price", desc: "Charged more than advertised" },
+  { id: "other", icon: FileWarning, label: "Other violation", desc: "Something else is wrong" },
+];
+const isUuid = (v: string) => /^[0-9a-f-]{36}$/i.test(v);
 
 const reportReasons = [
   { id: "fake", icon: ImageOff, label: "Fake listing / photos", desc: "Photos don't match the actual property" },
@@ -21,13 +40,37 @@ const reportReasons = [
 
 type ReportStep = "reason" | "details" | "submitted";
 
-const ReportListingModal = ({ listingTitle, listingId, onClose }: ReportListingModalProps) => {
+const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing" }: ReportListingModalProps) => {
+  const reasons = kind === "person" ? personReasons : kind === "service" ? serviceReasons : reportReasons;
+  const heading = kind === "person" ? "Report User" : kind === "service" ? "Report Service" : "Report Listing";
+  const noun = kind === "person" ? "this person" : kind === "service" ? "this service" : "this listing";
+  const [sending, setSending] = useState(false);
   const [step, setStep] = useState<ReportStep>("reason");
   const [selectedReason, setSelectedReason] = useState<string | null>(null);
   const [details, setDetails] = useState("");
   const [hasScreenshot, setHasScreenshot] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (sending || !selectedReason) return;
+    // Sample listings have no real record to report against.
+    if (isUuid(listingId)) {
+      setSending(true);
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) { setSending(false); toast({ title: "Please sign in to report", variant: "destructive" }); return; }
+      let targetType: "listing" | "user" = "listing";
+      let targetId = listingId;
+      if (kind === "person") {
+        const { data: l } = await supabase.from("listings").select("owner_id").eq("id", listingId).maybeSingle();
+        if (l?.owner_id) { targetType = "user"; targetId = l.owner_id; }
+      }
+      const { error } = await supabase.from("reports").insert({
+        reporter_id: auth.user.id, target_type: targetType, target_id: targetId,
+        reason: kind === "person" && targetType === "listing" ? `person:${selectedReason}` : selectedReason,
+        notes: details.trim().slice(0, 1000) || null,
+      });
+      setSending(false);
+      if (error) { toast({ title: "Couldn't send report", description: "Check your connection and try again.", variant: "destructive" }); return; }
+    }
     setStep("submitted");
   };
 
@@ -47,13 +90,13 @@ const ReportListingModal = ({ listingTitle, listingId, onClose }: ReportListingM
             <div className="w-full bg-secondary/50 rounded-xl p-3 mb-4 text-left">
               <p className="text-[10px] text-muted-foreground mb-1">Report ID</p>
               <p className="text-xs font-bold text-foreground">RPT-{Math.random().toString(36).substring(2, 8).toUpperCase()}</p>
-              <p className="text-[10px] text-muted-foreground mt-2">Listing</p>
+              <p className="text-[10px] text-muted-foreground mt-2">{kind === "person" ? "User" : kind === "service" ? "Service" : "Listing"}</p>
               <p className="text-xs font-semibold text-foreground">{listingTitle}</p>
             </div>
             <div className="flex items-center gap-2 p-2.5 rounded-xl bg-trust/5 border border-trust/15 w-full mb-4">
               <ShieldAlert className="w-4 h-4 text-trust shrink-0" />
               <p className="text-[11px] text-muted-foreground">
-                If this listing is confirmed fraudulent, it will be <span className="font-semibold text-trust">removed immediately</span> and the poster warned.
+                If this is confirmed fraudulent, it will be <span className="font-semibold text-trust">removed immediately</span> and the poster warned.
               </p>
             </div>
             <button
@@ -82,16 +125,16 @@ const ReportListingModal = ({ listingTitle, listingId, onClose }: ReportListingM
             <Flag className="w-5 h-5 text-destructive" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-foreground">Report Listing</h3>
+            <h3 className="text-base font-bold text-foreground">{heading}</h3>
             <p className="text-[11px] text-muted-foreground truncate max-w-[250px]">{listingTitle}</p>
           </div>
         </div>
 
         {step === "reason" && (
           <>
-            <p className="text-xs text-muted-foreground mb-3">What's wrong with this listing?</p>
+            <p className="text-xs text-muted-foreground mb-3">What's wrong with {noun}?</p>
             <div className="space-y-2 mb-4">
-              {reportReasons.map((r) => (
+              {reasons.map((r) => (
                 <button
                   key={r.id}
                   onClick={() => setSelectedReason(r.id)}
@@ -133,7 +176,7 @@ const ReportListingModal = ({ listingTitle, listingId, onClose }: ReportListingM
               <textarea
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="Describe what's wrong with this listing..."
+                placeholder="Describe what happened..."
                 className="w-full h-24 p-3 rounded-xl bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-destructive/20 resize-none"
                 maxLength={500}
               />

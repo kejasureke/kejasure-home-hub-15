@@ -1,4 +1,5 @@
-import { Star, Clock, MapPin, Lock, Calendar, ChevronDown, ChevronUp, Image, ArrowLeftRight } from "lucide-react";
+import { Star, Clock, MapPin, Lock, Calendar, ChevronDown, ChevronUp, Image, ArrowLeftRight, Flag } from "lucide-react";
+import ReportListingModal from "./ReportListingModal";
 import { useState } from "react";
 import type { ServiceProvider } from "@/data/mockData";
 import { OTHER_SUBSERVICES } from "@/data/serviceCategories";
@@ -18,6 +19,7 @@ const ServiceCard = ({ provider }: ServiceCardProps) => {
   useLanguage();
   const { hasActivePlan, loading: planLoading } = usePaidAccess();
   const [showBooking, setShowBooking] = useState(false);
+  const [report, setReport] = useState<null | "service" | "person">(null);
   const requestCopy = serviceRequestCopy(provider);
   const [showReviews, setShowReviews] = useState(false);
   const [showPortfolio, setShowPortfolio] = useState(false);
@@ -209,9 +211,18 @@ const ServiceCard = ({ provider }: ServiceCardProps) => {
                 <Lock className="w-3 h-3 shrink-0" />{unlockLine(requestCopy)}
               </p>
             </div>}
+            <div className="flex items-center justify-center gap-4 mt-2">
+              <button onClick={() => setReport("service")} className="flex items-center gap-1 text-[10px] text-destructive/70 hover:text-destructive">
+                <Flag className="w-3 h-3" />{translate("Report service")}
+              </button>
+              <button onClick={() => setReport("person")} className="flex items-center gap-1 text-[10px] text-destructive/70 hover:text-destructive">
+                <Flag className="w-3 h-3" />{translate("Report provider")}
+              </button>
+            </div>
           </div>
         </div>
       </div>
+      {report && <ReportListingModal kind={report} listingTitle={provider.name} listingId={String(provider.id)} onClose={() => setReport(null)} />}
 
       {showBooking && (
         <ServiceBookingModal

@@ -44,6 +44,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
   const [bookingNote, setBookingNote] = useState("");
   const [showShare, setShowShare] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [showReportPerson, setShowReportPerson] = useState(false);
   const [showReviews, setShowReviews] = useState(false);
   const [showMoveIn, setShowMoveIn] = useState(false);
   const [showVideoTour, setShowVideoTour] = useState(false);
@@ -479,6 +480,12 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
         >
           <Flag className="w-3.5 h-3.5" />
           {translate("Report this listing")} </button>
+        <button
+          onClick={() => setShowReportPerson(true)}
+          className="flex items-center gap-2 text-xs text-destructive/70 py-2 hover:text-destructive transition-colors"
+        >
+          <Flag className="w-3.5 h-3.5" />
+          {translate("Report this landlord / host")} </button>
       </div>
 
       {/* Report nudge (unverified listings) */}
@@ -547,6 +554,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
 
       {showShare && <ShareListingSheet property={property} onClose={() => setShowShare(false)} />}
       {showReport && <ReportListingModal listingTitle={property.title} listingId={property.id} onClose={() => setShowReport(false)} />}
+      {showReportPerson && <ReportListingModal kind="person" listingTitle={property.title} listingId={property.id} onClose={() => setShowReportPerson(false)} />}
       {showReviews && <ReviewRatingFlow onClose={() => setShowReviews(false)} targetName={translate("Landlord")} targetType="landlord" listingTitle={property.title} />}
       {showMoveIn && <MoveInChecklist property={property} onBack={() => setShowMoveIn(false)} />}
       {showVideoTour && property.videoTour && (
