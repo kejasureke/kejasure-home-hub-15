@@ -43,7 +43,7 @@
 - All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.
 
 ## Desktop linking
-- Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers check every minute and sign out when unlinked.
+- Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers check every 5s and on focus and sign out when unlinked.
 
 ## Moderation
 - Blocks live in user_blocks; message and booking triggers reject blocked pairs both ways, and the app only hides blocked owners' listings, because client filtering alone can't stop contact.

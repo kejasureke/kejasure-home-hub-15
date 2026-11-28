@@ -41,8 +41,10 @@ const App = () => {
       if (data && !data.active) void unlinkThisComputer();
     };
     void check();
-    const t = setInterval(check, 60000);
-    return () => clearInterval(t);
+    const t = setInterval(check, 5000);
+    const onFocus = () => { void check(); };
+    window.addEventListener("focus", onFocus);
+    return () => { clearInterval(t); window.removeEventListener("focus", onFocus); };
   }, [isDesktop, onboarded]);
 
   // Policies must be accessible without signup, splash or a phone-sized browser.
