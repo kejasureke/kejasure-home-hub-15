@@ -1,4 +1,5 @@
 import { haptic, isDespia } from "@/lib/despia";
+import { computeDesktopMode } from "@/lib/desktopMode";
 import { useState, useEffect, useRef } from "react";
 import {
   Phone, CheckCircle2, XCircle, Clock, Receipt, RefreshCw, Zap,
@@ -477,11 +478,12 @@ const MpesaPaymentFlow = ({
   );
 };
 
-// Inside the store apps (Despia), no M-Pesa purchase of digital features is offered,
+// Inside the store apps (Despia) and on desktop, no M-Pesa purchase of digital features is offered,
 // to follow App Store / Google Play payment rules. No outside link or price is shown.
 const StoreSafePaymentFlow = (props: MpesaPaymentFlowProps) => {
-  useHardwareBack(isDespia(), props.onClose);
-  if (!isDespia()) return <MpesaPaymentFlow {...props} />;
+  const blocked = isDespia() || computeDesktopMode(window.innerWidth, navigator.userAgent);
+  useHardwareBack(blocked, props.onClose);
+  if (!blocked) return <MpesaPaymentFlow {...props} />;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/50 backdrop-blur-sm" onClick={props.onClose}>
       <div className="w-[90%] max-w-sm bg-card rounded-3xl p-6 animate-scale-in text-center" onClick={(e) => e.stopPropagation()}>

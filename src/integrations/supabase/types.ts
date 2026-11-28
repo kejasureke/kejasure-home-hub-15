@@ -229,6 +229,45 @@ export type Database = {
           },
         ]
       }
+      device_links: {
+        Row: {
+          approved_at: string | null
+          created_at: string
+          device_name: string
+          expires_at: string
+          id: string
+          last_seen_at: string | null
+          poll_hash: string
+          scan_hash: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          created_at?: string
+          device_name?: string
+          expires_at?: string
+          id?: string
+          last_seen_at?: string | null
+          poll_hash: string
+          scan_hash: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          created_at?: string
+          device_name?: string
+          expires_at?: string
+          id?: string
+          last_seen_at?: string | null
+          poll_hash?: string
+          scan_hash?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       disputes: {
         Row: {
           booking_id: string

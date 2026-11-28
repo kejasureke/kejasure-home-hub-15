@@ -42,6 +42,10 @@
 - [ ] Tell the user which Tauri setup they have and the exact fix — blocked: they uploaded tsconfig.json, need src-tauri/tauri.conf.json.
 - [x] Click through every desktop screen (listing detail, chat, dashboards) at 1280x900 and 1000x700 — all open, no phone-only message.
 
-# Store payments for boosts
+# Store payments (subscriptions + boosts)
+- [x] M-Pesa purchase hidden in phone app and desktop
+- [x] Desktop QR linking from phone (Settings → Linked computers)
+- [ ] Waiting on user: also create subscription products in the stores
+- [ ] Waiting on user: enable camera permission in Despia build for QR scanning
 - [ ] Waiting on user: create boost products in App Store Connect, Google Play and RevenueCat (12 consumables: boost_<silver|gold|hotdeal>_<landlord|agency|host|service>)
 - [ ] Then: boosts in the Despia app pay via in-app purchase; backend verifies the purchase before activating; web/desktop keep M-Pesa

@@ -10,6 +10,9 @@ import ShareKejaSureSheet from "@/components/ShareKejaSureSheet";
 import { Button } from "@/components/ui/button";
 import { useLowData } from "@/lib/houseHunting";
 import { Switch } from "@/components/ui/switch";
+import LinkedDevicesScreen from "@/components/LinkedDevicesScreen";
+import { useDesktopMode } from "@/lib/desktopMode";
+import { unlinkThisComputer } from "@/lib/deviceLink";
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -34,6 +37,8 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
     try { return localStorage.getItem(BIOMETRIC_KEY) === "true"; } catch { return false; }
   });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showLinked, setShowLinked] = useState(false);
+  const isDesktop = useDesktopMode();
   const [legalDocument, setLegalDocument] = useState<LegalDocument | null>(null);
   const [showVisibility, setShowVisibility] = useState(false);
   const [visibility, setVisibility] = useState<"everyone" | "verified" | "private">("everyone");
@@ -274,6 +279,18 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
         </Section>
 
         <Section title={translate("Account")}>
+          {isDesktop ? (
+            <button onClick={() => void unlinkThisComputer()} className="w-full flex items-center gap-3 p-4">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-primary" /></div>
+              <div className="flex-1 text-left"><p className="text-sm font-semibold">Log out of this computer</p><p className="text-[11px] text-muted-foreground">Scan the code again with your phone to come back</p></div>
+            </button>
+          ) : (
+            <button onClick={() => setShowLinked(true)} className="w-full flex items-center gap-3 p-4">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-primary" /></div>
+              <div className="flex-1 text-left"><p className="text-sm font-semibold">Linked computers</p><p className="text-[11px] text-muted-foreground">Use KejaSure on your Mac or Windows PC</p></div>
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
+            </button>
+          )}
           <button
             onClick={() => setShowDeleteConfirm(true)}
             className="w-full flex items-center gap-3 p-4 text-destructive"
@@ -302,6 +319,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
 
       {showShareSheet && <ShareKejaSureSheet onClose={() => setShowShareSheet(false)} />}
 
+      {showLinked && <LinkedDevicesScreen onBack={() => setShowLinked(false)} />}
       {/* Delete Confirmation */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/40 backdrop-blur-sm" onClick={() => setShowDeleteConfirm(false)}>

@@ -39,4 +39,7 @@
 - Desktop mode (width >768px and user agent without "despia") wraps the same Index screens in DesktopShell/DesktopFrame; mobile and Despia render untouched, because the Despia build must stay identical. DesktopFrame's transform keeps screens' fixed headers and sheets inside the content column.
 
 ## Store payments
-- MpesaPaymentFlow shows no M-Pesa purchase inside Despia (no outside link or price), because Apple/Google reject in-app non-store payments for digital features; web and desktop keep M-Pesa until store purchases are wired.
+- All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.
+
+## Desktop linking
+- Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers check every minute and sign out when unlinked.

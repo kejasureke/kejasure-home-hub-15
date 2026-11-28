@@ -1,11 +1,10 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import SplashScreen from "@/components/SplashScreen";
-import DesktopFrame from "@/components/desktop/DesktopFrame";
 import { useDesktopMode } from "@/lib/desktopMode";
 import OfflineBanner from "@/components/OfflineBanner";
 import NativeGestures from "@/components/NativeGestures";
@@ -13,6 +12,8 @@ import LegalPage from "@/pages/LegalPage";
 import type { LegalDocument } from "@/components/LegalContent";
 import OnboardingFlow, { isOnboarded } from "@/components/onboarding/OnboardingFlow";
 import Index from "./pages/Index.tsx";
+import DesktopLinkScreen from "@/components/desktop/DesktopLinkScreen";
+import { loadLink, deviceLink, unlinkThisComputer } from "@/lib/deviceLink";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,20 @@ const App = () => {
   const [onboarded, setOnboarded] = useState(() => isOnboarded());
   const handleSplashComplete = useCallback(() => setShowSplash(false), []);
   const isDesktop = useDesktopMode();
+
+  // A linked computer signs itself out once the phone unlinks it.
+  useEffect(() => {
+    if (!isDesktop || !onboarded) return;
+    const check = async () => {
+      const l = loadLink();
+      if (!l) { void unlinkThisComputer(); return; }
+      const { data } = await deviceLink<{ active: boolean }>({ action: "check", id: l.id, poll: l.poll });
+      if (data && !data.active) void unlinkThisComputer();
+    };
+    void check();
+    const t = setInterval(check, 60000);
+    return () => clearInterval(t);
+  }, [isDesktop, onboarded]);
 
   // Policies must be accessible without signup, splash or a phone-sized browser.
   const publicDocuments: Record<string, LegalDocument> = {
@@ -39,11 +54,7 @@ const App = () => {
         <NativeGestures />
         {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
         {!showSplash && !onboarded && (isDesktop ? (
-          <div className="flex justify-center bg-background">
-            <DesktopFrame className="w-full max-w-xl bg-background">
-              <OnboardingFlow onComplete={() => setOnboarded(true)} />
-            </DesktopFrame>
-          </div>
+          <DesktopLinkScreen onLinked={() => setOnboarded(true)} />
         ) : (
           <OnboardingFlow onComplete={() => setOnboarded(true)} />
         ))}
