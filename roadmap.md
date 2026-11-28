@@ -35,3 +35,9 @@
 - [x] Services: busy status, jobs-at-once, full time slots
 - [x] Fair turns ordering + request expiry (services 2h, homes 24h)
 - [x] Real provider request inbox (accept/decline) in every dashboard
+
+# Desktop app (Tauri v2)
+- [x] Remove the wide-screen phone-only blocker; desktop shell + centred column, mobile/Despia untouched.
+- [x] Confirm the live site no longer ships the phone-only message.
+- [ ] Tell the user which Tauri setup they have and the exact fix — blocked: they uploaded tsconfig.json, need src-tauri/tauri.conf.json.
+- [x] Click through every desktop screen (listing detail, chat, dashboards) at 1280x900 and 1000x700 — all open, no phone-only message.
