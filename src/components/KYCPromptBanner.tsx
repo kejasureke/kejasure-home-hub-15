@@ -14,7 +14,7 @@ const roleConfig: Record<KYCRole, { title: string; subtitle: string; badge: stri
     title: "Complete your verification",
     subtitle: "Verify your identity to unlock all landlord features and earn a trust badge",
     badge: "Landlord Verified",
-    docs: ["National ID", "Selfie check", "Ownership proof"],
+    docs: ["National ID", "Selfie check"],
     icon: ShieldCheck,
   },
   agency: {
