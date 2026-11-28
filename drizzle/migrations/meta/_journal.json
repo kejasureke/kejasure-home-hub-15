@@ -127,6 +127,13 @@
       "when": 1795904483490,
       "tag": "0017_device_links",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795905177059,
+      "tag": "0018_blocks_and_report_review",
+      "breakpoints": true
     }
   ]
 }

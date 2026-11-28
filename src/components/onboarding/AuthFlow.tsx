@@ -653,7 +653,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                   >
                     Privacy Policy
                   </button>
-                  . KejaSure connects you with landlords, hosts and service providers — it never collects rent, deposits or service payments.
+                  . I understand KejaSure has zero tolerance for fraudulent or abusive listings and behaviour — violations are removed and accounts banned. KejaSure never collects rent, deposits or service payments.
                 </span>
               </label>
             )}

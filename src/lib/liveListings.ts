@@ -1,3 +1,4 @@
+import { useHiddenListingIds } from "@/lib/blocks";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Property, ServiceProvider } from "@/data/mockData";
@@ -89,7 +90,8 @@ export function useLiveListings() {
     else if (cache !== null) sync();
     return () => window.removeEventListener(EVENT, sync);
   }, []);
-  return { liveListings: list, loading };
+  const hidden = useHiddenListingIds();
+  return { liveListings: hidden.size ? list.filter((l) => !hidden.has(l.id)) : list, loading };
 }
 
 const dataUrlToBlob = async (u: string) => (await fetch(u)).blob();
@@ -197,5 +199,6 @@ export function useLiveServices() {
     loadServices().then((r) => { svcCache = r; window.dispatchEvent(new Event(SVC_EVENT)); });
     return () => window.removeEventListener(SVC_EVENT, sync);
   }, []);
-  return list;
+  const hidden = useHiddenListingIds();
+  return hidden.size ? list.filter((s) => !hidden.has(String(s.id))) : list;
 }

@@ -1,3 +1,4 @@
+import ReportsQueue from "@/components/admin/ReportsQueue";
 import { useState } from "react";
 import {
   ArrowLeft, Users, BarChart3, Shield, AlertTriangle, CheckCircle2, Clock,
@@ -339,40 +340,7 @@ const AdminPanel = ({ onBack }: AdminPanelProps) => {
 
             {/* Fraud Alerts */}
             <h3 className="text-base font-semibold mb-3">Recent Reports</h3>
-            <div className="space-y-2 mb-5">
-              {fraudReports.map((r) => (
-                <div key={r.id} className={`bg-card rounded-2xl card-shadow p-4 ${
-                  r.severity === "critical" ? "border-l-4 border-destructive" :
-                  r.severity === "high" ? "border-l-4 border-accent" : ""
-                }`}>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase ${
-                        r.severity === "critical" ? "bg-destructive/10 text-destructive" :
-                        r.severity === "high" ? "bg-accent/10 text-accent-foreground" :
-                        r.severity === "medium" ? "bg-blue-100 text-blue-700" :
-                        "bg-secondary text-secondary-foreground"
-                      }`}>{r.severity}</span>
-                      <span className="text-xs font-semibold">{r.type}</span>
-                    </div>
-                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                      r.status === "open" ? "bg-destructive/10 text-destructive" :
-                      r.status === "investigating" ? "bg-accent/10 text-accent-foreground" :
-                      "bg-trust/10 text-trust"
-                    }`}>{r.status}</span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mb-1">Target: <span className="font-medium text-foreground">{r.target}</span></p>
-                  <p className="text-[10px] text-muted-foreground">Reported by {r.reporter} · {r.date}</p>
-                  {r.status !== "resolved" && (
-                    <div className="flex gap-2 mt-3">
-                      <button className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Investigate</button>
-                      <button className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">Ban User</button>
-                      <button className="flex-1 py-2 rounded-lg bg-secondary text-foreground text-[10px] font-semibold">Dismiss</button>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            <ReportsQueue />
 
             {/* Failed STK Pushes */}
             <h3 className="text-base font-semibold mb-3">Failed Payments</h3>

@@ -1,5 +1,6 @@
 import { Star, Clock, MapPin, Lock, Calendar, ChevronDown, ChevronUp, Image, ArrowLeftRight, Flag } from "lucide-react";
 import ReportListingModal from "./ReportListingModal";
+import BlockUserButton from "./BlockUserButton";
 import { useState } from "react";
 import type { ServiceProvider } from "@/data/mockData";
 import { OTHER_SUBSERVICES } from "@/data/serviceCategories";
@@ -218,6 +219,7 @@ const ServiceCard = ({ provider }: ServiceCardProps) => {
               <button onClick={() => setReport("person")} className="flex items-center gap-1 text-[10px] text-destructive/70 hover:text-destructive">
                 <Flag className="w-3 h-3" />{translate("Report provider")}
               </button>
+              <BlockUserButton small listingId={String(provider.id)} name={provider.name} label="Block" />
             </div>
           </div>
         </div>

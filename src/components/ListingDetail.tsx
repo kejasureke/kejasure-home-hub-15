@@ -11,6 +11,7 @@ import FullscreenImageViewer from "./listing/FullscreenImageViewer";
 import { neighborhoodProfiles } from "@/data/neighborhoodData";
 import ShareListingSheet from "./ShareListingSheet";
 import ReportListingModal from "./ReportListingModal";
+import BlockUserButton from "./BlockUserButton";
 import ReviewRatingFlow from "./ReviewRatingFlow";
 import ScamWarningBadge from "./ScamWarningBadge";
 import PriceAlertButton from "./PriceAlertButton";
@@ -486,6 +487,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
         >
           <Flag className="w-3.5 h-3.5" />
           {translate("Report this landlord / host")} </button>
+        <BlockUserButton listingId={property.id} name={translate("this landlord / host")} label="Block this landlord / host" onBlocked={onBack} />
       </div>
 
       {/* Report nudge (unverified listings) */}

@@ -10,6 +10,7 @@ import ShareKejaSureSheet from "@/components/ShareKejaSureSheet";
 import { Button } from "@/components/ui/button";
 import { useLowData } from "@/lib/houseHunting";
 import { Switch } from "@/components/ui/switch";
+import BlockedUsersList from "@/components/BlockedUsersList";
 import LinkedDevicesScreen from "@/components/LinkedDevicesScreen";
 import { useDesktopMode } from "@/lib/desktopMode";
 import { unlinkThisComputer } from "@/lib/deviceLink";
@@ -303,6 +304,10 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               <p className="text-[11px] text-destructive/70">{translate("Request account & personal-data deletion")}</p>
             </div>
           </button>
+        </Section>
+
+        <Section title={translate("Blocked users")}>
+          <BlockedUsersList />
         </Section>
 
         <Section title={translate("Legal & Data")}>
