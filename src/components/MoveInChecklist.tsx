@@ -126,22 +126,6 @@ const MoveInChecklist = ({ property, onBack }: MoveInChecklistProps) => {
           </div>
         ))}
 
-        {/* Bundle discount banner */}
-        <div className="p-4 rounded-2xl bg-accent/10 border border-accent/20">
-          <div className="flex items-center gap-2 mb-2">
-            <Sparkles className="w-5 h-5 text-accent" />
-            <h3 className="text-sm font-bold text-accent-foreground">Bundle & Save</h3>
-          </div>
-          <p className="text-[10px] text-muted-foreground leading-relaxed mb-3">
-            Book 3+ services together and get up to 15% off your move-in costs. Our verified service providers handle everything.
-          </p>
-          <button
-            onClick={() => toast.success("Bundle booking coming soon! 🎉")}
-            className="w-full py-2.5 rounded-xl gradient-trust text-xs font-semibold text-primary-foreground active:scale-[0.98] transition-transform"
-          >
-            Book Move-In Bundle
-          </button>
-        </div>
       </div>
 
       {/* Service provider bottom sheet */}
