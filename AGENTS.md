@@ -50,3 +50,6 @@
 
 ## Guest browsing
 - Mobile opens straight into browsing without an account; sign-up/login opens as an overlay only via openSignIn() (src/lib/guestGate.ts) from contact/request locks and the Chats/Profile tabs, because forced sign-up before browsing hurts first use. Desktop still requires phone linking.
+
+## Store reviewer account
+- otp-send gives REVIEWER_PHONE the fixed REVIEWER_CODE (secrets) without SMS, so store reviewers can sign in.

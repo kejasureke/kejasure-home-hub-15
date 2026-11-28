@@ -61,6 +61,20 @@ Deno.serve(async (req) => {
     return json({ error: "Invalid phone format. Use E.164 (e.g. +254712345678)." }, 400);
   }
 
+  // App Store / Google Play reviewer account: fixed code, no SMS, no rate limit.
+  const reviewerPhone = Deno.env.get("REVIEWER_PHONE");
+  const reviewerCode = Deno.env.get("REVIEWER_CODE");
+  if (reviewerPhone && reviewerCode && /^\d{6}$/.test(reviewerCode) && phone === reviewerPhone) {
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+    await admin.from("otp_codes").insert({
+      phone,
+      code: reviewerCode,
+      expires_at: new Date(Date.now() + OTP_EXPIRY_SECONDS * 1000).toISOString(),
+      delivery_status: "Reviewer",
+    });
+    return json({ ok: true, cooldownSeconds: PHONE_COOLDOWN_SECONDS, demo: false });
+  }
+
   const ip = getClientIp(req);
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
     auth: { persistSession: false },
