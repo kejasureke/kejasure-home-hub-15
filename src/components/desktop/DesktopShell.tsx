@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Home, Search, MessageCircle, User, Heart, LayoutDashboard } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Home, Search, MessageCircle, User, Heart, LayoutDashboard, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { translate, useLanguage } from "@/lib/language";
 import logoIcon from "@/assets/logo-icon-green.png";
 import DesktopFrame from "./DesktopFrame";
@@ -15,6 +15,8 @@ interface Props {
 
 const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, showDashboard = false, children }: Props) => {
   useLanguage();
+  const [open, setOpen] = useState(() => localStorage.getItem("kejasure_sidebar") !== "closed");
+  const toggle = (v: boolean) => { setOpen(v); localStorage.setItem("kejasure_sidebar", v ? "open" : "closed"); };
   const tabs = [
     { id: "home", icon: Home, label: "Home" },
     ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Dashboard" }] : []),
@@ -27,13 +29,23 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
 
   return (
     <div className="flex h-screen bg-background">
-      <aside className="w-64 shrink-0 bg-background flex flex-col">
+      {!open && (
+        <button onClick={() => toggle(true)} aria-label="Show menu" title="Show menu"
+          className="fixed top-4 left-4 z-[70] w-10 h-10 rounded-xl bg-card card-shadow flex items-center justify-center text-foreground hover:bg-muted">
+          <PanelLeftOpen className="w-5 h-5" />
+        </button>
+      )}
+      {open && <aside className="w-64 shrink-0 bg-background flex flex-col">
         <div className="flex items-center gap-3 px-6 py-6">
           <img src={logoIcon} alt="" className="w-9 h-9 object-contain" />
           <div>
             <p className="font-bold text-foreground leading-tight">KejaSure</p>
             <p className="text-[11px] text-muted-foreground">Pata Keja, Be Sure.</p>
           </div>
+          <button onClick={() => toggle(false)} aria-label="Hide menu" title="Hide menu"
+            className="ml-auto w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground">
+            <PanelLeftClose className="w-4 h-4" />
+          </button>
         </div>
         <nav className="flex-1 px-3 space-y-1">
           {tabs.map((t) => {
@@ -59,7 +71,7 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
           })}
         </nav>
         <p className="px-6 py-5 text-[11px] text-muted-foreground">Kenya's Trusted Rental Marketplace</p>
-      </aside>
+      </aside>}
       <main className="flex-1 min-w-0 flex justify-center">
         <DesktopFrame className="w-full max-w-3xl bg-background">{children}</DesktopFrame>
       </main>

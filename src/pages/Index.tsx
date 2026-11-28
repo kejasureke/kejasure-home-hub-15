@@ -1,5 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
 import { openSignIn } from "@/lib/guestGate";
+import { isOnboarded } from "@/components/onboarding/OnboardingFlow";
 import { translate, useLanguage } from "@/lib/language";
 import { useState, useEffect, useRef, lazy, Suspense, type ReactNode } from "react";
 import BottomNav from "@/components/BottomNav";
@@ -342,7 +343,7 @@ const Index = () => {
         profileBadge={profileBadge}
         showDashboard={!isTenant}
         onTabChange={(tab) => {
-          if ((tab === "chats" || tab === "profile") && !authUser && !authLoading) { openSignIn(); return; }
+          if ((tab === "chats" || tab === "profile") && !authUser && !authLoading && !isOnboarded()) { openSignIn(); return; }
           changeTab(tab);
         }}
       />}
