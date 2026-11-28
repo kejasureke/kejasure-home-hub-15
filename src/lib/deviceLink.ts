@@ -32,6 +32,7 @@ export const loadLink = (): { id: string; poll: string } | null => { try { retur
 
 export async function unlinkThisComputer() {
   try { localStorage.removeItem(STORE_KEY); localStorage.removeItem("kejasure_onboarded"); } catch { /* */ }
-  await supabase.auth.signOut();
+  // Local only: a global sign-out would also end the phone's session.
+  await supabase.auth.signOut({ scope: "local" });
   window.location.reload();
 }
