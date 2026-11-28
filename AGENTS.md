@@ -20,7 +20,8 @@
 - Translate app-owned display copy through the shared language store and catalog at render time; preserve canonical stored values and user-authored content so switching languages never changes account or listing data.
 - Use shared LegalContent for signup, Settings and public policy pages to prevent conflicting disclosures.
 - Public /privacy, /terms and /delete-account pages bypass onboarding and the app shell so store reviewers and former users can access them without an account.
-- Deletion requests currently use the existing support email; do not present email initiation as completed account deletion or store-compliant automated deletion.
+- In-app deletion uses the delete-account function; public page keeps email fallback (stores require in-app deletion).
+- Store apps never mention M-Pesa for plans/boosts (anti-steering).
 
 ## Services
 - Keep the "Other Services" group and its sub-services in the shared service-categories module and store a listing's picks in its rules, so signup, listing form and client filters never drift apart.

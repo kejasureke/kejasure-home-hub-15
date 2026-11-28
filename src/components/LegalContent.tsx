@@ -18,14 +18,17 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 export default function LegalContent({ document }: { document: LegalDocument }) {
   if (document === "delete-account") return (
     <div className="space-y-6">
+      <Section title="Delete inside the app">
+        <p>Open KejaSure → Profile → Settings → Delete Account and confirm. Your account is deleted straight away.</p>
+      </Section>
       <Section title="Request permanent deletion">
-        <p>You can request deletion without installing KejaSure or signing in. Email our support team with the phone number registered to your account. Never include your PIN, an SMS code or an ID photo. We will need to verify that the account belongs to you before deleting it.</p>
+        <p>Without the app, you can request deletion without installing KejaSure or signing in. Email our support team with the phone number registered to your account. Never include your PIN, an SMS code or an ID photo. We will need to verify that the account belongs to you before deleting it.</p>
       </Section>
       <Section title="What your request covers">
         <p>Ask to delete your account and associated personal data, including your profile, listings, messages, saved homes, alerts and identity-verification information. Deleting the app from your phone does not delete your account.</p>
       </Section>
       <Section title="Records and subscriptions">
-        <p>Ask support to explain any records that must be retained, the reason and the retention period before processing your request. Payment, fraud or legal records may need separate handling. A deletion request does not itself cancel or refund a paid subscription.</p>
+        <p>Ask support to explain any records that must be retained, the reason and the retention period before processing your request. Payment, fraud or legal records may need separate handling. Deleting your account does not cancel a store subscription; cancel it in your App Store or Google Play settings.</p>
       </Section>
       <Button asChild className="w-full h-auto min-h-11 whitespace-normal">
         <a href="mailto:support@kejasure.ke?subject=KejaSure%20account%20deletion%20request&body=Please%20delete%20my%20KejaSure%20account%20and%20associated%20personal%20data.%0ARegistered%20phone%20number%3A%20%0APlease%20confirm%20identity%20verification%20steps%2C%20processing%20time%20and%20any%20records%20you%20must%20retain.">Email deletion request</a>
@@ -55,7 +58,7 @@ export default function LegalContent({ document }: { document: LegalDocument }) 
       <Section title="Who receives information"><p>Service providers supporting KejaSure include Smile ID for identity checks, Africa’s Talking for SMS, Apple and Google for in-app purchases, Lovable Cloud for hosting and account data, and Despia and OneSignal for native-app and notification features. Listing-image integrity checks can send images to an AI service for analysis. Other members see information you publish, such as your name, listing photos and verification badges; phone contacts are locked until a booking is accepted.</p></Section>
       <Section title="Safety checks"><p>Photo-integrity and scam-risk signals help identify suspicious content, but can be wrong. Report a concern or ask Help &amp; Support for human review rather than treating a score as proof.</p></Section>
       <Section title="Information on your phone"><p>KejaSure uses local storage for app preferences and saved state. Saved-home images and app files may be cached for offline access. Uninstalling the app is not an account-deletion request.</p></Section>
-      <Section title="Your choices and deletion"><p>You may request access, correction or deletion through Help &amp; Support. Use Settings → Account → Delete Account for deletion instructions, or open the public account-deletion page. Ask support for the applicable retention periods and any payment, fraud or legal records that must be retained.</p></Section>
+      <Section title="Your choices and deletion"><p>You may request access, correction or deletion through Help &amp; Support. Use Settings → Delete Account to delete your account inside the app, or open the public account-deletion page. Ask support for the applicable retention periods and any payment, fraud or legal records that must be retained.</p></Section>
       <Button asChild variant="outline" className="w-full"><a href="/delete-account">Account deletion options</a></Button>
     </div>
   );

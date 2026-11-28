@@ -14,6 +14,7 @@ import BlockedUsersList from "@/components/BlockedUsersList";
 import LinkedDevicesScreen from "@/components/LinkedDevicesScreen";
 import { useDesktopMode } from "@/lib/desktopMode";
 import { unlinkThisComputer } from "@/lib/deviceLink";
+import { supabase } from "@/integrations/supabase/client";
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -27,6 +28,15 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
   const { language, setLanguage } = useLanguage();
   const { closing, triggerClose } = useOverlayClose(onBack);
   const { theme, setTheme } = useTheme();
+  const [deleting, setDeleting] = useState(false);
+  const deleteMyAccount = async () => {
+    setDeleting(true);
+    const { error } = await supabase.functions.invoke("delete-account", { body: { confirm: "DELETE" } });
+    if (error) { setDeleting(false); toast({ title: "Couldn't delete account", description: "Please try again." }); return; }
+    await supabase.auth.signOut();
+    localStorage.clear();
+    window.location.href = "/";
+  };
   const [pushEnabled, setPushEnabled] = useState(true);
   const [smsEnabled, setSmsEnabled] = useState(true);
   const [priceAlerts, setPriceAlerts] = useState(true);
@@ -301,7 +311,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
             </div>
             <div className="flex-1 text-left">
               <p className="text-sm font-semibold">{translate("Delete Account")}</p>
-              <p className="text-[11px] text-destructive/70">{translate("Request account & personal-data deletion")}</p>
+              <p className="text-[11px] text-destructive/70">Permanently delete your account and data</p>
             </div>
           </button>
         </Section>
@@ -335,11 +345,11 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               </div>
               <h3 className="text-lg font-bold">{translate("Delete Account")}</h3>
               <p className="text-sm text-muted-foreground text-center mt-1">
-                Request permanent deletion of your account and associated personal data. Read the verification steps and information about retained records before sending your request.
+                This permanently deletes your account, profile, listings and requests. This can't be undone.
               </p>
             </div>
-            <Button variant="destructive" onClick={() => { setShowDeleteConfirm(false); setLegalDocument("delete-account"); }} className="w-full mb-2">
-              Continue to deletion request
+            <Button variant="destructive" disabled={deleting} onClick={deleteMyAccount} className="w-full mb-2">
+              {deleting ? "Deleting…" : "Delete my account permanently"}
             </Button>
             <Button variant="ghost" onClick={() => setShowDeleteConfirm(false)} className="w-full">
               {translate("Cancel")} </Button>

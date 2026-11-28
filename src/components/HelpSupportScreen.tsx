@@ -27,15 +27,15 @@ const faqs = [
 
   // Listings & hosts
   { q: "Can I list my property on KejaSure?", a: "Yes. Choose the Landlord, Agency or Stay Host role at signup, complete verification, then use the 5-step listing wizard (Details → Location → Amenities → Media → Review) to publish." },
-  { q: "How do I boost my listing for more views?", a: "From your dashboard, open any active listing and tap Boost. Pick a duration, pay via M-Pesa, and your listing gets a premium ribbon plus priority placement in the feed and map." },
+  { q: "How do I boost my listing for more views?", a: "From your dashboard, open any active listing and tap Boost. Pick a boost type and your listing gets a premium ribbon plus priority placement in the feed and map." },
   { q: "Can I edit or pause a listing?", a: "Yes — open your dashboard, tap the listing, then choose Edit, Pause or Delete. Paused listings stop receiving booking requests but stay saved for later." },
 
   // Payments & safety
-  { q: "How do M-Pesa payments work?", a: "We send an STK push to your phone. Enter your M-Pesa PIN to confirm — payments process instantly and you get a digital receipt in the app. KejaSure charges only for platform subscriptions. We do not collect or hold rent, deposits, viewing fees or service payments." },
+  { q: "How do payments work?", a: "Plans and boosts are bought through the App Store or Google Play. KejaSure does not collect or hold rent, deposits, viewing fees or service payments." },
   { q: "Can I pay rent or deposit through KejaSure?", a: "No. To protect both sides, KejaSure does not handle rent or deposit transfers between tenants and landlords. Always pay these directly to the landlord after viewing and signing the lease." },
   { q: "How do I report a fake listing or bad host?", a: "Contact Help & Support with the listing link or the person’s name and details of your concern. Never send your PIN or SMS code. Our team can review suspicious activity." },
   { q: "What happens if I'm scammed?", a: "Open Profile → Disputes & Safety, file a dispute and upload evidence (screenshots, receipts). Our team investigates within 48 hours and works with authorities for confirmed fraud cases." },
-  { q: "Can I get a refund?", a: "Contact Help & Support about subscription payment or refund issues. Include your payment reference, but never your M-Pesa PIN. Applicable consumer rights still apply." },
+  { q: "Can I get a refund?", a: "Contact Help & Support about subscription payment or refund issues. Refunds for store purchases are handled by Apple or Google. Applicable consumer rights still apply." },
 
   // App features
   { q: "How do price drop alerts work?", a: "Save any listing as a favourite or tap the bell icon to track its price. You'll get an in-app notification (and SMS) the moment the host lowers the rent or nightly rate." },

@@ -268,7 +268,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
         <div className="flex items-center gap-2 p-3 rounded-xl bg-card card-shadow mb-4">
           <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
           <p className="text-[11px] text-muted-foreground">
-            <span className="font-semibold text-foreground">{translate("Cancel anytime.")}</span> {translate("No hidden fees. Secure M-Pesa payments.")} </p>
+            <span className="font-semibold text-foreground">{translate("Cancel anytime.")}</span> {translate("No hidden fees.")} </p>
         </div>
 
         {/* Plan Cards */}
@@ -362,7 +362,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
         </button>
 
         <p className="text-center text-[10px] text-muted-foreground">
-          {translate("Paid via M-Pesa · Cancel anytime · No auto-renewal")} </p>
+          {translate("Cancel anytime")} </p>
       </div>
     </div>
   );

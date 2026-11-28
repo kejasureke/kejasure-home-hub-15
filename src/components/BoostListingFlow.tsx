@@ -254,7 +254,7 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
               Boost for KES {boostPlans[selectedBoost].price}
             </button>
             <p className="text-center text-[10px] text-muted-foreground">
-              One-time payment via M-Pesa · Starts immediately
+              One-time purchase · Starts immediately
             </p>
           </>
         )}
