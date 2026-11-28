@@ -15,6 +15,7 @@ import Index from "./pages/Index.tsx";
 import DesktopLinkScreen from "@/components/desktop/DesktopLinkScreen";
 import { loadLink, deviceLink, unlinkThisComputer } from "@/lib/deviceLink";
 import NotFound from "./pages/NotFound.tsx";
+import { SIGN_IN_EVENT } from "@/lib/guestGate";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,12 @@ const App = () => {
   const [onboarded, setOnboarded] = useState(() => isOnboarded());
   const handleSplashComplete = useCallback(() => setShowSplash(false), []);
   const isDesktop = useDesktopMode();
+  const [showSignIn, setShowSignIn] = useState(false);
+  useEffect(() => {
+    const open = () => setShowSignIn(true);
+    window.addEventListener(SIGN_IN_EVENT, open);
+    return () => window.removeEventListener(SIGN_IN_EVENT, open);
+  }, []);
 
   // A linked computer signs itself out once the phone unlinks it.
   useEffect(() => {
@@ -53,12 +60,18 @@ const App = () => {
         <OfflineBanner />
         <NativeGestures />
         {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
-        {!showSplash && !onboarded && (isDesktop ? (
+        {!showSplash && !onboarded && isDesktop && (
           <DesktopLinkScreen onLinked={() => setOnboarded(true)} />
-        ) : (
-          <OnboardingFlow onComplete={() => setOnboarded(true)} />
-        ))}
-        {onboarded && (
+        )}
+        {!showSplash && !isDesktop && showSignIn && (
+          <div className="fixed inset-0 z-[90] bg-background overflow-y-auto">
+            <OnboardingFlow
+              onComplete={() => { setOnboarded(true); setShowSignIn(false); }}
+              onCancel={() => setShowSignIn(false)}
+            />
+          </div>
+        )}
+        {(onboarded || !isDesktop) && (
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />

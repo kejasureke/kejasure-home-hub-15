@@ -46,9 +46,11 @@ const loadProgress = (): Progress => {
 
 interface OnboardingFlowProps {
   onComplete: () => void;
+  /** Closes sign-up and returns a guest to browsing. */
+  onCancel?: () => void;
 }
 
-const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
+const OnboardingFlow = ({ onComplete, onCancel }: OnboardingFlowProps) => {
   const initial = loadProgress();
   const [step, setStep] = useState<OnboardingStep>(initial.step);
   const [role, setRole] = useState<UserRole | null>(initial.role);
@@ -91,7 +93,7 @@ const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
       return (
         <WelcomeScreens
           onComplete={() => setStep("role")}
-          onSkip={finish}
+          onSkip={onCancel ?? finish}
           onLogin={() => {
             setLoginMode(true);
             setStep("auth");

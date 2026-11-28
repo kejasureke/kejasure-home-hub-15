@@ -47,3 +47,6 @@
 ## Moderation
 - Blocks live in user_blocks; message and booking triggers reject blocked pairs both ways, and the app only hides blocked owners' listings, because client filtering alone can't stop contact.
 - Reports always start open (trigger); 3 distinct reporters auto-archive a listing, and only admins can set or lift 'rejected' (takedown) or re-activate an auto-hidden listing, so owners can't undo moderation.
+
+## Guest browsing
+- Mobile opens straight into browsing without an account; sign-up/login opens as an overlay only via openSignIn() (src/lib/guestGate.ts) from contact/request locks and the Chats/Profile tabs, because forced sign-up before browsing hurts first use. Desktop still requires phone linking.

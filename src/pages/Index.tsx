@@ -1,3 +1,5 @@
+import { useAuth } from "@/hooks/useAuth";
+import { openSignIn } from "@/lib/guestGate";
 import { translate, useLanguage } from "@/lib/language";
 import { useState, useEffect, useRef, lazy, Suspense, type ReactNode } from "react";
 import BottomNav from "@/components/BottomNav";
@@ -165,6 +167,7 @@ const Index = () => {
 
   // Scroll restoration: remember where you were on each tab.
   const scrollPos = useRef<Record<string, number>>({});
+  const { user: authUser, loading: authLoading } = useAuth();
   const changeTab = (tab: string) => {
     scrollPos.current[activeTab] = window.scrollY;
     setActiveTab(tab);
@@ -338,7 +341,10 @@ const Index = () => {
         chatBadge={chatBadge}
         profileBadge={profileBadge}
         showDashboard={!isTenant}
-        onTabChange={changeTab}
+        onTabChange={(tab) => {
+          if ((tab === "chats" || tab === "profile") && !authUser && !authLoading) { openSignIn(); return; }
+          changeTab(tab);
+        }}
       />}
     </div>
   );
