@@ -95,8 +95,9 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
       });
       const { data } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at").limit(500);
       if (!cancelled && data) setMessages(data.map(toMsg));
-      await supabase.from("messages").update({ read_at: new Date().toISOString() })
+      const { error: readError } = await supabase.from("messages").update({ read_at: new Date().toISOString() })
         .eq("conversation_id", conversationId).neq("sender_id", user.id).is("read_at", null);
+      if (!readError) window.dispatchEvent(new Event("desktop-inbox-read"));
       ch = supabase
         .channel(`chat-${conversationId}-${Math.random().toString(36).slice(2)}`)
         .on("postgres_changes", { event: "*", schema: "public", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (p) => {
@@ -106,7 +107,9 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
             setMessages((prev) => prev.some((m) => m.id === r.id) ? prev : [...prev, toMsg(r)]);
             if (r.sender_id !== user.id) {
               haptic("light");
-              supabase.from("messages").update({ read_at: new Date().toISOString() }).eq("id", r.id).then(() => {});
+              supabase.from("messages").update({ read_at: new Date().toISOString() }).eq("id", r.id).then(({ error }) => {
+                if (!error) window.dispatchEvent(new Event("desktop-inbox-read"));
+              });
             }
           } else if (p.eventType === "UPDATE") {
             setMessages((prev) => prev.map((m) => (m.id === r.id ? toMsg(r) : m)));

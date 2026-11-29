@@ -54,6 +54,8 @@ import PropertyCard from "@/components/PropertyCard";
 import SwipeablePropertyCard from "@/components/SwipeablePropertyCard";
 import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { setAppBadgeCount } from "@/lib/despia";
+import { desktopNative } from "@/lib/desktopNative";
+import { subscribeDesktopInbox } from "@/lib/desktopInbox";
 
 const Index = () => {
   useLanguage();
@@ -152,11 +154,14 @@ const Index = () => {
   }, []);
 
   // Badge counts
-  const chatBadge = 2;
+  const [desktopUnread, setDesktopUnread] = useState(0);
+  const chatBadge = desktopNative() ? desktopUnread : 2;
   const profileBadge = storedUnread + liveUnread;
 
   // Sync native/PWA app icon badge with total unread (chats + notifications).
   useEffect(() => {
+    // Desktop's real inbox listener owns its badge; leave Despia totals intact.
+    if (desktopNative()) return;
     setAppBadgeCount(chatBadge + profileBadge);
   }, [chatBadge, profileBadge]);
 
@@ -171,6 +176,11 @@ const Index = () => {
   // Scroll restoration: remember where you were on each tab.
   const scrollPos = useRef<Record<string, number>>({});
   const { user: authUser, loading: authLoading } = useAuth();
+  useEffect(() => {
+    setDesktopUnread(0);
+    if (!authUser) return;
+    return subscribeDesktopInbox(authUser.id, setDesktopUnread);
+  }, [authUser?.id]);
   const changeTab = (tab: string) => {
     scrollPos.current[activeTab] = window.scrollY;
     setActiveTab(tab);

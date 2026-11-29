@@ -40,7 +40,8 @@
 - [x] Real provider request inbox (accept/decline) in every dashboard
 
 # Desktop app (Tauri v2)
-- [ ] Connect the optional desktop native bridge for enquiry/message notifications, unread badges, photo/document picking, report saving and secure actions; preserve Despia and payment restrictions.
+- [x] Connect the optional desktop native bridge for enquiry/message notifications, unread badges, photo/document picking, report saving and secure actions; 42 focused tests pass, with test-account cancellation, original-photo save/reopen, CSV handoff and phone isolation checked using a simulated bridge.
+- [ ] Verify actual desktop system notifications, Dock/taskbar badges, file dialogs and Touch ID/Windows Hello — requires a Mac/Windows build exposing the bridge and native device access; the current checked-in wrapper does not expose it.
 - [x] Remove desktop purchase entry points (including Profile's alternate dashboards), guard payment calls at action time, and verify 768/769px and Despia isolation; checked provider screens with a signed-in temporary test account. Existing paid calendar/CSV logic retained; populated paid-workspace checks remain blocked by no paid test portfolio.
 - [x] Add provider desktop listings table, split inbox, calendar, confirmed price/description multi-listing edits and recorded-activity reports using existing account records; plans/purchases unchanged.
 - [x] Verify desktop workspace navigation, filtering, confirmed bulk-edit save/read-back and CSV download using a signed-in temporary agency account; checked wide/small windows and mobile isolation.
