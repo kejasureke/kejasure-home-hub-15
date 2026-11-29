@@ -1513,6 +1513,22 @@ export type Database = {
         Returns: string
       }
       claim_referral: { Args: { _code: string }; Returns: string }
+      desktop_workspace_access: { Args: { _role: string }; Returns: string }
+      desktop_workspace_calendar: { Args: { _role: string }; Returns: Json }
+      desktop_workspace_edit: {
+        Args: { _ids: string[]; _patch: Json; _role: string }
+        Returns: Json
+      }
+      desktop_workspace_report: {
+        Args: {
+          _export?: boolean
+          _ids?: string[]
+          _period?: string
+          _role: string
+        }
+        Returns: Json
+      }
+      desktop_workspace_snapshot: { Args: { _role: string }; Returns: Json }
       expire_stale_bookings: { Args: never; Returns: undefined }
       listing_availability: {
         Args: { _listing_id: string }

@@ -38,6 +38,7 @@
 
 ## Desktop layout
 - Desktop tools: see src/components/desktop/AGENTS.md.
+- Desktop premium operations use authenticated workspace RPCs and the listings bulk-edit trigger, because client display gates are bypassable; baseline owner records remain readable for essential phone workflows.
 - Desktop mode (>768px, non-Despia) uses DesktopShell/DesktopFrame with fluid grids and content-contained overlays; collapsed menu occupies its own rail to prevent text overlap.
 
 ## Store payments

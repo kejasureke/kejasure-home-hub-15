@@ -4,7 +4,7 @@ export type WorkspaceAccess = "free" | "paid" | "advanced";
 export interface WorkspacePlan { id: string; role: string; tier: string; price_kes: number; sort_order: number }
 export interface WorkspaceSubscription extends SubscriptionWindow { plan_id: string }
 
-/** Display entitlement only. Existing server permissions remain authoritative. */
+/** Display helper for tests/legacy consumers; desktop actions use server-verified RPCs. */
 export function workspaceAccess(role: string, plans: WorkspacePlan[], subscriptions: WorkspaceSubscription[], now = Date.now()): WorkspaceAccess {
   const paid = plans.filter(p => p.role === role && p.price_kes > 0).sort((a, b) => a.sort_order - b.sort_order);
   const active = paid.filter(p => subscriptions.some(s => s.plan_id === p.id && isActiveSubscription(s, now)));
