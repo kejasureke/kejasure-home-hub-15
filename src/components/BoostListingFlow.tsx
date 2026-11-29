@@ -5,6 +5,8 @@ import { useOverlayClose } from "@/hooks/useOverlayClose";
 import MpesaPaymentFlow from "./MpesaPaymentFlow";
 import { useDesktopMode } from "@/lib/desktopMode";
 import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
+import StoreCheckout from "./StoreCheckout";
+import { canBuyInStore } from "@/lib/storePurchases";
 
 interface BoostListingFlowProps {
   onBack: () => void;
@@ -89,6 +91,11 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
       setLoading(false);
     })();
   }, [role]);
+
+  if (showPayment && selectedListing && canBuyInStore()) {
+    const b = boostPlans[selectedBoost];
+    return <StoreCheckout kind="boost" role={role} boostKind={b.kind} planName={b.name} listingId={selectedListing} onClose={() => setShowPayment(false)} />;
+  }
 
   if (showPayment && selectedListing) {
     return (

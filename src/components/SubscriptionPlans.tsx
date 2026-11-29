@@ -8,6 +8,8 @@ import { toast } from "@/hooks/use-toast";
 import MpesaPaymentFlow from "./MpesaPaymentFlow";
 import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
+import StoreCheckout from "./StoreCheckout";
+import { canBuyInStore, openRestorePurchases } from "@/lib/storePurchases";
 
 interface SubscriptionPlansProps {
   onBack: () => void;
@@ -234,6 +236,10 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
     );
   }
 
+  if (showPayment && canBuyInStore()) {
+    return <StoreCheckout kind="subscription" role={role} planName={plans[selectedPlan].name} onClose={() => setShowPayment(false)} />;
+  }
+
   if (showPayment) {
     return (
       <MpesaPaymentFlow
@@ -366,6 +372,9 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
 
         <p className="text-center text-[10px] text-muted-foreground">
           {translate("Cancel anytime")} </p>
+        {canBuyInStore() && (
+          <button onClick={openRestorePurchases} className="w-full mt-2 text-xs text-primary font-medium">{translate("Restore purchases")}</button>
+        )}
       </div>
     </div>
   );

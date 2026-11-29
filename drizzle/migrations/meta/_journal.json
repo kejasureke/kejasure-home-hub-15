@@ -155,6 +155,13 @@
       "when": 1795962030326,
       "tag": "0021_enforce_desktop_workspace_entitlements",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795968778853,
+      "tag": "0022_store_purchases",
+      "breakpoints": true
     }
   ]
 }

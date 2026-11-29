@@ -154,6 +154,8 @@ export type Database = {
           package: string
           price_kes: number
           starts_at: string
+          store: string | null
+          store_transaction_id: string | null
           user_id: string
         }
         Insert: {
@@ -165,6 +167,8 @@ export type Database = {
           package: string
           price_kes: number
           starts_at?: string
+          store?: string | null
+          store_transaction_id?: string | null
           user_id: string
         }
         Update: {
@@ -176,6 +180,8 @@ export type Database = {
           package?: string
           price_kes?: number
           starts_at?: string
+          store?: string | null
+          store_transaction_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -1383,6 +1389,122 @@ export type Database = {
         }
         Relationships: []
       }
+      store_boost_intents: {
+        Row: {
+          consumed_at: string | null
+          created_at: string
+          id: string
+          listing_id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          consumed_at?: string | null
+          created_at?: string
+          id?: string
+          listing_id: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          consumed_at?: string | null
+          created_at?: string
+          id?: string
+          listing_id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_boost_intents_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "store_boost_intents_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["product_id"]
+          },
+        ]
+      }
+      store_events: {
+        Row: {
+          created_at: string
+          environment: string | null
+          event_id: string
+          event_type: string
+          payload: Json
+          product_id: string | null
+          result: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          environment?: string | null
+          event_id: string
+          event_type: string
+          payload: Json
+          product_id?: string | null
+          result?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          environment?: string | null
+          event_id?: string
+          event_type?: string
+          payload?: Json
+          product_id?: string | null
+          result?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      store_products: {
+        Row: {
+          active: boolean
+          boost_kind: string | null
+          boost_name: string | null
+          duration_days: number
+          kind: string
+          plan_id: string | null
+          product_id: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Insert: {
+          active?: boolean
+          boost_kind?: string | null
+          boost_name?: string | null
+          duration_days: number
+          kind: string
+          plan_id?: string | null
+          product_id: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          active?: boolean
+          boost_kind?: string | null
+          boost_name?: string | null
+          duration_days?: number
+          kind?: string
+          plan_id?: string | null
+          product_id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_products_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_plans: {
         Row: {
           active: boolean
@@ -1425,6 +1547,9 @@ export type Database = {
           plan_id: string
           starts_at: string | null
           status: Database["public"]["Enums"]["subscription_status"]
+          store: string | null
+          store_original_transaction_id: string | null
+          store_transaction_id: string | null
           updated_at: string
           user_id: string
         }
@@ -1436,6 +1561,9 @@ export type Database = {
           plan_id: string
           starts_at?: string | null
           status?: Database["public"]["Enums"]["subscription_status"]
+          store?: string | null
+          store_original_transaction_id?: string | null
+          store_transaction_id?: string | null
           updated_at?: string
           user_id: string
         }
@@ -1447,6 +1575,9 @@ export type Database = {
           plan_id?: string
           starts_at?: string | null
           status?: Database["public"]["Enums"]["subscription_status"]
+          store?: string | null
+          store_original_transaction_id?: string | null
+          store_transaction_id?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -1590,6 +1721,10 @@ export type Database = {
           listing_id: string
           open_requests: number
         }[]
+      }
+      start_store_boost: {
+        Args: { _listing_id: string; _product_id: string }
+        Returns: string
       }
     }
     Enums: {
