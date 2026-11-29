@@ -45,6 +45,9 @@
 - All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.
 
 ## Desktop linking
+- Route native desktop capabilities through desktopNative only when the injected bridge exists outside Despia/phone browsers; preserve Despia paths because desktop presence must never override phone capabilities.
+- Authenticate user-initiated desktop unlink/deletion actions, but never gate automatic revoked-session logout; cancellation must stop destructive actions without preventing remote revocation.
+- Use one root desktop inbox listener with server-scoped conversation/request reads and deduplicated arrival notifications; derive native badges from unread messages, not demo or toast counters.
 - Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers poll every 5s/on focus and sign out locally only.
 
 ## Moderation

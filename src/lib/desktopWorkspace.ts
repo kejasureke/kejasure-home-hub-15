@@ -1,4 +1,5 @@
 import { isActiveSubscription, type SubscriptionWindow } from "./paidAccess";
+import { saveDesktopFile } from "./desktopNative";
 
 export type WorkspaceAccess = "free" | "paid" | "advanced";
 export interface WorkspacePlan { id: string; role: string; tier: string; price_kes: number; sort_order: number }
@@ -18,8 +19,9 @@ export function csvCell(value: unknown): string {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export function downloadWorkspaceCsv(rows: unknown[][]) {
+export async function downloadWorkspaceCsv(rows: unknown[][]) {
   const blob = new Blob(["\uFEFF", rows.map(row => row.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  if (await saveDesktopFile("KejaSure-listing-performance.csv", blob)) return;
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

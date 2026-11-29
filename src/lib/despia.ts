@@ -1,4 +1,5 @@
 import despia from "despia-native";
+import { desktopNative, pickDesktopFiles, confirmDesktopAction, setDesktopBadge } from "./desktopNative";
 
 export const DESPIA_UA = "despia";
 
@@ -62,7 +63,10 @@ export function registerBiometricCallbacks() {
   };
 }
 
-export function requestBiometric(): Promise<{ success: boolean; error?: string }> {
+export function requestBiometric(reason = "Confirm your identity to continue"): Promise<{ success: boolean; error?: string }> {
+  if (desktopNative()) {
+    return confirmDesktopAction(reason).then(success => ({ success, ...(success ? {} : { error: "Authentication cancelled or unavailable" }) }));
+  }
   if (!isDespia()) {
     return Promise.resolve({
       success: false,
@@ -174,6 +178,14 @@ export function openCamera(onCapture?: (file: File | null) => void): void {
     return;
   }
 
+  if (desktopNative()) {
+    void pickDesktopFiles().then(files => {
+      const file = files.find(f => f.type.startsWith("image/"));
+      if (file) onCapture?.(file);
+    }).catch(() => {});
+    return;
+  }
+
   const input = document.createElement("input");
   input.type = "file";
   input.accept = "image/*";
@@ -203,6 +215,7 @@ export function openNativeSettings() {
  */
 export function setAppBadgeCount(count: number) {
   const safe = Math.max(0, Math.floor(count));
+  if (desktopNative()) { setDesktopBadge(safe); return; }
   // Web platform (PWA) badge API
   try {
     const nav = navigator as Navigator & {

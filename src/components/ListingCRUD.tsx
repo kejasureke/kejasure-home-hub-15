@@ -8,6 +8,7 @@ import ListingPhotoIntegrity from "./ListingPhotoIntegrity";
 import { kenyaCounties } from "@/data/kenyaCounties";
 import { validateCaption } from "@/utils/captionSafety";
 import { openCamera, haptic, getCurrentLocation } from "@/lib/despia";
+import { desktopNative, pickDesktopFiles } from "@/lib/desktopNative";
 import { Crosshair, CheckCircle2 } from "lucide-react";
 import { notifyNewListing } from "@/lib/listingAlerts";
 import { fileToDataUrl } from "@/lib/imageIntegrity";
@@ -365,10 +366,14 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
     // Native camera on device, file picker on web — both hand back real bytes.
     // Webview opens the phone camera straight away (gallery still available).
     haptic("light");
+    if (desktopNative()) {
+      void pickDesktopFiles().then(onPickFiles).catch(() => toast.error(t("Could not save photo")));
+      return;
+    }
     fileInputRef.current?.click();
   };
 
-  const onPickFiles = async (list: FileList | null) => {
+  const onPickFiles = async (list: FileList | File[] | null) => {
     if (!list?.length) return;
     const room = 10 - form.photos.length;
     const picked = Array.from(list).filter((f) => f.type.startsWith("image/")).slice(0, room);

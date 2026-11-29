@@ -15,6 +15,7 @@ import LinkedDevicesScreen from "@/components/LinkedDevicesScreen";
 import { useDesktopMode } from "@/lib/desktopMode";
 import { unlinkThisComputer } from "@/lib/deviceLink";
 import { supabase } from "@/integrations/supabase/client";
+import { desktopNative, confirmDesktopAction } from "@/lib/desktopNative";
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -31,6 +32,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
   const [deleting, setDeleting] = useState(false);
   const deleteMyAccount = async () => {
     setDeleting(true);
+    if (!await confirmDesktopAction("Confirm account deletion")) { setDeleting(false); return; }
     const { error } = await supabase.functions.invoke("delete-account", { body: { confirm: "DELETE" } });
     if (error) { setDeleting(false); toast({ title: "Couldn't delete account", description: "Please try again." }); return; }
     await supabase.auth.signOut();
@@ -73,7 +75,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
 
   const toggleBiometric = async () => {
     if (!biometricEnabled) {
-      if (!isDespia()) {
+      if (!isDespia() && !desktopNative()) {
         toast({
           title: "Biometric login unavailable",
           description: "This feature is only available inside the Despia native app.",
@@ -291,7 +293,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
 
         <Section title={translate("Account")}>
           {isDesktop ? (
-            <button onClick={() => void unlinkThisComputer()} className="w-full flex items-center gap-3 p-4">
+            <button onClick={async () => { if (await confirmDesktopAction("Unlink this computer from KejaSure")) await unlinkThisComputer(); }} className="w-full flex items-center gap-3 p-4">
               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-primary" /></div>
               <div className="flex-1 text-left"><p className="text-sm font-semibold">Log out of this computer</p><p className="text-[11px] text-muted-foreground">Scan the code again with your phone to come back</p></div>
             </button>

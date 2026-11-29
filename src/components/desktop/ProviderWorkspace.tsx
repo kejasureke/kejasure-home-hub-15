@@ -90,7 +90,7 @@ export default function ProviderWorkspace({ role }: { role: string }) {
     setExporting(true);
     try {
       const rows = await fetchWorkspaceReport(accountRole, period, compare ? selection : undefined, true);
-      downloadWorkspaceCsv([[translate("Listing"), translate("Lifetime views"), translate("Requests"), translate("Accepted or completed"), translate("Reporting period")], ...rows.map(p => [p.listing.title, p.listing.view_count, p.requests, p.accepted, period === "all" ? translate("All time") : `${period} ${translate("days")}`])]);
+      await downloadWorkspaceCsv([[translate("Listing"), translate("Lifetime views"), translate("Requests"), translate("Accepted or completed"), translate("Reporting period")], ...rows.map(p => [p.listing.title, p.listing.view_count, p.requests, p.accepted, period === "all" ? translate("All time") : `${period} ${translate("days")}`])]);
     } catch (failure) {
       if (isWorkspacePlanDenied(failure)) { setToolError("denied"); await refresh(); }
       else toast.error(translate("Could not load your workspace"));

@@ -5,6 +5,7 @@ import { toast } from "@/hooks/use-toast";
 import { haptic } from "@/lib/despia";
 import { deviceLink, parseLinkQr } from "@/lib/deviceLink";
 import { Button } from "@/components/ui/button";
+import { confirmDesktopAction } from "@/lib/desktopNative";
 
 interface Device { id: string; device_name: string; approved_at: string; last_seen_at: string | null }
 
@@ -47,6 +48,7 @@ const LinkedDevicesScreen = ({ onBack }: { onBack: () => void }) => {
   };
 
   const revoke = async (id: string) => {
+    if (!await confirmDesktopAction("Unlink this computer from KejaSure")) return;
     await deviceLink({ action: "revoke", id });
     haptic("light");
     setDevices((d) => d.filter((x) => x.id !== id));

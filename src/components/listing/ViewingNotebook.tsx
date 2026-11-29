@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { fileToDataUrl } from "@/lib/imageIntegrity";
+import { desktopNative, pickDesktopFiles } from "@/lib/desktopNative";
 
 const checks = ["Water", "Noise", "Mobile signal", "Damp", "Security", "Access"];
 export default function ViewingNotebook({ property, onClose }: { property?: Property; onClose: () => void }) {
@@ -22,7 +23,7 @@ export default function ViewingNotebook({ property, onClose }: { property?: Prop
   const update = (v: Partial<ViewingNote>) => { if (draft) { setDraft({ ...draft, ...v }); setDirty(true); } };
   const leave = () => { if (!dirty || window.confirm(t("Discard unsaved notes?"))) onClose(); };
   useHardwareBack(true, leave);
-  const addPhotos = async (files: FileList | null) => {
+  const addPhotos = async (files: FileList | File[] | null) => {
     if (!files || !draft) return;
     try {
       const images = await Promise.all(Array.from(files).filter(f => f.type.startsWith("image/")).slice(0, 4 - draft.photos.length).map(fileToDataUrl));
@@ -42,7 +43,7 @@ export default function ViewingNotebook({ property, onClose }: { property?: Prop
         <label className="block text-xs space-y-2"><span>{t("My destination")}</span><Input value={draft.destination || ""} onChange={e => update({ destination: e.target.value })} /></label>
         <label className="block text-xs space-y-2"><span>{t("My commute notes")}</span><Input value={draft.commute || ""} onChange={e => update({ commute: e.target.value })} /></label>
         <div className="grid grid-cols-2 gap-3">{draft.photos.map((src, i) => <div key={i} className="relative"><img src={src} alt={t("Private viewing photo")} className="w-full aspect-square object-cover rounded-lg" /><Button variant="destructive" size="icon" aria-label={t("Remove photo")} className="absolute right-2 top-2" onClick={() => update({ photos: draft.photos.filter((_, index) => index !== i) })}><Trash2 /></Button></div>)}</div>
-        {draft.photos.length < 4 && <label className="flex items-center justify-center gap-2 border border-input rounded-md p-3 text-sm cursor-pointer"><Camera className="size-4" />{t("Add private photos")}<input className="sr-only" type="file" accept="image/*" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = ""; }} /></label>}
+        {draft.photos.length < 4 && (desktopNative() ? <Button variant="outline" className="w-full" onClick={() => { void pickDesktopFiles().then(addPhotos).catch(() => toast.error(t("Could not save photo"))); }}><Camera />{t("Add private photos")}</Button> : <label className="flex items-center justify-center gap-2 border border-input rounded-md p-3 text-sm cursor-pointer"><Camera className="size-4" />{t("Add private photos")}<input className="sr-only" type="file" accept="image/*" multiple onChange={e => { void addPhotos(e.target.files); e.target.value = ""; }} /></label>)}
         <Button className="w-full" onClick={() => { try { saveViewingNote(draft); setDirty(false); toast.success(t("Notes saved on this phone")); } catch { toast.error(t("Phone storage is full. Remove a photo and try again.")); } }}><Save />{t("Save notes")}</Button>
       </> : <>
         <div className="flex items-center justify-between"><h2 className="font-semibold">{t("Visited homes")}</h2><Button variant="outline" size="sm" disabled={selected.length < 2} onClick={() => setCompare(!compare)}><GitCompare />{t(compare ? "List" : "Compare")}</Button></div>
