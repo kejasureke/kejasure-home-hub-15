@@ -12,6 +12,8 @@ import DashboardScreen from "./DashboardScreen";
 import AgencyDashboard from "./AgencyDashboard";
 import StayHostDashboard from "./StayHostDashboard";
 import ServiceProviderDashboard from "./ServiceProviderDashboard";
+import ProviderWorkspace from "./desktop/ProviderWorkspace";
+import { Button } from "./ui/button";
 import AdminPanel from "./AdminPanel";
 import DisputeFlow from "./DisputeFlow";
 import NotificationsScreen from "./NotificationsScreen";
@@ -103,6 +105,11 @@ const ProfileScreen = () => {
 
   if (showMyBookings) return <MyBookingsScreen onBack={() => setShowMyBookings(false)} />;
 
+  if (noPaidOffers && (showDashboard || showAgency || showStayHost || showServiceProvider)) return <>
+    <div className="px-5 pt-safe"><Button variant="ghost" onClick={() => { setShowDashboard(false); setShowAgency(false); setShowStayHost(false); setShowServiceProvider(false); }}>{translate("Back")}</Button></div>
+    <ProviderWorkspace role={role} />
+  </>;
+
   if (showDashboard) return <DashboardScreen onBack={() => setShowDashboard(false)} />;
   if (showAgency) return <AgencyDashboard onBack={() => setShowAgency(false)} />;
   if (showStayHost) return <StayHostDashboard onBack={() => setShowStayHost(false)} />;
@@ -142,6 +149,7 @@ const ProfileScreen = () => {
 
   // Build dashboard menu item based on role
   const getDashboardItem = () => {
+    if (noPaidOffers) return { icon: Briefcase, label: "Workspace", subtitle: "Manage your listings", action: () => setShowDashboard(true) };
     switch (role) {
       case "agency":
         return { icon: Building2, label: "Agency Dashboard", subtitle: "Manage agents & listings", action: () => setShowAgency(true) };

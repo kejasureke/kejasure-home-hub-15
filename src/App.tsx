@@ -31,6 +31,11 @@ const App = () => {
     return () => window.removeEventListener(SIGN_IN_EVENT, open);
   }, []);
 
+  // Do not resurrect a phone sign-in overlay after a desktop resize round trip.
+  useEffect(() => {
+    if (isDesktop) setShowSignIn(false);
+  }, [isDesktop]);
+
   // A linked computer signs itself out once the phone unlinks it.
   useEffect(() => {
     if (!isDesktop || !onboarded) return;

@@ -1,5 +1,6 @@
 import { haptic, isDespia } from "@/lib/despia";
-import { computeDesktopMode } from "@/lib/desktopMode";
+import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
+import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 import { useState, useEffect, useRef } from "react";
 import {
   Phone, CheckCircle2, XCircle, Clock, Receipt, RefreshCw, Zap,
@@ -143,6 +144,7 @@ const MpesaPaymentFlow = ({
   };
 
   const sendStkPush = async () => {
+    if (isDesktopWindow()) return;
     setCountdown(90);
     setState("processing");
     const { data, error } = await supabase.functions.invoke("mpesa-stk-push", {
@@ -481,8 +483,10 @@ const MpesaPaymentFlow = ({
 // Inside the store apps (Despia) and on desktop, no M-Pesa purchase of digital features is offered,
 // to follow App Store / Google Play payment rules. No outside link or price is shown.
 const StoreSafePaymentFlow = (props: MpesaPaymentFlowProps) => {
-  const blocked = isDespia() || computeDesktopMode(window.innerWidth, navigator.userAgent);
+  const desktop = useDesktopMode();
+  const blocked = isDespia() || desktop;
   useHardwareBack(blocked, props.onClose);
+  if (desktop) return <DesktopPlanNotice onClose={props.onClose} />;
   if (!blocked) return <MpesaPaymentFlow {...props} />;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/50 backdrop-blur-sm" onClick={props.onClose}>

@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Zap, TrendingUp, Eye, Clock, Check, Star, Crown, Sparkles } from "lucide-react";
 import { useOverlayClose } from "@/hooks/useOverlayClose";
 import MpesaPaymentFlow from "./MpesaPaymentFlow";
+import { useDesktopMode } from "@/lib/desktopMode";
+import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 
 interface BoostListingFlowProps {
   onBack: () => void;
@@ -263,4 +265,7 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
   );
 };
 
-export default BoostListingFlow;
+export default function PlatformBoostListingFlow(props: BoostListingFlowProps) {
+  const desktop = useDesktopMode();
+  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : <BoostListingFlow {...props} />;
+}

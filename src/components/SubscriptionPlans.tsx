@@ -6,6 +6,8 @@ import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { Button } from "./ui/button";
 import { toast } from "@/hooks/use-toast";
 import MpesaPaymentFlow from "./MpesaPaymentFlow";
+import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
+import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 
 interface SubscriptionPlansProps {
   onBack: () => void;
@@ -172,6 +174,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
   useHardwareBack(!showPayment, triggerClose);
 
   const handleSubscriptionSuccess = async (plan: { name: string; price: number; duration: string }, transactionId: string) => {
+    if (isDesktopWindow()) return;
     try {
       await import("@/integrations/supabase/actions").then(async ({ createSubscription, recordPayment }) => {
         await createSubscription({
@@ -368,4 +371,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
   );
 };
 
-export default SubscriptionPlans;
+export default function PlatformSubscriptionPlans(props: SubscriptionPlansProps) {
+  const desktop = useDesktopMode();
+  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : <SubscriptionPlans {...props} />;
+}

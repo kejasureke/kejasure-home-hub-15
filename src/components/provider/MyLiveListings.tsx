@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { translate, useLanguage } from "@/lib/language";
 import { formatClock, isRecentlyTaken } from "@/lib/availability";
+import { DESKTOP_PLAN_NOTICE, isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 
 type L = { id: string; title: string; segment: string; status: string; taken_at: string | null; busy_until: string | null; job_capacity: number };
 const HOME_SEGMENTS = ["rental", "commercial", "corporate"] as const;
@@ -16,6 +17,7 @@ const sixPmToday = () => { const d = new Date(); d.setHours(18, 0, 0, 0); return
  */
 const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
   useLanguage();
+  const desktop = useDesktopMode();
   const [list, setList] = useState<L[] | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -36,7 +38,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
     const { error } = await supabase.from("listings").update(patch).in("id", ids);
     setSaving(false);
     if (error) {
-      toast.error(error.message.startsWith("LISTING_LIMIT") ? translate("Your plan's active-listing limit is reached. Upgrade or mark another listing taken first.") : error.message);
+      toast.error(error.message.startsWith("LISTING_LIMIT") ? translate(isDesktopWindow() ? DESKTOP_PLAN_NOTICE : "Your plan's active-listing limit is reached. Upgrade or mark another listing taken first.") : error.message);
       return;
     }
     toast.success(translate(ok));
@@ -57,7 +59,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
             {busyUntil ? `🟠 ${translate("Busy until {time}").replace("{time}", formatClock(busyUntil))}` : `🟢 ${translate("Available now")}`}
           </span>
         </div>
-        <p className="text-[11px] text-muted-foreground mt-1">{translate("When you're busy, clients see free providers first. Paid boosts keep your spot.")}</p>
+        <p className="text-[11px] text-muted-foreground mt-1">{translate(desktop ? "When you're busy, clients see available providers first." : "When you're busy, clients see free providers first. Paid boosts keep your spot.")}</p>
         <div className="grid grid-cols-4 gap-2 mt-3">
           {[{ l: "1 hr", h: 1 }, { l: "2 hrs", h: 2 }, { l: "4 hrs", h: 4 }].map((o) => (
             <button key={o.l} disabled={saving} onClick={() => setBusy(new Date(Date.now() + o.h * 3_600_000))} className="py-2 rounded-xl bg-secondary text-[11px] font-semibold active:scale-95 disabled:opacity-60">

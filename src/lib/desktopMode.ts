@@ -9,9 +9,15 @@ export function computeDesktopMode(width: number, userAgent: string): boolean {
   return width >= DESKTOP_MIN_WIDTH;
 }
 
+export const DESKTOP_PLAN_NOTICE = "Manage your plan and boosts in the KejaSure phone app. This computer uses the same plan.";
+
+/** Read at action time as well as render time, including immediately after a resize. */
+export function isDesktopWindow(): boolean {
+  return typeof window !== "undefined" && !isDespia() && computeDesktopMode(window.innerWidth, navigator.userAgent);
+}
+
 export function useDesktopMode(): boolean {
-  const read = () =>
-    typeof window !== "undefined" && !isDespia() && computeDesktopMode(window.innerWidth, navigator.userAgent);
+  const read = isDesktopWindow;
   const [desktop, setDesktop] = useState(read);
   useEffect(() => {
     const check = () => setDesktop(read());

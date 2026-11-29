@@ -1,4 +1,4 @@
-import { useDesktopMode } from "@/lib/desktopMode";
+import { DESKTOP_PLAN_NOTICE, isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowLeft, ArrowRight, Camera, Video, X, Check, Zap, MapPin,
@@ -628,11 +628,15 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
       setPublishing(false);
       if (res.limit) {
         haptic("warning");
+        if (isDesktopWindow()) {
+          toast.error(t(DESKTOP_PLAN_NOTICE), { duration: 8000 });
+          return;
+        }
         toast.error(t("Listing limit reached"), {
-          description: noPaidOffers
-            ? t("You've reached your active-listing limit. Mark another listing taken first.")
+          description: isDesktopWindow()
+            ? t(DESKTOP_PLAN_NOTICE)
             : t("Your {tier} plan allows {cap} active listing(s). Upgrade to add more.").replace("{tier}", t(res.limit.tier)).replace("{cap}", String(res.limit.cap)),
-          ...(noPaidOffers ? {} : { action: { label: t("See plans"), onClick: () => setShowPlans(true) } }),
+          ...(isDesktopWindow() ? {} : { action: { label: t("See plans"), onClick: () => setShowPlans(true) } }),
           duration: 8000,
         });
         return;

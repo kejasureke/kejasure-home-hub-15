@@ -1,4 +1,5 @@
 import { supabase } from "./client";
+import { DESKTOP_PLAN_NOTICE, isDesktopWindow } from "@/lib/desktopMode";
 
 export type UpsertProfileArgs = {
   phone?: string | null;
@@ -60,9 +61,11 @@ export const upsertProfile = async (args: UpsertProfileArgs) => {
 };
 
 export const createSubscription = async (args: CreateSubscriptionArgs) => {
+  if (isDesktopWindow()) return { data: null, error: new Error(DESKTOP_PLAN_NOTICE) };
   return supabase.rpc("create_subscription" as never, args as never);
 };
 
 export const recordPayment = async (args: CreatePaymentArgs) => {
+  if (isDesktopWindow()) return { data: null, error: new Error(DESKTOP_PLAN_NOTICE) };
   return supabase.rpc("create_payment" as never, args as never);
 };

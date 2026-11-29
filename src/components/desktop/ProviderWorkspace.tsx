@@ -12,6 +12,7 @@ import ListingCRUD from "@/components/ListingCRUD";
 import IncomingRequests from "@/components/provider/IncomingRequests";
 import ProviderInbox from "./ProviderInbox";
 import ProviderCalendar from "./ProviderCalendar";
+import DesktopPlanNotice from "./DesktopPlanNotice";
 
 type Tab = "listings" | "inbox" | "calendar" | "performance";
 const tabs = [{ id: "listings", label: "Listings", icon: List }, { id: "inbox", label: "Inbox", icon: MessageCircle }, { id: "calendar", label: "Calendar", icon: CalendarDays }, { id: "performance", label: "Performance", icon: TrendingUp }] as const;
@@ -61,7 +62,7 @@ export default function ProviderWorkspace({ role }: { role: string }) {
     const rows = activity.filter(r => r.listing_id === l.id);
     return { listing: l, requests: rows.length, accepted: rows.filter(r => ["accepted", "completed"].includes(r.status)).length };
   }).sort((a, b) => b.requests - a.requests);
-  const lock = () => null;
+  const lock = () => <DesktopPlanNotice />;
 
   return <div className="px-5 xl:px-8 pt-safe pb-32 min-w-0">
     <header className="flex flex-wrap justify-between items-center gap-4 mb-6"><div><p className="text-xs text-primary font-semibold mb-1">{translate("KejaSure Business")}</p><h1 className="text-2xl font-bold">{translate("Workspace")}</h1></div><div className="flex items-center gap-2"><Button variant="outline" size="icon" title={translate("Refresh")} aria-label={translate("Refresh workspace")} disabled={loading} onClick={() => void refresh()}><RefreshCw className={loading ? "animate-spin" : ""} /></Button><Button disabled={!user} onClick={() => setCreate(true)}><Plus />{translate("New listing")}</Button></div></header>
