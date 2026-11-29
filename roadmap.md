@@ -40,6 +40,7 @@
 - [x] Real provider request inbox (accept/decline) in every dashboard
 
 # Desktop app (Tauri v2)
+- [x] Replace the fixed desktop column with fluid full-window layouts and responsive grids across mobile and desktop; verified at 1920×1080, 1440×900, 1000×700, 768×1024 and 393×852, including live resizing.
 - [x] Remove the wide-screen phone-only blocker; desktop shell + centred column, mobile/Despia untouched.
 - [x] Confirm the live site no longer ships the phone-only message.
 - [ ] Tell the user which Tauri setup they have and the exact fix — blocked: they uploaded tsconfig.json, need src-tauri/tauri.conf.json.

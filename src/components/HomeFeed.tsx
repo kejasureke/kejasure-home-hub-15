@@ -326,7 +326,7 @@ const HomeFeed = () => {
 
     <div className="pb-32">
       {/* Header */}
-      <div className="gradient-trust px-4 pt-safe pb-5">
+      <div className="gradient-trust px-4 md:px-6 xl:px-8 pt-safe pb-5">
         {/* Greeting */}
         {(() => {
           const hour = new Date().getHours();
@@ -537,7 +537,7 @@ const HomeFeed = () => {
 
 
       {/* Segment Tabs */}
-      <div className="px-4 py-3">
+      <div className="px-4 md:px-6 xl:px-8 py-3">
         <div className="flex gap-1 p-1 rounded-xl bg-secondary">
           {segments.map((seg) => (
             <button
@@ -667,9 +667,9 @@ const HomeFeed = () => {
       )}
 
       {/* Content */}
-      <div className="px-4">
+      <div className="px-4 md:px-6 xl:px-8">
         {segment === "Services" ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <h2 className="text-base font-semibold">{translate("Popular Services")}</h2>
             <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
               {[
@@ -746,9 +746,11 @@ const HomeFeed = () => {
               ))}
             </div>
 
-            {filteredServices.map((sp) => (
-              <ServiceCard key={sp.id} provider={sp} />
-            ))}
+            <div className="service-grid">
+              {filteredServices.map((sp) => (
+                <ServiceCard key={sp.id} provider={sp} />
+              ))}
+            </div>
             {filteredServices.length === 0 && (
               <div className="py-10 text-center">
                 <p className="text-3xl mb-2">📦</p>
@@ -785,7 +787,7 @@ const HomeFeed = () => {
                 <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-muted-foreground" />
                   {translate("Recently Viewed")} </h2>
-                <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none">
+                <div className="adaptive-rail flex gap-3 overflow-x-auto pb-2 scrollbar-none">
                   {recentProperties.slice(0, 5).map((p) => (
                     <button
                       key={p.id}
@@ -817,7 +819,7 @@ const HomeFeed = () => {
             {!searchQuery && !county && (
               <div>
                 <h2 className="text-base font-semibold mb-3">{translate("✨ Recommended for You")}</h2>
-                <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none">
+                <div className="adaptive-rail flex gap-3 overflow-x-auto pb-2 scrollbar-none">
                   {properties
                     .filter((p) => p.verified && p.rating && p.rating >= 4.5)
                     .slice(0, 4)
@@ -856,7 +858,7 @@ const HomeFeed = () => {
                   <button onClick={() => setShowMap(true)} className="text-xs font-medium text-primary">
                     {translate("View Map →")} </button>
                 </div>
-                <div className="flex gap-3 overflow-x-auto pb-2">
+                <div className="adaptive-rail flex gap-3 overflow-x-auto pb-2 scrollbar-none">
                   {properties
                     .filter((p) => p.type === "rental" && p.county === "Nairobi")
                     .slice(0, 4)
@@ -890,7 +892,7 @@ const HomeFeed = () => {
                 <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-accent" />
                   {translate("Nearby Services")} </h2>
-                <div className="flex gap-3 overflow-x-auto pb-2">
+                <div className="adaptive-rail flex gap-3 overflow-x-auto pb-2 scrollbar-none">
                   {allServices.slice(0, 4).map((sp) => (
                     <div
                       key={sp.id}
@@ -913,7 +915,7 @@ const HomeFeed = () => {
               <div className="p-3 rounded-2xl border-2 border-destructive/40 bg-destructive/5">
                 <h2 className="text-base font-bold mb-1">🔥 {translate("Hot deals")}{estate ? ` · ${estate}` : county ? ` · ${county}` : ""}</h2>
                 <p className="text-[11px] text-muted-foreground mb-3">{translate("Urgent vacancies and price drops in your area")}</p>
-                <div className="space-y-3">
+                <div className="listing-grid">
                   {filteredProperties.filter((p) => p.boostKind === "hotdeal" && !p.takenAt).slice(0, 3).map((p) => (
                     <PropertyCard key={`hot-${p.id}`} property={p} onPress={handleSelectProperty} liked={isFavorite(p.id)} onToggleLike={toggleFavorite} />
                   ))}
@@ -927,26 +929,28 @@ const HomeFeed = () => {
                 <h2 className="text-base font-semibold mb-3">
                   {segment === "Short Stays" ? translate("⭐ Top-Rated Stays") : translate("⭐ Featured Properties")}
                 </h2>
-                {filteredProperties
-                  .filter((p) => p.featured)
-                   .map((p) => (
-                    <PropertyCard
-                      key={p.id}
-                      property={p}
-                      onPress={handleSelectProperty}
-                      liked={isFavorite(p.id)}
-                      onToggleLike={toggleFavorite}
-                    />
-                  ))}
+                <div className="listing-grid">
+                  {filteredProperties
+                    .filter((p) => p.featured)
+                    .map((p) => (
+                      <PropertyCard
+                        key={p.id}
+                        property={p}
+                        onPress={handleSelectProperty}
+                        liked={isFavorite(p.id)}
+                        onToggleLike={toggleFavorite}
+                      />
+                    ))}
+                </div>
               </div>
             )}
 
             <h2 className="text-base font-semibold">
               {segment === "Short Stays" ? translate("All Short Stays") : segment === "Corporate Stay" ? translate("All Corporate & Expat Listings") : segment === "Business Spaces" ? translate("All Business Spaces") : translate("All Rentals")}
             </h2>
-            <div className="space-y-4">
+            <div className="listing-grid">
               {loadingSegment ? (
-                Array.from({ length: 3 }).map((_, i) => <PropertyCardSkeleton key={i} />)
+                Array.from({ length: 6 }).map((_, i) => <PropertyCardSkeleton key={i} />)
               ) : (
                 filteredProperties.map((p) => (
                   <PropertyCard

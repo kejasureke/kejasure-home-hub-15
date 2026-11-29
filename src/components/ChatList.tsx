@@ -269,7 +269,7 @@ const ChatList = ({ onOpenChat }: ChatListProps) => {
     <PullToRefresh onRefresh={handleRefresh}>
     <div className="pb-32">
       {/* Header */}
-      <div className="px-4 pt-safe mb-4">
+      <div className="px-4 md:px-6 xl:px-8 pt-safe mb-4">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-xl font-bold text-foreground">{translate("Messages")}</h1>
@@ -319,7 +319,7 @@ const ChatList = ({ onOpenChat }: ChatListProps) => {
       </div>
 
       {/* Chat List */}
-      <div className="px-4 space-y-1.5">
+      <div className="px-4 md:px-6 xl:px-8 space-y-1.5">
         {!loading && filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center py-12">
             <EmptyIllustration variant="chats" className="w-28 h-28 mb-3" />

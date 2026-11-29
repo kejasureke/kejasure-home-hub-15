@@ -238,7 +238,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
   return (
     <div className="pb-32">
       {/* Header */}
-      <div className="px-4 pt-safe pb-3">
+      <div className="px-4 md:px-6 xl:px-8 pt-safe pb-3">
         <div className="flex items-center gap-3 mb-4">
           {showingResults ? (
             <button
@@ -305,11 +305,11 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
       </div>
 
       {!showingResults ? (
-        <div className="px-4">
+        <div className="px-4 md:px-6 xl:px-8">
           {isServices ? (
             <>
               <h2 className="text-sm font-semibold text-foreground mb-3">{translate("Service Categories")}</h2>
-              <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="discovery-grid mb-6">
                 {serviceCategories.map((cat) => {
                   const Icon = cat.icon;
                   const count = allServices.filter((s) => s.category === cat.label).length;
@@ -332,7 +332,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
               </div>
 
               <h2 className="text-sm font-semibold text-foreground mb-3">{translate("Top Rated")}</h2>
-              <div className="space-y-3 mb-6">
+              <div className="service-grid mb-6">
                 {[...serviceProviders].sort((a, b) => b.rating - a.rating).slice(0, 4).map((sp) => (
                   <div key={sp.id} className="w-full p-4 rounded-2xl bg-card card-shadow flex items-center gap-3">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-2xl shrink-0">
@@ -359,7 +359,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
               <h2 className="text-sm font-semibold text-foreground mb-3">
                 {segment === "Business Spaces" ? translate("Space Type") : segment === "Corporate Stay" ? translate("Premium Categories") : segment === "Short Stays" ? translate("Stay Type") : translate("Property Type")}
               </h2>
-              <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="discovery-grid mb-6">
                 {activeCategories.map((cat) => {
                   const Icon = cat.icon;
                   const count = segmentProperties.filter(cat.filter).length;
@@ -382,7 +382,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
               </div>
 
               <h2 className="text-sm font-semibold text-foreground mb-3">{translate("By Budget")}</h2>
-              <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="discovery-grid mb-6">
                 {activePriceRanges.map((range) => {
                   const count = segmentProperties.filter((p) => p.price >= range.min && p.price < range.max).length;
                   return (
@@ -399,7 +399,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
               </div>
 
               <h2 className="text-sm font-semibold text-foreground mb-3">{translate("By Neighborhood")}</h2>
-              <div className="space-y-3 mb-6">
+              <div className="service-grid mb-6">
                 {neighborhoodProfiles.map((area) => {
                   const listingCount = segmentProperties.filter((p) => p.estate === area.estate).length;
                   const avgRent = Math.round((area.avgRent1BR + area.avgRent2BR) / 2 / 1000);
@@ -447,7 +447,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
         </div>
       ) : (
         /* Results */
-        <div className="px-4">
+        <div className="px-4 md:px-6 xl:px-8">
           {/* Neighborhood insights panel */}
           {activeArea && (() => {
             const area = neighborhoodProfiles.find((n) => n.estate === activeArea);
@@ -546,7 +546,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
           })()}
           {isServices ? (
             filteredServices.length > 0 ? (
-              <div className="space-y-3">
+              <div className="service-grid">
                 {filteredServices.map((sp) => (
                   <div key={sp.id} className="w-full p-4 rounded-2xl bg-card card-shadow flex items-center gap-3">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-2xl shrink-0">
@@ -578,7 +578,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
               </div>
             )
           ) : filteredProperties.length > 0 ? (
-            <div className="space-y-4">
+            <div className="listing-grid">
               {filteredProperties.map((p) => (
                 <PropertyCard
                   key={p.id}

@@ -85,7 +85,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
 
       {/* Sticky compact header (appears after gallery) */}
       <div
-        className={`fixed top-0 left-0 right-0 z-20 max-w-lg mx-auto glass-surface border-b border-border transition-all duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-20 w-full glass-surface border-b border-border transition-all duration-200 ${
           stickyHeader ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
         }`}
       >
@@ -109,7 +109,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
       </div>
 
       {/* Image Carousel */}
-      <div className="relative aspect-[4/3] bg-muted">
+      <div className="relative aspect-[4/3] md:aspect-[16/8] xl:aspect-[16/6] bg-muted">
         <SwipeableImageGallery
           images={property.images}
           alt={property.title}
@@ -147,7 +147,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
       </div>
 
       {/* Content */}
-      <div className="px-4 py-5 pb-32">
+      <div className="px-4 md:px-6 xl:px-8 py-5 pb-32">
         {/* Price & Title */}
         <div className="mb-4">
           <div className="flex items-center gap-2 mb-1">
@@ -515,12 +515,12 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
       {/* Bottom CTA — Book first, contacts after acceptance */}
       <div className="fixed bottom-0 left-0 right-0 p-4 glass-surface border-t border-border safe-bottom">
         {property.takenAt ? (
-          <div className="max-w-lg mx-auto text-center py-1">
+          <div className="max-w-lg md:max-w-none mx-auto text-center py-1">
             <p className="text-sm font-bold text-foreground">{translate("This home was taken")}</p>
             <p className="text-[11px] text-muted-foreground mt-0.5">{translate("The landlord found a tenant. Requests are closed — check similar homes below.")}</p>
           </div>
-        ) : !hasActivePlan ? <div className="max-w-lg mx-auto"><ContactLockNotice loading={planLoading} copy={propertyRequestCopy(property)} /></div> : <>
-        <div className="flex gap-3 max-w-lg mx-auto">
+        ) : !hasActivePlan ? <div className="max-w-lg md:max-w-none mx-auto"><ContactLockNotice loading={planLoading} copy={propertyRequestCopy(property)} /></div> : <>
+        <div className="flex gap-3 max-w-lg md:max-w-none mx-auto">
           <button
             onClick={() => setShowBooking(true)}
             className="flex-1 py-3.5 rounded-xl gradient-trust text-sm font-semibold text-primary-foreground transition-all active:scale-[0.98]"

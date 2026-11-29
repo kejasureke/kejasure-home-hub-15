@@ -258,7 +258,7 @@ const Index = () => {
   };
 
   return wrapDesktop(
-    <div className={isDesktop ? "min-h-full bg-background relative" : "min-h-screen bg-background max-w-lg mx-auto relative"}>
+    <div className="min-h-dvh w-full bg-background relative">
       {/* In-app notification toast */}
       {toast && (
         <NotificationToast
@@ -294,7 +294,7 @@ const Index = () => {
         {activeTab === "search" && <ExploreScreen initialSearch={exploreSearchQuery} key={exploreSearchQuery} />}
 
       {activeTab === "favorites" && (
-        <div className="px-4 pt-6 pb-32">
+        <div className="px-4 md:px-6 xl:px-8 pt-6 pb-32">
           <h1 className="text-xl font-bold mb-1">{translate("Saved Properties")}</h1>
           {favoriteProperties.length > 0 && (
             <p className="text-[11px] text-muted-foreground mb-4">
@@ -302,7 +302,7 @@ const Index = () => {
             </p>
           )}
           {favoriteProperties.length > 0 ? (
-            <div className="space-y-4">
+            <div className="listing-grid">
               {favoriteProperties.map((p) => (
                 <SwipeablePropertyCard
                   key={p.id}

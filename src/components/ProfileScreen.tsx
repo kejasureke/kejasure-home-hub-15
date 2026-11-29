@@ -181,7 +181,7 @@ const ProfileScreen = () => {
 
 
   return (
-    <div className="pb-32 px-4 pt-safe">
+    <div className="pb-32 px-4 md:px-6 xl:px-8 pt-safe">
       {/* Profile header */}
       <div className="flex items-center gap-4 mb-6">
         {(() => {

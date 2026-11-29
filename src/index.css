@@ -148,6 +148,39 @@
   .text-balance {
     text-wrap: balance;
   }
+  /* Fluid collections: one column on phones, more columns as space becomes available. */
+  .listing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  .discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+  }
+  .adaptive-rail > * {
+    min-width: 0;
+  }
+  @media (min-width: 769px) {
+    .adaptive-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 1rem;
+      overflow: visible;
+    }
+    .adaptive-rail > * {
+      width: 100% !important;
+      flex-shrink: 1;
+    }
+  }
   .safe-bottom {
     padding-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom, 0px));
   }

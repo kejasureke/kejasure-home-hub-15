@@ -48,7 +48,7 @@ const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, sh
         hidden ? "translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="flex items-center justify-around px-2 py-2 max-w-lg mx-auto">
+      <div className="flex items-center justify-around px-2 py-2 max-w-lg md:max-w-none mx-auto">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const badge = getBadge(tab.id);

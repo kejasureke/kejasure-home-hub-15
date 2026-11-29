@@ -109,7 +109,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
       )}
       {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="landlord" />}
       {/* Header */}
-      <div className="gradient-trust px-4 pt-safe pb-8">
+      <div className="gradient-trust px-4 md:px-6 xl:px-8 pt-safe pb-8">
         <div className="flex items-center gap-3 mb-5">
           <button onClick={onBack} className="p-1">
             <ArrowLeft className="w-5 h-5 text-primary-foreground" />
@@ -131,10 +131,10 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
       </div>
 
       {/* Stats */}
-      <div className="px-4 -mt-4">
+      <div className="px-4 md:px-6 xl:px-8 -mt-4">
         <KYCPromptBanner role="landlord" />
         <KYCSnoozeBanner role="landlord" />
-        <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-card rounded-2xl card-shadow p-4">
               <div className="flex items-center justify-between mb-2">
@@ -155,7 +155,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
 
         {/* Quick Actions */}
         <h3 className="text-base font-semibold mb-3">Quick Actions</h3>
-        <div className="space-y-3 mb-6">
+        <div className="grid gap-3 lg:grid-cols-3 mb-6">
           <button onClick={() => setShowCRUD(true)} className="w-full flex items-center gap-3 p-4 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
             <div className="w-10 h-10 rounded-xl gradient-trust flex items-center justify-center">
               <Plus className="w-5 h-5 text-primary-foreground" />
