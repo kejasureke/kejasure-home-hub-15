@@ -21,6 +21,9 @@
 - [ ] Verify account-specific translated flows — blocked by no available requesting-user preview session.
 
 # Store readiness
+- [x] Expand the shared public/signup/Settings privacy policy with data-use, device-linking, hosting-cookie and current visitor-analytics disclosures.
+- [ ] Finalize personal-data retention periods — waiting on the owner's actual retention policy, including identity documents and post-deletion records.
+- [ ] Use https://app.kejasure.ke/privacy on the store listing after connecting the domain and publishing; the hostname currently does not resolve.
 - [x] Add Settings privacy/data disclosures and public policy URLs accessible without signup.
 - [x] Replace the inactive deletion button with honest deletion-request instructions and email action.
 - [x] Align conflicting policy and support copy with the connection-only, subscriptions-only model.
