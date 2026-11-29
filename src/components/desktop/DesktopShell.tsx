@@ -20,7 +20,7 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
   const toggle = (v: boolean) => { setOpen(v); localStorage.setItem("kejasure_sidebar", v ? "open" : "closed"); };
   const tabs = [
     { id: "home", icon: Home, label: "Home" },
-    ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Dashboard" }] : []),
+    ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Workspace" }] : []),
     { id: "search", icon: Search, label: "Search" },
     { id: "favorites", icon: Heart, label: "Saved" },
     { id: "chats", icon: MessageCircle, label: "Chats" },

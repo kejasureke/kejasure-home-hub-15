@@ -23,6 +23,7 @@ const loaders = {
   service: () => import("@/components/ServiceProviderDashboard"),
   explore: () => import("@/components/ExploreScreen"),
   detail: () => import("@/components/ListingDetail"),
+  workspace: () => import("@/components/desktop/ProviderWorkspace"),
 };
 const ChatScreen = lazy(loaders.chat);
 const ProfileScreen = lazy(loaders.profile);
@@ -32,6 +33,7 @@ const AgencyDashboard = lazy(loaders.agency);
 const ServiceProviderDashboard = lazy(loaders.service);
 const ExploreScreen = lazy(loaders.explore);
 const ListingDetail = lazy(loaders.detail);
+const ProviderWorkspace = lazy(loaders.workspace);
 
 const ScreenFallback = () => (
   <div className="px-4 pt-6 pb-32 space-y-4">
@@ -238,6 +240,7 @@ const Index = () => {
   }
 
   const renderDashboard = () => {
+    if (isDesktop && !isTenant) return <ProviderWorkspace role={role} />;
     const goHome = () => setActiveTab("home");
     const kycProps = {
       autoOpenKYC: showKYCFromNotification,

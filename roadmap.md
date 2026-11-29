@@ -40,6 +40,12 @@
 - [x] Real provider request inbox (accept/decline) in every dashboard
 
 # Desktop app (Tauri v2)
+- [x] Add provider desktop listings table, split inbox, calendar, confirmed price/description multi-listing edits and recorded-activity reports using existing account records; plans/purchases unchanged.
+- [x] Verify desktop workspace navigation, filtering, confirmed bulk-edit save/read-back and CSV download using a signed-in temporary agency account; checked wide/small windows and mobile isolation.
+- [ ] Verify populated calendar and two-person chat flow — no established test conversation/appointment available; empty views checked, shared chat logic unchanged.
+- [ ] Enforce desktop premium tools beyond display gates — requires server-side entitlement enforcement outside this frontend delivery.
+- [ ] Prepare matching Windows/Mac downloads — waiting for existing Tauri project upload; no replacement wrapper introduced.
+- [ ] Shared team workspace — deferred until protected staff access is available; no simulated invitations.
 - [x] Improve property/service sample resolution, remove private-note recompression and audit photo displays/uploads; verified 1920×1080, 1440×900, 720×720 and 393×852 at 2× density plus original-size private-photo save/reopen; existing records untouched.
 - [x] Replace the fixed desktop column with fluid full-window layouts and responsive grids across mobile and desktop; verified at 1920×1080, 1440×900, 1000×700, 768×1024 and 393×852, including live resizing.
 - [x] Remove the wide-screen phone-only blocker; desktop shell + centred column, mobile/Despia untouched.

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import kiswahili from "./kiswahili.json";
+import { workspaceCopy } from "./workspaceCopy";
 
 export type AppLanguage = "en" | "sw";
 const LANGUAGE_KEY = "kejasure_language";
@@ -21,7 +22,7 @@ export function setAppLanguage(language: AppLanguage) {
 
 export function translate(text: string, language: AppLanguage = currentLanguage): string {
   if (language === "en") return text;
-  return (kiswahili as Record<string, string>)[text] ?? text;
+  return workspaceCopy[text] ?? (kiswahili as Record<string, string>)[text] ?? text;
 }
 
 function subscribe(listener: () => void) {
