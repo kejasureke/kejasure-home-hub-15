@@ -40,6 +40,8 @@
 - [x] Real provider request inbox (accept/decline) in every dashboard
 
 # Desktop app (Tauri v2)
+- [x] Give native/wide desktop windows system typography, persistent workspace navigation, contained windows and standard mouse interactions; verified with an authenticated agency test account at 1440px/1000px and a simulated native 600px window, including real CSV read-back, hover/selection/right-click, bounded form/Escape close, and phone/Despia isolation; 48 focused tests pass.
+- [ ] Sign desktop installers and complete each store listing's linked-workspace screenshots, privacy link and age rating — requires the owner's Apple/Windows signing identities, native builds and store-console access; hosted-site Apple approval remains uncertain.
 - [x] Connect the optional desktop native bridge for enquiry/message notifications, unread badges, photo/document picking, report saving and secure actions; 42 focused tests pass, with test-account cancellation, original-photo save/reopen, CSV handoff and phone isolation checked using a simulated bridge.
 - [ ] Verify actual desktop system notifications, Dock/taskbar badges, file dialogs and Touch ID/Windows Hello — requires a Mac/Windows build exposing the bridge and native device access; the current checked-in wrapper does not expose it.
 - [x] Remove desktop purchase entry points (including Profile's alternate dashboards), guard payment calls at action time, and verify 768/769px and Despia isolation; checked provider screens with a signed-in temporary test account. Existing paid calendar/CSV logic retained; populated paid-workspace checks remain blocked by no paid test portfolio.

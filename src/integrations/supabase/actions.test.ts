@@ -3,7 +3,7 @@ const { rpc } = vi.hoisted(() => ({ rpc: vi.fn().mockResolvedValue({ data: "ok",
 vi.mock("./client", () => ({ supabase: { rpc } }));
 import { createSubscription, recordPayment } from "./actions";
 
-afterEach(() => { vi.restoreAllMocks(); rpc.mockClear(); });
+afterEach(() => { delete window.kejasureDesktop; vi.restoreAllMocks(); rpc.mockClear(); });
 const subscription = { plan_name: "Growth", role: "agency", price: 1950, duration: "month" };
 const payment = { amount: 1950, method: "M-Pesa" };
 function device(width: number, ua = "Mozilla") {
@@ -19,6 +19,12 @@ describe("Desktop payment isolation", () => {
   it("never calls create_payment in a wide desktop window", async () => {
     device(1920);
     expect((await recordPayment(payment)).error).toBeInstanceOf(Error);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it("blocks both purchases in a narrow native desktop window", async () => {
+    device(600);
+    window.kejasureDesktop = { notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
+    await createSubscription(subscription); await recordPayment(payment);
     expect(rpc).not.toHaveBeenCalled();
   });
   it("preserves phone subscription and payment calls at 768px", async () => {

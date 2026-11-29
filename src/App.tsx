@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useLayoutEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -24,6 +24,10 @@ const App = () => {
   const [onboarded, setOnboarded] = useState(() => isOnboarded());
   const handleSplashComplete = useCallback(() => setShowSplash(false), []);
   const isDesktop = useDesktopMode();
+  useLayoutEffect(() => {
+    document.documentElement.dataset.desktop = String(isDesktop);
+    return () => { delete document.documentElement.dataset.desktop; };
+  }, [isDesktop]);
   const [showSignIn, setShowSignIn] = useState(false);
   useEffect(() => {
     const open = () => setShowSignIn(true);

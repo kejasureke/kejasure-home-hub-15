@@ -20,6 +20,7 @@ import { createPortal } from "react-dom";
 import SubscriptionPlans from "./SubscriptionPlans";
 import { publishListing, isLiveListingId } from "@/lib/liveListings";
 import { OTHER_SERVICES, OTHER_SUBSERVICES, cleanSubServices, readProviderServicePick } from "@/data/serviceCategories";
+import DesktopWindow from "@/components/desktop/DesktopWindow";
 
 type ListingType = "rental" | "shortstay" | "service" | "commercial" | "corporate";
 
@@ -1794,4 +1795,6 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
   );
 };
 
-export default ListingCRUD;
+export default function AdaptiveListingCRUD(props: ListingCRUDProps) {
+  return <DesktopWindow title="New listing" onClose={props.onClose}><ListingCRUD {...props} /></DesktopWindow>;
+}

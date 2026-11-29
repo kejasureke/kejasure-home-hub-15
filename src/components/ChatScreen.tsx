@@ -216,7 +216,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
       );
 
   return (
-    <div className="fixed inset-0 z-40 bg-background flex flex-col animate-slide-up">
+    <div className={`${noPaidOffers ? "desktop-page relative h-full" : "fixed inset-0"} z-40 bg-background flex flex-col animate-slide-up`}>
       {/* Header */}
       <div className="flex items-center gap-3 px-4 pb-3 pt-safe-compact border-b border-border glass-surface">
         <button onClick={onBack} className="p-1">

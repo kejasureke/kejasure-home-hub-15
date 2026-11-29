@@ -23,6 +23,11 @@ Reviewed 29 October 2026. This is not a certification or a guarantee of approval
 9. **Honest production content:** sample listings, trust badges and locally simulated Settings controls remain. Do not submit unsupported verification/safety claims or advertise controls as enforced when they only change the screen.
 10. **WebView quality:** check the real devices for swipe navigation, status-bar safe areas, offline recovery, camera, biometric fallback, notification routing and crashes. Native features add value but do not guarantee Apple minimum-functionality approval.
 
+## Desktop release steps outside the code
+- Sign Mac and Windows installers with the owner's appropriate Apple and Windows signing certificates; signing identities and native store/build access are not available here.
+- Each desktop store listing needs screenshots of the actual phone-linked workspace, the published privacy-policy link, and its completed age-rating form.
+- Apple can still reject a hosted-site wrapper under minimum-functionality rules. The desktop-specific workspace with no checkout supports the review case; it does not guarantee approval.
+
 ## Official references
 - Apple App Review Guidelines (1.2 UGC, 3.1.1 purchases, 4.2 minimum functionality, 5.1.1 privacy/account deletion): https://developer.apple.com/app-store/review/guidelines/
 - Apple account deletion guidance: https://developer.apple.com/support/offering-account-deletion-in-your-app/

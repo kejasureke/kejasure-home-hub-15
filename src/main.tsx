@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { registerAppServiceWorker } from "./lib/registerSW.ts";
+import { isDesktopWindow } from "./lib/desktopMode";
 
 registerAppServiceWorker();
 import {
@@ -39,9 +40,11 @@ if (isDespia()) {
 }
 // Block save-image context menu / long-press menu on any photo in the app.
 document.addEventListener("contextmenu", (e) => {
+  if (isDesktopWindow()) return;
   const target = e.target as HTMLElement | null;
   if (target && (target.tagName === "IMG" || target.closest("img"))) e.preventDefault();
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);
 

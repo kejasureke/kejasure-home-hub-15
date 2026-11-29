@@ -6,6 +6,7 @@
 
 @layer base {
   :root {
+    --font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --background: 140 10% 97%;
     --foreground: 150 25% 12%;
     color-scheme: light;
@@ -242,4 +243,89 @@ img {
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Desktop is an explicit runtime mode, including narrow native windows. */
+html[data-desktop="true"] {
+  --radius: 0.5rem;
+}
+html[data-desktop="true"] body,
+html[data-desktop="true"] button,
+html[data-desktop="true"] input,
+html[data-desktop="true"] select,
+html[data-desktop="true"] textarea,
+html[data-desktop="true"] .font-sans {
+  font-family: var(--font-system);
+}
+html[data-desktop="true"] body,
+html[data-desktop="true"] .select-none,
+html[data-desktop="true"] img {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+html[data-desktop="true"] img {
+  -webkit-user-drag: auto;
+}
+html[data-desktop="true"] :where(.animate-slide-up, .animate-slide-down, .animate-fade-in) {
+  animation: none;
+}
+html[data-desktop="true"] :where(button, a, tr) {
+  transition-property: background-color, color, border-color;
+  transition-duration: 120ms;
+}
+html[data-desktop="true"] :where(button:not(:disabled)):hover {
+  filter: brightness(1.08);
+}
+html[data-desktop="true"] :where(tbody tr):hover {
+  background: hsl(var(--secondary));
+}
+/* Secondary shared screens become contained windows, never phone sheets. */
+html[data-desktop="true"] .desktop-content .fixed.inset-0.bg-background:not(.desktop-page) {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  height: calc(100% - 2rem);
+  transform: translate(-50%, -50%);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-modal);
+}
+html[data-desktop="true"] .desktop-window > .fixed.inset-0.bg-background {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+html[data-desktop="true"] .desktop-window .fixed.bottom-0 {
+  position: sticky;
+  bottom: 0;
+}
+html[data-desktop="true"] .desktop-window > button:last-child {
+  z-index: 120;
+  background: hsl(var(--secondary));
+}
+html[data-desktop="true"] .fixed.items-end {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+html[data-desktop="true"] .fixed > [class*="rounded-t-"] {
+  width: calc(100% - 2rem);
+  max-width: 36rem;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-modal);
+  animation: none;
+}
+html[data-desktop="true"] .desktop-content .desktop-page > .fixed.bottom-0 {
+  position: sticky;
+}
+html[data-desktop="true"] .desktop-content .pb-32 {
+  padding-bottom: 2rem;
 }

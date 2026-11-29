@@ -2,6 +2,7 @@ import { translate, useLanguage } from "@/lib/language";
 import { Home, Search, MessageCircle, User, Heart, LayoutDashboard } from "lucide-react";
 import { haptic } from "@/lib/despia";
 import { useHideOnScroll } from "@/hooks/useHideOnScroll";
+import { useDesktopMode } from "@/lib/desktopMode";
 
 interface BottomNavProps {
   activeTab: string;
@@ -13,6 +14,7 @@ interface BottomNavProps {
 
 const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, showDashboard = false }: BottomNavProps) => {
   useLanguage();
+  const desktop = useDesktopMode();
   const tabs = [
     { id: "home", icon: Home, label: "Home" },
     ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Dashboard" }] : []),
@@ -41,6 +43,7 @@ const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, sh
   };
 
   const hidden = useHideOnScroll();
+  if (desktop) return null;
 
   return (
     <nav

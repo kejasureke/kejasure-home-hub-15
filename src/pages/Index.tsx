@@ -56,6 +56,7 @@ import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { setAppBadgeCount } from "@/lib/despia";
 import { desktopNative } from "@/lib/desktopNative";
 import { subscribeDesktopInbox } from "@/lib/desktopInbox";
+import { isWorkspaceTab, workspaceSection, workspaceTab } from "@/lib/workspaceNavigation";
 
 const Index = () => {
   useLanguage();
@@ -176,6 +177,16 @@ const Index = () => {
   // Scroll restoration: remember where you were on each tab.
   const scrollPos = useRef<Record<string, number>>({});
   const { user: authUser, loading: authLoading } = useAuth();
+  const desktopStarted = useRef(false);
+  useEffect(() => {
+    if (!isDesktop && activeTab.startsWith("workspace-")) setActiveTab("dashboard");
+  }, [isDesktop, activeTab]);
+  useEffect(() => {
+    if (isDesktop && authUser && !isTenant && !desktopStarted.current) {
+      desktopStarted.current = true;
+      setActiveTab("dashboard");
+    }
+  }, [isDesktop, authUser?.id, isTenant]);
   useEffect(() => {
     setDesktopUnread(0);
     if (!authUser) return;
@@ -250,7 +261,7 @@ const Index = () => {
   }
 
   const renderDashboard = () => {
-    if (isDesktop && !isTenant) return <ProviderWorkspace role={role} />;
+    if (isDesktop && !isTenant) return <ProviderWorkspace role={role} section={workspaceSection(activeTab)} onSectionChange={section => changeTab(workspaceTab(section))} />;
     const goHome = () => setActiveTab("home");
     const kycProps = {
       autoOpenKYC: showKYCFromNotification,
@@ -271,7 +282,7 @@ const Index = () => {
   };
 
   return wrapDesktop(
-    <div className="min-h-dvh w-full bg-background relative">
+    <div className={`${isDesktop ? "min-h-full" : "min-h-dvh"} w-full bg-background relative`}>
       {/* In-app notification toast */}
       {toast && (
         <NotificationToast
@@ -298,11 +309,11 @@ const Index = () => {
         />
       )}
 
-      <div key={activeTab} className="animate-fade-in">
+      <div key={isDesktop && isWorkspaceTab(activeTab) ? "desktop-workspace" : activeTab} className="animate-fade-in">
       <Suspense fallback={<ScreenFallback />}>
         {activeTab === "home" && <HomeFeed />}
 
-        {activeTab === "dashboard" && renderDashboard()}
+        {(activeTab === "dashboard" || (isDesktop && isWorkspaceTab(activeTab))) && renderDashboard()}
 
         {activeTab === "search" && <ExploreScreen initialSearch={exploreSearchQuery} key={exploreSearchQuery} />}
 

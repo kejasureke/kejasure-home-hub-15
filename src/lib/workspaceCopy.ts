@@ -1,6 +1,9 @@
 /** Desktop copy extends the shared catalog; stored listing data is never translated. */
 export const workspaceCopy: Record<string, string> = {
   "Workspace": "Eneo la kazi",
+  "Reports": "Ripoti",
+  "Main navigation": "Urambazaji mkuu",
+  "KejaSure does not collect rent or deposits.": "KejaSure haikusanyi kodi ya nyumba wala amana.",
   "KejaSure Business": "KejaSure Biashara",
   "Workspace sections": "Sehemu za eneo la kazi",
   "Listings": "Matangazo",

@@ -26,6 +26,7 @@ import HouseHuntingDetails from "./listing/HouseHuntingDetails";
 import { usePaidAccess } from "@/hooks/usePaidAccess";
 import ContactLockNotice from "./ContactLockNotice";
 import { propertyRequestCopy, unlockLine } from "@/lib/requestCopy";
+import { useDesktopMode } from "@/lib/desktopMode";
 
 interface ListingDetailProps {
   property: Property;
@@ -38,6 +39,7 @@ interface ListingDetailProps {
 
 const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompareWith, onSelectProperty }: ListingDetailProps) => {
   useLanguage();
+  const desktop = useDesktopMode();
   const { hasActivePlan, loading: planLoading } = usePaidAccess();
   const { closing, triggerClose } = useOverlayClose(onBack);
   const [currentImage, setCurrentImage] = useState(0);
@@ -81,7 +83,7 @@ const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompar
 
 
   return (
-    <div ref={setRefs} className={`fixed inset-0 z-[60] bg-background overflow-y-auto ${closing ? "animate-slide-down" : "animate-slide-up"}`}>
+    <div ref={setRefs} className={`${desktop ? "desktop-page relative h-full" : "fixed inset-0"} z-[60] bg-background overflow-y-auto ${closing ? "animate-slide-down" : "animate-slide-up"}`}>
 
       {/* Sticky compact header (appears after gallery) */}
       <div

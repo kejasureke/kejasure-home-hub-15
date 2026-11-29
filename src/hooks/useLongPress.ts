@@ -1,5 +1,6 @@
 import { useRef, useCallback } from "react";
 import { haptic } from "@/lib/despia";
+import { isDesktopWindow } from "@/lib/desktopMode";
 
 interface Options {
   delay?: number;
@@ -27,6 +28,7 @@ export function useLongPress(onLongPress: () => void, { delay = 450, moveToleran
   const start = useCallback(
     (x: number, y: number) => {
       firedRef.current = false;
+      if (isDesktopWindow()) return;
       startRef.current = { x, y };
       timerRef.current = setTimeout(() => {
         firedRef.current = true;
@@ -63,7 +65,7 @@ export function useLongPress(onLongPress: () => void, { delay = 450, moveToleran
       onMouseMove: (e: React.MouseEvent) => move(e.clientX, e.clientY),
       onMouseUp: cancel,
       onMouseLeave: cancel,
-      onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+      onContextMenu: (e: React.MouseEvent) => { if (!isDesktopWindow()) e.preventDefault(); },
     },
     didFire: () => firedRef.current,
   };

@@ -1,12 +1,14 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { computeDesktopMode, isDesktopWindow } from "./desktopMode";
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { delete window.kejasureDesktop; vi.restoreAllMocks(); });
 
 describe("computeDesktopMode", () => {
   it("keeps mobile at 768px", () => expect(computeDesktopMode(768, "Mozilla")).toBe(false));
   it("uses desktop above 768px", () => expect(computeDesktopMode(769, "Mozilla")).toBe(true));
   it("always mobile inside Despia", () => expect(computeDesktopMode(1920, "Mozilla Despia/1.0")).toBe(false));
+  it("uses the native desktop program even below 769px", () => expect(computeDesktopMode(600, "Mozilla", true)).toBe(true));
+  it("never replaces Despia with desktop even when the bridge exists", () => expect(computeDesktopMode(600, "Despia", true)).toBe(false));
   it("rechecks desktop restrictions after resizing a phone window", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla");
     const width = vi.spyOn(window, "innerWidth", "get");

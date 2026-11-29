@@ -1,6 +1,7 @@
 import { useRef, useState, useCallback, type ReactNode } from "react";
 import { RefreshCw } from "lucide-react";
 import { haptic } from "@/lib/despia";
+import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 
 interface PullToRefreshProps {
   onRefresh: () => void | Promise<void>;
@@ -22,6 +23,7 @@ const PullToRefresh = ({
   className = "",
   threshold = 72,
 }: PullToRefreshProps) => {
+  const desktop = useDesktopMode();
   const startY = useRef<number | null>(null);
   const armed = useRef(false);
   const crossedThreshold = useRef(false);
@@ -42,6 +44,7 @@ const PullToRefresh = ({
   };
 
   const onTouchStart = useCallback((e: React.TouchEvent) => {
+    if (isDesktopWindow()) return;
     if (refreshing) return;
     if (!atTop(e.target)) return;
     startY.current = e.touches[0].clientY;
@@ -84,6 +87,7 @@ const PullToRefresh = ({
   }, [onRefresh, refreshing, threshold]);
 
   const progress = Math.min(1, pull / threshold);
+  if (desktop) return <div className={className}>{children}</div>;
 
   return (
     <div

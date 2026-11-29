@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { haptic } from "@/lib/despia";
+import { useDesktopMode, isDesktopWindow } from "@/lib/desktopMode";
 
 /**
  * App-wide native gestures:
@@ -36,12 +37,15 @@ function findButton(root: HTMLElement, icons: string[]): HTMLElement | null {
 }
 
 const NativeGestures = () => {
+  const desktop = useDesktopMode();
   const [edgeDx, setEdgeDx] = useState(0);
   const edge = useRef<{ x: number; y: number; on: boolean }>({ x: 0, y: 0, on: false });
   const sheet = useRef<{ el: HTMLElement; y: number; dy: number } | null>(null);
 
   useEffect(() => {
+    if (desktop) return;
     const onStart = (e: TouchEvent) => {
+      if (isDesktopWindow()) return;
       const t = e.touches[0];
       if (!t) return;
       // Edge swipe-back
@@ -137,9 +141,9 @@ const NativeGestures = () => {
       document.removeEventListener("touchend", onEnd);
       document.removeEventListener("touchcancel", onEnd);
     };
-  }, []);
+  }, [desktop]);
 
-  if (edgeDx <= 0) return null;
+  if (desktop || edgeDx <= 0) return null;
   const p = Math.min(1, edgeDx / 80);
   return (
     <div

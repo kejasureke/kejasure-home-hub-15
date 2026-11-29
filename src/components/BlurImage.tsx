@@ -1,5 +1,6 @@
 import { useState, ImgHTMLAttributes } from "react";
 import logoIconGreen from "@/assets/logo-icon-green.png";
+import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 
 interface BlurImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -25,6 +26,7 @@ const BlurImage = ({
   onLoad,
   ...rest
 }: BlurImageProps) => {
+  const desktop = useDesktopMode();
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const loaded = loadedSrc === src;
   return (
@@ -42,11 +44,11 @@ const BlurImage = ({
         alt={alt}
         loading={loading}
         decoding={decoding}
-        draggable={false}
-        onContextMenu={(e) => e.preventDefault()}
-        onDragStart={(e) => e.preventDefault()}
+        draggable={desktop}
+        onContextMenu={(e) => { if (!isDesktopWindow()) e.preventDefault(); }}
+        onDragStart={(e) => { if (!isDesktopWindow()) e.preventDefault(); }}
         onLoad={(event) => { setLoadedSrc(src); onLoad?.(event); }}
-        style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none", ...(rest.style || {}) }}
+        style={{ ...(desktop ? {} : { WebkitTouchCallout: "none", WebkitUserSelect: "none" }), ...(rest.style || {}) }}
         className={`${className} transition-opacity duration-300 motion-reduce:transition-none ${
           loaded ? "opacity-100" : "opacity-0"
         }`}

@@ -16,6 +16,7 @@ import { useDesktopMode } from "@/lib/desktopMode";
 import { unlinkThisComputer } from "@/lib/deviceLink";
 import { supabase } from "@/integrations/supabase/client";
 import { desktopNative, confirmDesktopAction } from "@/lib/desktopNative";
+import DesktopWindow from "@/components/desktop/DesktopWindow";
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -506,4 +507,6 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
   );
 };
 
-export default SettingsScreen;
+export default function AdaptiveSettingsScreen(props: SettingsScreenProps) {
+  return <DesktopWindow title="Settings" onClose={props.onBack}><SettingsScreen {...props} /></DesktopWindow>;
+}
