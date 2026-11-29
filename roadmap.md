@@ -44,13 +44,14 @@
 - [x] Verify desktop workspace navigation, filtering, confirmed bulk-edit save/read-back and CSV download using a signed-in temporary agency account; checked wide/small windows and mobile isolation.
 - [ ] Verify populated calendar and two-person chat flow — no established test conversation/appointment available; empty views checked, shared chat logic unchanged.
 - [ ] Enforce desktop premium tools beyond display gates — requires server-side entitlement enforcement outside this frontend delivery.
-- [ ] Prepare matching Windows/Mac downloads — waiting for existing Tauri project upload; no replacement wrapper introduced.
+- [x] Inspect uploaded Tauri wrapper and prepare a clean source ZIP with 800×600 minimum window, corrected desktop description and native build instructions; startup redirect and phone-link screen checked at 800×600 and 1920×1080 without overflow.
+- [ ] Prepare matching Windows/Mac installers — source is ready; Windows target/toolchain absent here, macOS requires a Mac, and signing plus native installation/phone-link verification remain pending.
 - [ ] Shared team workspace — deferred until protected staff access is available; no simulated invitations.
 - [x] Improve property/service sample resolution, remove private-note recompression and audit photo displays/uploads; verified 1920×1080, 1440×900, 720×720 and 393×852 at 2× density plus original-size private-photo save/reopen; existing records untouched.
 - [x] Replace the fixed desktop column with fluid full-window layouts and responsive grids across mobile and desktop; verified at 1920×1080, 1440×900, 1000×700, 768×1024 and 393×852, including live resizing.
 - [x] Remove the wide-screen phone-only blocker; desktop shell + centred column, mobile/Despia untouched.
 - [x] Confirm the live site no longer ships the phone-only message.
-- [ ] Tell the user which Tauri setup they have and the exact fix — blocked: they uploaded tsconfig.json, need src-tauri/tauri.conf.json.
+- [x] Identify the uploaded Tauri setup: hosted-site wrapper loading kejasureapp.lovable.app; website updates need publishing, wrapper updates need native builds.
 - [x] Click through every desktop screen (listing detail, chat, dashboards) at 1280x900 and 1000x700 — all open, no phone-only message.
 
 # Store payments (subscriptions + boosts)
