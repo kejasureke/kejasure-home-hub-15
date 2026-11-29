@@ -698,7 +698,10 @@ export type Database = {
           body: string | null
           conversation_id: string
           created_at: string
+          flagged: boolean
+          hidden_at: string | null
           id: string
+          moderation_reason: string | null
           read_at: string | null
           sender_id: string
         }
@@ -707,7 +710,10 @@ export type Database = {
           body?: string | null
           conversation_id: string
           created_at?: string
+          flagged?: boolean
+          hidden_at?: string | null
           id?: string
+          moderation_reason?: string | null
           read_at?: string | null
           sender_id: string
         }
@@ -716,7 +722,10 @@ export type Database = {
           body?: string | null
           conversation_id?: string
           created_at?: string
+          flagged?: boolean
+          hidden_at?: string | null
           id?: string
+          moderation_reason?: string | null
           read_at?: string | null
           sender_id?: string
         }

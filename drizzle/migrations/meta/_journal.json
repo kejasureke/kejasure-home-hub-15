@@ -134,6 +134,20 @@
       "when": 1795905177059,
       "tag": "0018_blocks_and_report_review",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795914485524,
+      "tag": "0019_chat_moderation",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795914498199,
+      "tag": "0020_chat_moderation_guard_fix",
+      "breakpoints": true
     }
   ]
 }

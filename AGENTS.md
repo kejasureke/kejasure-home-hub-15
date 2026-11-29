@@ -14,7 +14,7 @@
 - Use the shared paid-access hook for contact and booking UI; require both a current account subscription and booking acceptance for phone reveals, because cached booking status alone is not paid entitlement.
 - Profile plan labels and paid action gates use the same subscription window check; never reveal generated phone numbers or auto-accept bookings, because local simulations are not account entitlement or provider consent.
 - Keep supplemental listing disclosures and private viewing notes in the shared house-hunting module; local-only observations must never imply a provider notification or a shared listing update.
-- Low-data galleries must not mount property images until explicitly requested; commute displays use supplied provider estimates, never invented routes or fares.
+- Low-data galleries mount images only on request; commute displays use provider estimates, never invented routes/fares.
 
 ## Legal content
 - Translate app-owned display copy through the shared language store and catalog at render time; preserve canonical stored values and user-authored content so switching languages never changes account or listing data.
@@ -37,17 +37,18 @@
 - Provider inboxes read requests through the incoming-requests database function, so providers see only a tenant's first name, never the full profile.
 
 ## Desktop layout
-- Desktop mode (width >768px and user agent without "despia") wraps the same Index screens in DesktopShell/DesktopFrame; mobile and Despia render untouched, because the Despia build must stay identical. DesktopFrame's transform keeps screens' fixed headers and sheets inside the content column.
+- Desktop mode (>768px, UA without "despia") wraps Index screens in DesktopShell/DesktopFrame; mobile/Despia untouched so the Despia build stays identical. DesktopFrame's transform keeps fixed headers/sheets in the content column.
 
 ## Store payments
 - All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.
 
 ## Desktop linking
-- Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers check every 5s and on focus and sign out locally only, so the phone stays signed in.
+- Desktop never signs up or pays: it shows a QR from the device-link function and a signed-in phone approves it; the QR carries only a scan secret while the computer keeps a separate poll secret, so a photo of the QR cannot receive the session. Linked computers poll every 5s/on focus and sign out locally only.
 
 ## Moderation
 - Blocks live in user_blocks; message and booking triggers reject blocked pairs both ways, and the app only hides blocked owners' listings, because client filtering alone can't stop contact.
 - Reports always start open (trigger); 3 distinct reporters auto-archive a listing, and only admins can set or lift 'rejected' (takedown) or re-activate an auto-hidden listing, so owners can't undo moderation.
+- Chat screening, edit locks and 3-report auto-hide live in DB triggers; UI only shows flags (clients insert directly).
 
 ## Guest browsing
 - Mobile opens straight into browsing without an account; sign-up/login opens as an overlay only via openSignIn() (src/lib/guestGate.ts) from contact/request locks and the Chats/Profile tabs, because forced sign-up before browsing hurts first use. Desktop still requires phone linking.

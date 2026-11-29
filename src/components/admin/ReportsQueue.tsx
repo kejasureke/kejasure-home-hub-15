@@ -21,13 +21,18 @@ const ReportsQueue = () => {
     const map = new Map<string, Group>();
     for (const r of rows) {
       const key = `${r.target_type}:${r.target_id}`;
-      const g = map.get(key) ?? { key, type: r.target_type, targetId: r.target_id, reports: [], title: r.target_type === "user" ? "User account" : "Listing", oldest: Date.parse(r.created_at) };
+      const g = map.get(key) ?? { key, type: r.target_type, targetId: r.target_id, reports: [], title: r.target_type === "user" ? "User account" : r.target_type === "message" ? "Chat message" : "Listing", oldest: Date.parse(r.created_at) };
       g.reports.push(r); map.set(key, g);
     }
     const listingIds = [...map.values()].filter((g) => g.type === "listing").map((g) => g.targetId);
     if (listingIds.length) {
       const { data: ls } = await supabase.from("listings").select("id,title,status").in("id", listingIds);
       for (const l of ls ?? []) { const g = map.get(`listing:${l.id}`); if (g) { g.title = l.title; g.listingStatus = l.status; } }
+    }
+    const msgIds = [...map.values()].filter((g) => g.type === "message").map((g) => g.targetId);
+    if (msgIds.length) {
+      const { data: ms } = await supabase.from("messages").select("id,body,hidden_at").in("id", msgIds);
+      for (const m of ms ?? []) { const g = map.get(`message:${m.id}`); if (g) { g.title = `Chat: “${(m.body ?? "attachment").slice(0, 80)}”`; g.listingStatus = m.hidden_at ? "archived" : "active"; } }
     }
     setGroups([...map.values()].sort((a, b) => b.reports.length - a.reports.length || a.oldest - b.oldest));
     setLoading(false);
@@ -38,6 +43,11 @@ const ReportsQueue = () => {
     supabase.from("reports").update({ status }).in("id", g.reports.map((r) => r.id));
 
   const takeDown = async (g: Group) => {
+    if (g.type === "message") {
+      const { error } = await supabase.from("messages").update({ hidden_at: new Date().toISOString(), moderation_reason: "admin_removed" }).eq("id", g.targetId);
+      if (error) { toast({ title: "Couldn't hide message", variant: "destructive" }); return; }
+      await closeReports(g, "resolved"); toast({ title: "Message removed" }); void load(); return;
+    }
     const q = supabase.from("listings").update({ status: "rejected" });
     const { error } = g.type === "user" ? await q.eq("owner_id", g.targetId).in("status", ["active", "archived"]) : await q.eq("id", g.targetId);
     if (error) { toast({ title: "Couldn't take down", variant: "destructive" }); return; }
@@ -47,7 +57,8 @@ const ReportsQueue = () => {
   };
   const dismiss = async (g: Group) => {
     await closeReports(g, "dismissed");
-    if (g.listingStatus === "archived") await supabase.from("listings").update({ status: "active" }).eq("id", g.targetId);
+    if (g.type === "message" && g.listingStatus === "archived") await supabase.from("messages").update({ hidden_at: null }).eq("id", g.targetId);
+    else if (g.listingStatus === "archived") await supabase.from("listings").update({ status: "active" }).eq("id", g.targetId);
     toast({ title: "Reports dismissed" });
     void load();
   };
@@ -74,7 +85,7 @@ const ReportsQueue = () => {
             </p>
             <div className="flex gap-2 mt-3">
               {g.reports[0].status === "open" && <button onClick={() => startReview(g)} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Start review</button>}
-              <button onClick={() => takeDown(g)} className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">{g.type === "user" ? "Take down all listings" : "Take down"}</button>
+              <button onClick={() => takeDown(g)} className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">{g.type === "user" ? "Take down all listings" : g.type === "message" ? "Remove message" : "Take down"}</button>
               <button onClick={() => dismiss(g)} className="flex-1 py-2 rounded-lg bg-secondary text-foreground text-[10px] font-semibold">Dismiss{g.listingStatus === "archived" ? " & restore" : ""}</button>
             </div>
           </div>

@@ -6,6 +6,8 @@ import { scanMessage } from "@/lib/trust";
 import { ShieldAlert } from "lucide-react";
 import { haptic } from "@/lib/despia";
 import { supabase } from "@/integrations/supabase/client";
+import { trustApi } from "@/lib/backend";
+import { toast } from "@/hooks/use-toast";
 
 interface ChatScreenProps {
   onBack: () => void;
@@ -25,6 +27,8 @@ interface Message {
   time: string;
   status?: "sending" | "sent" | "delivered" | "seen";
   replyTo?: string;
+  flagged?: boolean;
+  hidden?: boolean;
 }
 
 const isUuid = (v?: string) => !!v && /^[0-9a-f-]{36}$/i.test(v);
@@ -50,6 +54,14 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
     return () => { cancelled = true; window.clearInterval(t); };
   }, [conversationId, canChat]);
   const [isTyping, setIsTyping] = useState(false);
+  const [reportMsg, setReportMsg] = useState<Message | null>(null);
+  const submitMessageReport = async (reason: string) => {
+    const m = reportMsg; setReportMsg(null);
+    if (!m || !isUuid(m.id)) return;
+    const { error } = await trustApi.report("message", m.id, reason);
+    toast(error ? { title: translate("Couldn't send report"), variant: "destructive" }
+      : { title: translate("Report sent"), description: translate("Our team reviews chat reports within 24 hours.") });
+  };
   const [safetyDismissed, setSafetyDismissed] = useState(false);
   const [showPhoneReveal, setShowPhoneReveal] = useState(false);
   const [phoneRevealed, setPhoneRevealed] = useState(false);
@@ -75,6 +87,8 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
         image: r.attachment_url ?? undefined,
         sender: r.sender_id === user.id ? "me" : "other",
         time: fmtTime(r.created_at),
+        flagged: !!r.flagged,
+        hidden: !!r.hidden_at,
         status: r.sender_id === user.id ? (r.read_at ? "seen" : "sent") : undefined,
       });
       const { data } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at").limit(500);
@@ -154,6 +168,9 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
     if (error || !data) {
       setMessages((prev) => prev.filter((m) => m.id !== tempId));
       setMessage(text);
+      if (error?.message?.includes("message_blocked")) {
+        toast({ title: translate("Message not sent"), description: translate("Abusive or threatening language isn't allowed on KejaSure."), variant: "destructive" });
+      }
       haptic("error");
       return;
     }
@@ -161,7 +178,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
     setMessages((prev) => {
       const withoutTemp = prev.filter((m) => m.id !== tempId);
       return withoutTemp.some((m) => m.id === data.id) ? withoutTemp
-        : [...withoutTemp, { id: data.id, text, sender: "me", time: fmtTime(data.created_at), status: "sent" }];
+        : [...withoutTemp, { id: data.id, text, sender: "me", time: fmtTime(data.created_at), status: "sent", flagged: !!(data as any).flagged }];
     });
   };
 
@@ -342,8 +359,16 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
                       </div>
                     </div>
                   ) : (
-                    <>
+                    msg.hidden ? (
+                      <p className="text-xs italic opacity-70">{translate("This message was removed by KejaSure moderation.")}</p>
+                    ) : <>
                       <p className="text-sm leading-relaxed">{msg.text}</p>
+                      {msg.flagged && (
+                        <p className={`mt-1.5 flex items-start gap-1 text-[10px] font-semibold ${msg.sender === "me" ? "text-primary-foreground/90" : "text-destructive"}`}>
+                          <ShieldAlert className="w-3 h-3 shrink-0 mt-px" />
+                          {msg.sender === "me" ? translate("Flagged: KejaSure never handles deposits or viewing fees.") : translate("Caution: never pay a deposit or viewing fee before seeing the home in person.")}
+                        </p>
+                      )}
                       <div className={`flex items-center gap-1 mt-1 ${msg.sender === "me" ? "justify-end" : ""}`}>
                         <span className={`text-[10px] ${msg.sender === "me" ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
                           {msg.time}
@@ -354,6 +379,9 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
                         {msg.status === "sent" && <Check className="w-3 h-3 text-primary-foreground/50" />}
                         {msg.status === "delivered" && <CheckCheck className="w-3 h-3 text-primary-foreground/50" />}
                         {msg.status === "seen" && <CheckCheck className="w-3 h-3 text-primary-foreground" />}
+                        {msg.sender === "other" && isUuid(msg.id) && (
+                          <button onClick={() => setReportMsg(msg)} className="ml-auto text-[10px] text-muted-foreground underline">{translate("Report")}</button>
+                        )}
                       </div>
                     </>
                   )}
@@ -470,6 +498,18 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
               <button onClick={() => setShowPhoneReveal(false)} className="w-full py-3 rounded-xl bg-secondary text-sm font-medium text-secondary-foreground">
                 {translate("Cancel")} </button>
             </div>
+          </div>
+        </div>
+      )}
+      {reportMsg && (
+        <div className="fixed inset-0 z-[70] bg-foreground/40 flex items-end" onClick={() => setReportMsg(null)}>
+          <div className="w-full bg-card rounded-t-3xl p-5 pb-8 animate-slide-up" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-semibold text-sm mb-1">{translate("Report message")}</h3>
+            <p className="text-xs text-muted-foreground mb-4 line-clamp-2">“{reportMsg.text}”</p>
+            {["Asking for money or a deposit", "Harassment or abuse", "Threats", "Spam or fake offer", "Something else"].map((r) => (
+              <button key={r} onClick={() => submitMessageReport(r)} className="w-full text-left py-3 text-sm border-b border-border last:border-0">{translate(r)}</button>
+            ))}
+            <button onClick={() => setReportMsg(null)} className="w-full mt-3 py-3 rounded-xl bg-secondary text-sm font-semibold">{translate("Cancel")}</button>
           </div>
         </div>
       )}
