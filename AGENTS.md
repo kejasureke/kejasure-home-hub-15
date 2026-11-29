@@ -56,3 +56,6 @@
 
 ## Store reviewer account
 - otp-send gives REVIEWER_PHONE the fixed REVIEWER_CODE (secrets) without SMS, so store reviewers can sign in.
+
+## Desktop store review
+- Desktop mode hides every plan, boost, price-to-pay and upgrade prompt (profile, listing form, workspace tier labels/locks, help FAQs, chat notes), because store reviewers reject desktop apps that ask for money outside their store.

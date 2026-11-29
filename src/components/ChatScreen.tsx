@@ -1,3 +1,4 @@
+import { useDesktopMode } from "@/lib/desktopMode";
 import { translate, useLanguage } from "@/lib/language";
 import { ArrowLeft, Send, Paperclip, Phone, MoreVertical, Check, CheckCheck, ShieldCheck, Image, Camera, X, Smile, Mic } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
@@ -36,6 +37,7 @@ const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString("en-KE", { hou
 
 const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, contactOnline, contactVerified = false, propertyContext, conversationId }: ChatScreenProps) => {
   useLanguage();
+  const noPaidOffers = useDesktopMode();
   const [accepted, setAccepted] = useState(false);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -479,7 +481,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
             </div>
             <div className="p-4 rounded-2xl bg-trust/5 border border-trust/20 mb-3">
               <p className="text-xs text-muted-foreground text-center">
-                {translate("Phone numbers require an active subscription and an accepted booking. Payment alone does not unlock contacts.")} </p>
+                {translate(noPaidOffers ? "Phone numbers unlock only after an accepted booking." : "Phone numbers require an active subscription and an accepted booking. Payment alone does not unlock contacts.")} </p>
             </div>
             <div className="p-4 rounded-2xl bg-destructive/5 border border-destructive/20 mb-5 space-y-1.5">
               <div className="flex items-center gap-2">

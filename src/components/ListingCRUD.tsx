@@ -1,3 +1,4 @@
+import { useDesktopMode } from "@/lib/desktopMode";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowLeft, ArrowRight, Camera, Video, X, Check, Zap, MapPin,
@@ -185,10 +186,13 @@ const boostOptions = [
   { days: 30, price: 1200, label: "1 Month" },
 ];
 
-const steps = ["Details", "Location", "Amenities", "Photos", "Boost"];
+const STEPS = ["Details", "Location", "Amenities", "Photos", "Boost"];
 
 const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
   useLanguage();
+  // Desktop never shows boosts, plans or prices to pay (store review rules).
+  const noPaidOffers = useDesktopMode();
+  const steps = noPaidOffers ? [...STEPS.slice(0, 4), "Review"] : STEPS;
   const [extraDetails, setExtraDetails] = useState<HomeDetails>(() => {
     const id = (editData as { id?: string } | undefined)?.id;
     return id ? homeDetails({ id } as import("@/data/mockData").Property) : {};
@@ -625,8 +629,10 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
       if (res.limit) {
         haptic("warning");
         toast.error(t("Listing limit reached"), {
-          description: t("Your {tier} plan allows {cap} active listing(s). Upgrade to add more.").replace("{tier}", t(res.limit.tier)).replace("{cap}", String(res.limit.cap)),
-          action: { label: t("See plans"), onClick: () => setShowPlans(true) },
+          description: noPaidOffers
+            ? t("You've reached your active-listing limit. Mark another listing taken first.")
+            : t("Your {tier} plan allows {cap} active listing(s). Upgrade to add more.").replace("{tier}", t(res.limit.tier)).replace("{cap}", String(res.limit.cap)),
+          ...(noPaidOffers ? {} : { action: { label: t("See plans"), onClick: () => setShowPlans(true) } }),
           duration: 8000,
         });
         return;
@@ -1604,6 +1610,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
         {/* Step 5: Featured Boost */}
         {step === 4 && (
           <div className="space-y-4 animate-fade-in">
+            {!noPaidOffers && (<>
             <h2 className="text-lg font-bold flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-accent" /> Featured Boost
             </h2>
@@ -1668,6 +1675,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
               </div>
             )}
 
+            </>)}
             {/* Preview Summary */}
             <div className="mt-4">
               <h3 className="text-sm font-bold mb-3">Listing Summary</h3>
@@ -1703,7 +1711,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                   <span className="text-muted-foreground">Amenities</span>
                   <span className="font-semibold text-foreground">{form.amenities.length} selected</span>
                 </div>
-                {form.featured && (
+                {form.featured && !noPaidOffers && (
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">Boost</span>
                     <span className="font-semibold text-accent">{form.boostDays} days</span>
@@ -1767,7 +1775,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
           </button>
         )}
       </div>
-      {showPlans && createPortal(
+      {showPlans && !noPaidOffers && createPortal(
         <div className="fixed inset-0 z-[110]">
           <SubscriptionPlans onBack={() => setShowPlans(false)} />
         </div>,

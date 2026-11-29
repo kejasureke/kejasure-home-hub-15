@@ -1,3 +1,4 @@
+import { useDesktopMode } from "@/lib/desktopMode";
 import { useState } from "react";
 import { ArrowLeft, HelpCircle, MessageCircle, ChevronDown, ChevronUp, Send, Star, Phone, Mail, ExternalLink } from "lucide-react";
 import { useOverlayClose } from "@/hooks/useOverlayClose";
@@ -45,6 +46,7 @@ const faqs = [
 ];
 
 const HelpSupportScreen = ({ onBack }: HelpSupportScreenProps) => {
+  const noPaidOffers = useDesktopMode();
   const { closing, triggerClose } = useOverlayClose(onBack);
   const [tab, setTab] = useState<Tab>("faq");
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -87,7 +89,7 @@ const HelpSupportScreen = ({ onBack }: HelpSupportScreenProps) => {
         {/* FAQs */}
         {tab === "faq" && (
           <div className="space-y-2 animate-fade-in">
-            {faqs.map((faq, i) => (
+            {faqs.filter(f => !noPaidOffers || !/free to use|subscription|boost|refund|payments work/i.test(f.q)).map((faq, i) => (
               <div key={i} className="bg-card rounded-2xl card-shadow overflow-hidden">
                 <button
                   onClick={() => setExpandedFaq(expandedFaq === i ? null : i)}

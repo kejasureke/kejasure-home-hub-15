@@ -1,3 +1,4 @@
+import { useDesktopMode } from "@/lib/desktopMode";
 import { translate, useLanguage } from "@/lib/language";
 import { User, Settings, ShieldCheck, Crown, ChevronRight, LogOut, HelpCircle, Bell, BarChart3, Building2, Home, Wrench, Shield, Scale, Search, Star, MapPin, Zap, Briefcase, Palmtree, RefreshCw, Calendar, ShieldAlert, BellRing } from "lucide-react";
 import ScamCheckScreen from "./ScamCheckScreen";
@@ -58,6 +59,7 @@ const ProfileScreen = () => {
   const [showSavedSearches, setShowSavedSearches] = useState(false);
   const [showReviews, setShowReviews] = useState(false);
   const [showSubscription, setShowSubscription] = useState(false);
+  const noPaidOffers = useDesktopMode();
   const [showNeighborhood, setShowNeighborhood] = useState(false);
   const [showBoost, setShowBoost] = useState(false);
   const [showScamCheck, setShowScamCheck] = useState(false);
@@ -120,11 +122,11 @@ const ProfileScreen = () => {
     />
   );
   if (showReviews) return <ReviewRatingFlow onClose={() => setShowReviews(false)} writeOnly={isTenant} />;
-  if (showSubscription) return <SubscriptionPlans onBack={() => setShowSubscription(false)} currentRole={role} />;
+  if (showSubscription && !noPaidOffers) return <SubscriptionPlans onBack={() => setShowSubscription(false)} currentRole={role} />;
   if (showNeighborhood) return <NeighborhoodSafety onBack={() => setShowNeighborhood(false)} />;
   if (showScamCheck) return <ScamCheckScreen onBack={() => setShowScamCheck(false)} />;
   if (showAlerts) return <ListingAlertsScreen onBack={() => setShowAlerts(false)} />;
-  if (showBoost) return <BoostListingFlow onBack={() => setShowBoost(false)} role={role} />;
+  if (showBoost && !noPaidOffers) return <BoostListingFlow onBack={() => setShowBoost(false)} role={role} />;
   if (showNotifications) return (
     <NotificationsScreen
       onBack={() => setShowNotifications(false)}
@@ -167,8 +169,8 @@ const ProfileScreen = () => {
     ...(!isTenant ? [{ icon: dashboardItem.icon, label: dashboardItem.label, subtitle: dashboardItem.subtitle, action: dashboardItem.action }] : []),
     { icon: ShieldAlert, label: "Scam Check", subtitle: "Check a number or listing before you pay", action: () => setShowScamCheck(true) },
     { icon: BellRing, label: "New Listing Alerts", subtitle: "Know the minute a match is listed", action: () => setShowAlerts(true) },
-    ...(!isTenant ? [{ icon: Crown, label: "Subscription Plans", subtitle: "Manage your plan", action: () => setShowSubscription(true) }] : []),
-    ...(!isTenant ? [{ icon: Zap, label: "Boost Listings", subtitle: "Get more visibility", action: () => setShowBoost(true) }] : []),
+    ...(!isTenant && !noPaidOffers ? [{ icon: Crown, label: "Subscription Plans", subtitle: "Manage your plan", action: () => setShowSubscription(true) }] : []),
+    ...(!isTenant && !noPaidOffers ? [{ icon: Zap, label: "Boost Listings", subtitle: "Get more visibility", action: () => setShowBoost(true) }] : []),
     ...(!isTenant ? [{ icon: ShieldCheck, label: "Verification", subtitle: isVerified ? "✓ ID verified" : "Verify your identity", action: () => setShowKYC(true) }] : []),
     { icon: MapPin, label: "Neighborhood Safety", subtitle: "Area scores & insights", action: () => setShowNeighborhood(true) },
     { icon: Scale, label: "Disputes & Safety", subtitle: isTenant ? "Report a viewing problem or unsafe home" : "Report tenant problems & track disputes", action: () => setShowDispute(true) },
@@ -268,7 +270,7 @@ const ProfileScreen = () => {
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-semibold">
                 <ShieldCheck className="w-3 h-3" /> {translate("Phone verified")} </span>
             )}
-            {isTenant ? null : me.activePlan ? (
+            {isTenant || noPaidOffers ? null : me.activePlan ? (
               <span className="tier-badge-premium inline-block capitalize">{me.activePlan} {translate("plan")}</span>
             ) : (
               <button
