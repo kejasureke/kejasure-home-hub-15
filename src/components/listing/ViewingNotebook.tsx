@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { fileToDataUrl } from "@/lib/imageIntegrity";
 
 const checks = ["Water", "Noise", "Mobile signal", "Damp", "Security", "Access"];
 export default function ViewingNotebook({ property, onClose }: { property?: Property; onClose: () => void }) {
@@ -24,15 +25,7 @@ export default function ViewingNotebook({ property, onClose }: { property?: Prop
   const addPhotos = async (files: FileList | null) => {
     if (!files || !draft) return;
     try {
-      const images = await Promise.all(Array.from(files).filter(f => f.type.startsWith("image/")).slice(0, 4 - draft.photos.length).map(file => new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image(); img.onerror = reject;
-          img.onload = () => { const canvas = document.createElement("canvas"); const ratio = Math.min(1, 900 / Math.max(img.width, img.height)); canvas.width = img.width * ratio; canvas.height = img.height * ratio; canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", .65)); };
-          img.src = String(reader.result);
-        }; reader.readAsDataURL(file);
-      })));
+      const images = await Promise.all(Array.from(files).filter(f => f.type.startsWith("image/")).slice(0, 4 - draft.photos.length).map(fileToDataUrl));
       update({ photos: [...draft.photos, ...images] });
     } catch { toast.error(t("Could not save photo")); }
   };

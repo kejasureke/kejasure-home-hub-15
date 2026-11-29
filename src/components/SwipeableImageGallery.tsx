@@ -91,6 +91,7 @@ const SwipeableImageGallery = ({
           <div key={i} className="w-full h-full shrink-0 snap-center">
             {lowData && !loadedImages.includes(src) ? <div className="w-full h-full bg-secondary flex flex-col justify-center items-center gap-3"><ImageIcon className="size-8 text-muted-foreground" /><Button size="sm" variant="outline" onClick={e => { e.stopPropagation(); setLoadedImages(s => [...s, src]); }}>{translate("Load photo")}</Button></div> : <BlurImage
               src={src}
+              loading={lazy ? "lazy" : "eager"}
               alt={`${alt} ${i + 1}`}
               wrapperClassName="w-full h-full"
               onClick={(e) => {

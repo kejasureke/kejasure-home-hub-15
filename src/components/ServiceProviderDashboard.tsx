@@ -1,3 +1,4 @@
+import { samplePortfolioPhotos } from "@/data/samplePortfolioPhotos";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
 import ProviderReferences from "./ProviderReferences";
@@ -80,33 +81,33 @@ const initialPortfolio = [
   {
     id: "p1", title: "Kitchen Renovation", category: "Plumbing", rating: 5.0, reviews: 12,
     photos: [
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=400&h=300&fit=crop",
+      samplePortfolioPhotos["1556909114-f6e7ad7d3136"],
+      samplePortfolioPhotos["1484154218962-a197022b5858"],
+      samplePortfolioPhotos["1556909172-54557c7e4fb7"],
     ],
     beforeAfter: {
-      before: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
-      after: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=300&fit=crop",
+      before: samplePortfolioPhotos["1556909114-f6e7ad7d3136"],
+      after: samplePortfolioPhotos["1484154218962-a197022b5858"],
     },
   },
   {
     id: "p2", title: "Office Wiring", category: "Electrical", rating: 4.9, reviews: 8,
     photos: [
-      "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+      samplePortfolioPhotos["1621905252507-b35492cc74b4"],
+      samplePortfolioPhotos["1558618666-fcd25c85f82e"],
     ],
     beforeAfter: {
-      before: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop",
-      after: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+      before: samplePortfolioPhotos["1621905252507-b35492cc74b4"],
+      after: samplePortfolioPhotos["1558618666-fcd25c85f82e"],
     },
   },
   {
     id: "p3", title: "Full House Move", category: "Moving", rating: 4.8, reviews: 23,
     photos: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7c3376?w=400&h=300&fit=crop",
+      samplePortfolioPhotos["1600585154340-be6161a56a0c"],
+      samplePortfolioPhotos["1600596542815-ffad4c1539a9"],
+      samplePortfolioPhotos["1600607687939-ce8a6c25118c"],
+      samplePortfolioPhotos["1600566753376-12c8ab7c3376"],
     ],
   },
 ];
@@ -925,11 +926,11 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                     onClick={() => {
                       // Simulate photo upload with random Unsplash images
                       const mockPhotos = [
-                        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-                        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-                        "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&h=300&fit=crop",
-                        "https://images.unsplash.com/photo-1560185008-b033106af5c8?w=400&h=300&fit=crop",
-                        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
+                        samplePortfolioPhotos["1560448204-e02f11c3d0e2"],
+                        samplePortfolioPhotos["1502672260266-1c1ef2d93688"],
+                        samplePortfolioPhotos["1560185007-cde436f6a4d0"],
+                        samplePortfolioPhotos["1560185008-b033106af5c8"],
+                        samplePortfolioPhotos["1600585154340-be6161a56a0c"],
                       ];
                       const available = mockPhotos.filter((p) => !newProjectPhotos.includes(p));
                       if (available.length > 0) {
@@ -977,14 +978,14 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                     <div className="grid grid-cols-2 gap-2">
                       {([
                         { label: "Before", photo: beforePhoto, setter: setBeforePhoto, mocks: [
-                          "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
-                          "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop",
-                          "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&h=300&fit=crop",
+                          samplePortfolioPhotos["1556909114-f6e7ad7d3136"],
+                          samplePortfolioPhotos["1621905252507-b35492cc74b4"],
+                          samplePortfolioPhotos["1503387762-592deb58ef4e"],
                         ] },
                         { label: "After", photo: afterPhoto, setter: setAfterPhoto, mocks: [
-                          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=300&fit=crop",
-                          "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
-                          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
+                          samplePortfolioPhotos["1484154218962-a197022b5858"],
+                          samplePortfolioPhotos["1558618666-fcd25c85f82e"],
+                          samplePortfolioPhotos["1600585154340-be6161a56a0c"],
                         ] },
                       ] as const).map((slot) => (
                         <div key={slot.label}>

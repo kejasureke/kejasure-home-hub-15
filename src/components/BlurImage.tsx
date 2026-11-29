@@ -20,9 +20,13 @@ const BlurImage = ({
   className = "",
   wrapperClassName = "",
   watermark = true,
+  loading = "lazy",
+  decoding = "async",
+  onLoad,
   ...rest
 }: BlurImageProps) => {
-  const [loaded, setLoaded] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const loaded = loadedSrc === src;
   return (
     <div className={`relative overflow-hidden select-none ${wrapperClassName}`}>
       <div
@@ -33,17 +37,18 @@ const BlurImage = ({
       />
       <img
         {...rest}
+        key={src}
         src={src}
         alt={alt}
-        loading="lazy"
-        decoding="async"
+        loading={loading}
+        decoding={decoding}
         draggable={false}
         onContextMenu={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
-        onLoad={() => setLoaded(true)}
+        onLoad={(event) => { setLoadedSrc(src); onLoad?.(event); }}
         style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none", ...(rest.style || {}) }}
-        className={`${className} transition-[filter,opacity] duration-500 ${
-          loaded ? "blur-0 opacity-100" : "blur-md opacity-0"
+        className={`${className} transition-opacity duration-300 motion-reduce:transition-none ${
+          loaded ? "opacity-100" : "opacity-0"
         }`}
       />
 
