@@ -37,7 +37,7 @@
 - Provider inboxes read requests through the incoming-requests database function, so providers see only a tenant's first name, never the full profile.
 
 ## Desktop layout
-- Desktop mode (>768px, non-Despia) uses DesktopShell/DesktopFrame; all layouts fill available width with responsive grids, and fixed overlays stay inside the content area.
+- Desktop mode (>768px, non-Despia) uses DesktopShell/DesktopFrame with fluid grids and content-contained overlays; collapsed menu occupies its own rail to prevent text overlap.
 
 ## Store payments
 - All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.

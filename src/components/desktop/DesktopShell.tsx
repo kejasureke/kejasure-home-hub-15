@@ -3,6 +3,7 @@ import { Home, Search, MessageCircle, User, Heart, LayoutDashboard, PanelLeftClo
 import { translate, useLanguage } from "@/lib/language";
 import logoIcon from "@/assets/logo-icon-green.png";
 import DesktopFrame from "./DesktopFrame";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   activeTab: string;
@@ -30,10 +31,13 @@ const DesktopShell = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0,
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-background">
       {!open && (
-        <button onClick={() => toggle(true)} aria-label="Show menu" title="Show menu"
-          className="fixed top-4 left-4 z-[70] w-10 h-10 rounded-xl bg-card card-shadow flex items-center justify-center text-foreground hover:bg-muted">
-          <PanelLeftOpen className="w-5 h-5" />
-        </button>
+        <aside className="w-16 shrink-0 bg-background border-r border-border flex flex-col items-center pt-safe-compact">
+          <Button variant="ghost" size="icon" onClick={() => toggle(true)}
+            aria-label={translate("Show menu")} title={translate("Show menu")}
+            className="shrink-0 text-foreground">
+            <PanelLeftOpen />
+          </Button>
+        </aside>
       )}
       {open && <aside className="w-56 xl:w-64 shrink-0 bg-background flex flex-col">
         <div className="flex items-center gap-3 px-4 xl:px-6 py-6">
