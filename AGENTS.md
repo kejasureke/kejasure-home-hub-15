@@ -64,3 +64,6 @@
 ## Desktop store review
 - Desktop mode hides every plan, boost, price-to-pay and upgrade prompt (profile, listing form, workspace tier labels/locks, help FAQs, chat notes), because store reviewers reject desktop apps that ask for money outside their store.
 - Use shared desktop detection for purchase-screen wrappers and recheck it in payment actions, so resizing cannot bypass hidden controls; keep the desktop fallback in DesktopPlanNotice.
+
+## Store purchases
+- Phone-app purchases go through Despia RevenueCat (`src/lib/storePurchases.ts`); access is granted only by the store-webhook function from `public.store_products`, because client purchase callbacks can be faked. Boosts attach to the listing recorded by `start_store_boost` just before purchase.

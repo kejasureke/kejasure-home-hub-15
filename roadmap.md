@@ -67,3 +67,4 @@
 - [ ] Waiting on user: enable camera permission in Despia build for QR scanning
 - [ ] Waiting on user: create boost products in App Store Connect, Google Play and RevenueCat (12 consumables: boost_<silver|gold|hotdeal>_<landlord|agency|host|service>)
 - [ ] Then: boosts in the Despia app pay via in-app purchase; backend verifies the purchase before activating; web/desktop keep M-Pesa
+- [ ] Store purchases go live — waits on: RevenueCat project linked in Despia, matching products in App Store Connect / Google Play (codes in store_products), webhook URL + REVENUECAT_WEBHOOK_SECRET saved, then a sandbox test purchase on a phone.
