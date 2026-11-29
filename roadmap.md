@@ -45,6 +45,7 @@
 - [ ] Verify populated calendar and two-person chat flow — no established test conversation/appointment available; empty views checked, shared chat logic unchanged.
 - [ ] Enforce desktop premium tools beyond display gates — requires server-side entitlement enforcement outside this frontend delivery.
 - [x] Inspect uploaded Tauri wrapper and prepare a clean source ZIP with 800×600 minimum window, corrected desktop description and native build instructions; startup redirect and phone-link screen checked at 800×600 and 1920×1080 without overflow.
+- [x] Replace the default Tauri app icon with the KejaSure brand mark: macOS .icns, Windows .ico, Linux PNGs and Windows tiles, with a simplified 16–32 px variant; rendered output checked at 16/24/32/48/128/256.
 - [ ] Prepare matching Windows/Mac installers — source is ready; Windows target/toolchain absent here, macOS requires a Mac, and signing plus native installation/phone-link verification remain pending.
 - [ ] Shared team workspace — deferred until protected staff access is available; no simulated invitations.
 - [x] Improve property/service sample resolution, remove private-note recompression and audit photo displays/uploads; verified 1920×1080, 1440×900, 720×720 and 393×852 at 2× density plus original-size private-photo save/reopen; existing records untouched.
