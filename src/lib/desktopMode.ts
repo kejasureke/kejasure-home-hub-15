@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { isDespia } from "@/lib/despia";
+import { desktopNative } from "./desktopNative";
 
 export const DESKTOP_MIN_WIDTH = 769;
 
@@ -13,7 +14,7 @@ export const DESKTOP_PLAN_NOTICE = "Manage your plan and boosts in the KejaSure 
 
 /** Read at action time as well as render time, including immediately after a resize. */
 export function isDesktopWindow(): boolean {
-  return typeof window !== "undefined" && !isDespia() && computeDesktopMode(window.innerWidth, navigator.userAgent, !!window.kejasureDesktop);
+  return typeof window !== "undefined" && !isDespia() && computeDesktopMode(window.innerWidth, navigator.userAgent, !!desktopNative());
 }
 
 export function useDesktopMode(): boolean {

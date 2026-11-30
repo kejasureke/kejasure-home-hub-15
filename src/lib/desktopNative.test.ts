@@ -6,12 +6,25 @@ import { downloadWorkspaceCsv } from "./desktopWorkspace";
 const despia = vi.hoisted(() => vi.fn());
 vi.mock("despia-native", () => ({ default: despia }));
 const desktopUA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
-const bridge = () => ({ notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn().mockResolvedValue([]), saveFile: vi.fn().mockResolvedValue(undefined), authenticate: vi.fn().mockResolvedValue({ ok: true, available: true }) });
+const bridge = () => ({ isDesktop: true, savePortfolio: vi.fn(), loadPortfolio: vi.fn(), notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn().mockResolvedValue([]), saveFile: vi.fn().mockResolvedValue(undefined), authenticate: vi.fn().mockResolvedValue({ ok: true, available: true }) });
 let testBridge: ReturnType<typeof bridge>;
-beforeEach(() => { vi.clearAllMocks(); vi.spyOn(navigator, "userAgent", "get").mockReturnValue(desktopUA); testBridge = bridge(); window.kejasureDesktop = testBridge; });
+beforeEach(() => { vi.clearAllMocks(); vi.spyOn(navigator, "userAgent", "get").mockReturnValue(desktopUA); vi.spyOn(document, "hasFocus").mockReturnValue(false); testBridge = bridge(); window.kejasureDesktop = testBridge; });
 afterEach(() => { delete window.kejasureDesktop; vi.restoreAllMocks(); });
 
 describe("Optional KejaSure desktop bridge", () => {
+  it("requires isDesktop to be exactly true", async () => {
+    testBridge.isDesktop = false;
+    expect(desktopNative()).toBeUndefined();
+    await pickDesktopFiles();
+    expect(testBridge.pickFiles).not.toHaveBeenCalled();
+    delete window.kejasureDesktop?.isDesktop;
+    expect(desktopNative()).toBeUndefined();
+  });
+  it("does not show system notifications while focused", () => {
+    vi.spyOn(document, "hasFocus").mockReturnValue(true);
+    notifyDesktop("focused-message", "New message", "Hello");
+    expect(testBridge.notify).not.toHaveBeenCalled();
+  });
   it("does not infer a bridge from a wide browser window", async () => {
     delete window.kejasureDesktop;
     expect(desktopNative()).toBeUndefined();

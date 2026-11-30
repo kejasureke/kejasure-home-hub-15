@@ -6,3 +6,4 @@
 - Embed the shared chat inside a transformed pane so existing contact locks, moderation and fixed overlays remain conversation-scoped.
 - Confirm price/description edits before saving, preserve blank bulk fields, and never bulk-reactivate moderated listings; this protects records and existing availability rules.
 - Extend the shared language catalog for workspace display copy; never translate stored user-authored fields.
+- Store only allowlisted owner portfolio fields and loaded photo bytes through the native account-scoped cache, under 12 MB; offline copies are read-only and never grant premium access or contain credentials/payment records.

@@ -43,6 +43,9 @@
 - [x] Real provider request inbox (accept/decline) in every dashboard
 
 # Desktop app (Tauri v2)
+- [x] Connect installed desktop bridge only with isDesktop=true; background enquiry/booking/message notifications and native-only files; 63 focused checks pass. Actual OS dialogs/notifications still require Mac/Windows verification.
+- [x] Save an account-scoped, allowlisted portfolio below 12 MB; a signed-in test agency's own draft and loaded photo (4.2 MB) reopened after network failure/offline, with savedAt and read-only controls; empty-cache and reconnection checks passed.
+- [x] Export root-relative index.html/assets ZIP without a service worker or Lovable badge; packaged phone-link startup rendered at 910×689 with no missing assets/errors; phone/Despia isolation verified with a simulated bridge.
 - [x] Give native/wide desktop windows system typography, persistent workspace navigation, contained windows and standard mouse interactions; verified with an authenticated agency test account at 1440px/1000px and a simulated native 600px window, including real CSV read-back, hover/selection/right-click, bounded form/Escape close, and phone/Despia isolation; 48 focused tests pass.
 - [ ] Sign desktop installers and complete each store listing's linked-workspace screenshots, privacy link and age rating — requires the owner's Apple/Windows signing identities, native builds and store-console access; hosted-site Apple approval remains uncertain.
 - [x] Connect the optional desktop native bridge for enquiry/message notifications, unread badges, photo/document picking, report saving and secure actions; 42 focused tests pass, with test-account cancellation, original-photo save/reopen, CSV handoff and phone isolation checked using a simulated bridge.

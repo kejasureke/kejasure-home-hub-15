@@ -1,11 +1,14 @@
 /** Native desktop capabilities are opt-in; width alone never grants access. */
 export interface DesktopFile { name: string; mime: string; base64: string }
 export interface KejaSureDesktop {
+  isDesktop?: boolean;
   notify(title: string, body: string): void | Promise<unknown>;
   setBadge(count: number): void | Promise<unknown>;
   pickFiles(): Promise<DesktopFile[]>;
   saveFile(name: string, base64: string): void | Promise<unknown>;
   authenticate(reason: string): Promise<{ ok: boolean; available: boolean }>;
+  savePortfolio(accountId: string, jsonString: string): Promise<unknown>;
+  loadPortfolio(accountId: string): Promise<string | null>;
 }
 
 declare global {
@@ -17,7 +20,7 @@ export function desktopNative(): KejaSureDesktop | undefined {
   if (navigator.userAgent.toLowerCase().includes("despia")) return;
   // A phone browser must never invoke the desktop bridge.
   if (/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)) return;
-  return window.kejasureDesktop;
+  return window.kejasureDesktop?.isDesktop === true ? window.kejasureDesktop : undefined;
 }
 
 export async function pickDesktopFiles(): Promise<File[]> {
@@ -48,7 +51,7 @@ export function setDesktopBadge(count: number) {
 const notified = new Set<string>();
 export function notifyDesktop(id: string, title: string, body: string) {
   const bridge = desktopNative();
-  if (!bridge || notified.has(id)) return;
+  if (!bridge || document.hasFocus() || notified.has(id)) return;
   notified.add(id);
   if (notified.size > 1000) notified.delete(notified.values().next().value ?? "");
   try { void Promise.resolve(bridge.notify(title, body)).catch(() => {}); } catch { /* best effort */ }

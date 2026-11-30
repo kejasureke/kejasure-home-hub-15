@@ -19,7 +19,7 @@ describe("Desktop refresh gesture isolation", () => {
   it("does not refresh a narrow native desktop window on a pull gesture", () => {
     vi.spyOn(window, "innerWidth", "get").mockReturnValue(600);
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla");
-    window.kejasureDesktop = { notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
+    window.kejasureDesktop = { isDesktop: true, savePortfolio: vi.fn(), loadPortfolio: vi.fn(), notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
     const refresh = vi.fn(); const { getByText } = render(<PullToRefresh onRefresh={refresh}><p>Content</p></PullToRefresh>);
     pull(getByText("Content"));
     expect(refresh).not.toHaveBeenCalled();

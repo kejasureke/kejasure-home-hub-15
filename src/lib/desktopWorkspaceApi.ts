@@ -13,8 +13,9 @@ export interface WorkspaceReportRow {
   accepted: number;
 }
 
-export async function fetchWorkspaceSnapshot(role: string): Promise<WorkspaceSnapshot> {
-  const { data, error } = await supabase.rpc("desktop_workspace_snapshot", { _role: role });
+export async function fetchWorkspaceSnapshot(role: string, signal?: AbortSignal): Promise<WorkspaceSnapshot> {
+  const query = supabase.rpc("desktop_workspace_snapshot", { _role: role });
+  const { data, error } = await (signal ? query.abortSignal(signal) : query);
   if (error || !data) throw error ?? new Error("workspace_load");
   const snapshot = data as unknown as WorkspaceSnapshot;
   if (!["free", "paid", "advanced"].includes(snapshot.access) || !Array.isArray(snapshot.listings) || !Array.isArray(snapshot.requests)) throw new Error("workspace_load");

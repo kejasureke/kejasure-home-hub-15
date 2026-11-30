@@ -12,7 +12,8 @@ let dispose: (() => void) | undefined;
 beforeEach(() => {
   vi.clearAllMocks(); mocks.handlers.clear();
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Windows Desktop");
-  window.kejasureDesktop = { notify: mocks.notify, setBadge: mocks.setBadge, pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
+  vi.spyOn(document, "hasFocus").mockReturnValue(false);
+  window.kejasureDesktop = { isDesktop: true, savePortfolio: vi.fn(), loadPortfolio: vi.fn(), notify: mocks.notify, setBadge: mocks.setBadge, pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
   mocks.rpc.mockResolvedValue({ data: [{ id: "conversation", unread: 3 }], error: null });
 });
 afterEach(() => { dispose?.(); dispose = undefined; delete window.kejasureDesktop; vi.restoreAllMocks(); });
@@ -47,6 +48,14 @@ describe("Native desktop inbox lifecycle", () => {
     dispose = subscribeDesktopInbox("owner", vi.fn());
     await vi.waitFor(() => expect(mocks.setBadge).toHaveBeenCalledWith(3));
     expect(mocks.notify).not.toHaveBeenCalled();
+  });
+  it("notifies on a newly accepted booking but not unrelated updates", async () => {
+    mocks.rpc.mockResolvedValue({ data: [{ id: "accepted-request", status: "accepted", listing_title: "Office viewing" }], error: null });
+    dispose = subscribeDesktopInbox("owner", vi.fn());
+    await mocks.handlers.get("bookings")?.({ eventType: "UPDATE", old: { status: "requested" }, new: { id: "accepted-request", status: "accepted" } });
+    expect(mocks.notify).toHaveBeenCalledWith("New booking", "Office viewing");
+    await mocks.handlers.get("bookings")?.({ eventType: "UPDATE", old: { status: "accepted" }, new: { id: "accepted-request", status: "accepted" } });
+    expect(mocks.notify).toHaveBeenCalledTimes(1);
   });
   it("does not subscribe or call desktop controls in Despia or ordinary browsers", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Despia");

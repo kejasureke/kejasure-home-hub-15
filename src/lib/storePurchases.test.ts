@@ -31,7 +31,7 @@ describe("store-only purchase routing", () => {
   it("never launches checkout from a narrow native desktop window", async () => {
     vi.spyOn(window, "innerWidth", "get").mockReturnValue(600);
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0");
-    window.kejasureDesktop = { notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
+    window.kejasureDesktop = { isDesktop: true, savePortfolio: vi.fn(), loadPortfolio: vi.fn(), notify: vi.fn(), setBadge: vi.fn(), pickFiles: vi.fn(), saveFile: vi.fn(), authenticate: vi.fn() };
     await expect(launchStorePurchase("user", "ks_boost_agency_gold", "boost")).rejects.toThrow();
     expect(native).not.toHaveBeenCalled();
   });

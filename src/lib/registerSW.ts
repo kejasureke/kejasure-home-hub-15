@@ -2,6 +2,8 @@
 // Never registers in dev, Lovable previews, iframes, or with ?sw=off —
 // and unregisters any stale /sw.js registration in those contexts.
 
+import { desktopNative } from "./desktopNative";
+
 const SW_URL = "/sw.js";
 
 const isRefusedContext = (): boolean => {
@@ -40,6 +42,7 @@ const unregisterStale = async (): Promise<void> => {
 };
 
 export const registerAppServiceWorker = (): void => {
+  if (import.meta.env.MODE === "desktop" || desktopNative()) return;
   if (!("serviceWorker" in navigator)) return;
   if (isRefusedContext()) {
     void unregisterStale();

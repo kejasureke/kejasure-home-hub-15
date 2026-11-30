@@ -26,12 +26,14 @@ export function subscribeDesktopInbox(userId: string, onUnread: (count: number) 
       if (stopped || error || !data?.some(c => c.id === message.conversation_id)) return;
       notifyDesktop(`${userId}:message:${message.id}`, translate("New message"), translate("You have a new message in KejaSure."));
     })
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "bookings", filter: `host_id=eq.${userId}` }, async payload => {
+    .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `host_id=eq.${userId}` }, async payload => {
+      if (payload.eventType !== "INSERT" && !(payload.eventType === "UPDATE" && payload.new.status === "accepted" && payload.old.status !== "accepted")) return;
       const { data, error } = await supabase.rpc("my_incoming_requests");
       if (stopped || error) return;
       const request = data?.find(r => r.id === payload.new.id);
       if (!request) return;
-      notifyDesktop(`${userId}:enquiry:${request.id}`, translate("New enquiry"), request.listing_title);
+      const booking = request.status === "accepted";
+      notifyDesktop(`${userId}:${booking ? "booking" : "enquiry"}:${request.id}`, translate(booking ? "New booking" : "New enquiry"), request.listing_title);
     })
     .on("postgres_changes", { event: "*", schema: "public", table: "conversations" }, () => { void refresh(); })
     .subscribe(status => { if (status === "SUBSCRIBED") void refresh(); });

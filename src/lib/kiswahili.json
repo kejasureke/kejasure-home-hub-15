@@ -1,4 +1,13 @@
 {
+  "New booking": "Nafasi mpya iliyothibitishwa",
+  "Saved on this computer": "Imehifadhiwa kwenye kompyuta hii",
+  "Offline portfolio": "Nakala bila mtandao",
+  "Read-only while offline. Connect to update your workspace.": "Unaweza kusoma tu bila mtandao. Unganisha ili kusasisha eneo lako la kazi.",
+  "No portfolio saved on this computer yet. Open Workspace while connected to save a copy.": "Hakuna nakala iliyohifadhiwa kwenye kompyuta hii bado. Fungua eneo la kazi ukiwa na mtandao ili kuhifadhi nakala.",
+  "Could not save a copy on this computer. Your online workspace is unchanged.": "Haikuwezekana kuhifadhi nakala kwenye kompyuta hii. Eneo lako la kazi mtandaoni halijabadilika.",
+  "Connect to use the calendar and reports.": "Unganisha mtandao ili kutumia kalenda na ripoti.",
+  "Enquiries": "Maombi",
+  "No enquiries saved on this computer.": "Hakuna maombi yaliyohifadhiwa kwenye kompyuta hii.",
   "Confirmed violations may result in content removal or account restrictions.": "Ukiukaji uliothibitishwa unaweza kusababisha kuondolewa kwa maudhui au vizuizi vya akaunti.",
   "Your dispute has been saved for review. You can check its status in the app.": "Malalamiko yako yamehifadhiwa kwa ukaguzi. Unaweza kuangalia hali yake kwenye programu.",
   "Awaiting review": "Inasubiri ukaguzi",
