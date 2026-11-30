@@ -10,7 +10,6 @@ import PropertyCard from "./PropertyCard";
 import ServiceCard from "./ServiceCard";
 import ListingDetail from "./ListingDetail";
 import AdvancedFilters from "./AdvancedFilters";
-import AffordabilitySheet from "./AffordabilitySheet";
 import { CAMPUSES, campusesFor, confirmState } from "@/lib/rentalSignals";
 import CompareProperties from "./CompareProperties";
 import CompareSelectionModal from "./CompareSelectionModal";
@@ -106,7 +105,6 @@ const HomeFeed = () => {
   const [commCategory, setCommCategory] = useState("All");
   const [huntMode, setHuntMode] = useState<"all" | "shared" | "students">("all");
   const [campus, setCampus] = useState("");
-  const [showAfford, setShowAfford] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [showAIMatch, setShowAIMatch] = useState(false);
   const [showNeighborhood, setShowNeighborhood] = useState(false);
@@ -527,16 +525,13 @@ const HomeFeed = () => {
 
         {segment === "Rentals" && (
           <div className="space-y-2 mt-3" data-testid="hunt-modes">
-            <div className="flex gap-2 overflow-x-auto scrollbar-none">
-              {([["all", "🏠", "All homes"], ["shared", "👥", "Shared / roommates"], ["students", "🎓", "Students"]] as const).map(([id, icon, label]) => (
+            <div className="grid grid-cols-3 gap-2">
+              {([["all", "🏠", "All homes"], ["shared", "👥", "Shared"], ["students", "🎓", "Students"]] as const).map(([id, icon, label]) => (
                 <button key={id} onClick={() => { setHuntMode(id); if (id !== "students") setCampus(""); }} aria-pressed={huntMode === id}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${huntMode === id ? "bg-card text-foreground" : "bg-card/20 backdrop-blur-sm text-primary-foreground"}`}>
+                  className={`min-w-0 truncate px-2 py-1.5 rounded-full text-xs font-semibold transition-colors ${huntMode === id ? "bg-card text-foreground" : "bg-card/20 backdrop-blur-sm text-primary-foreground"}`}>
                   {icon} {translate(label)}
                 </button>
               ))}
-              <button onClick={() => setShowAfford(true)} className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-foreground">
-                💡 {translate("What can I afford?")}
-              </button>
             </div>
             {huntMode === "students" && (
               <select aria-label={translate("Campus")} value={campus} onChange={(e) => setCampus(e.target.value)}
@@ -1037,12 +1032,6 @@ const HomeFeed = () => {
         )}
       </div>
 
-      {showAfford && (
-        <AffordabilitySheet
-          onClose={() => setShowAfford(false)}
-          onApply={(max) => { applyUserFilters({ ...filters, minPrice: 0, maxPrice: max }); setShowAfford(false); }}
-        />
-      )}
       <AdvancedFilters
         isOpen={showFilters}
         onClose={() => setShowFilters(false)}

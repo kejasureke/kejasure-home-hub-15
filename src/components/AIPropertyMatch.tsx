@@ -1,5 +1,6 @@
 import { ArrowLeft, Sparkles, Send, MapPin, Star, Bed, Bath, TrendingUp, Lightbulb, Package } from "lucide-react";
 import { useState } from "react";
+import { affordableRange, moveInEstimate } from "@/lib/rentalSignals";
 import { useLiveListings } from "@/lib/liveListings";
 import { properties as sampleProperties, serviceProviders } from "@/data/mockData";
 import type { Property } from "@/data/mockData";
@@ -172,6 +173,15 @@ const AIPropertyMatch = ({ onBack, onSelectProperty }: Props) => {
   const [results, setResults] = useState<{ matches: MatchResult[]; recommendations: Recommendation[] } | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
+  const [showBudget, setShowBudget] = useState(false);
+  const [pay, setPay] = useState("");
+  const [otherCosts, setOtherCosts] = useState("");
+  const budget = affordableRange(Number(pay), Number(otherCosts));
+  const hasBudget = /(?:under|below|less than|max|budget)\s*(?:kes\s*)?\d/i.test(query);
+  const useBudget = () => {
+    const q = `${query.trim().replace(/[.,]$/, "") || "Home"} under ${budget.max}`;
+    setQuery(q); setShowBudget(false); handleSearch(q);
+  };
 
   const handleSearch = (searchQuery?: string) => {
     const q = searchQuery || query;
@@ -225,6 +235,31 @@ const AIPropertyMatch = ({ onBack, onSelectProperty }: Props) => {
             <Send className="w-4 h-4 text-primary-foreground" />
           </button>
         </div>
+
+        {/* Budget helper: pay-based rent guide, nothing saved */}
+        {!hasBudget && !isSearching && (
+          <div className="mb-4 rounded-2xl bg-gold/10 p-3" data-testid="ai-budget">
+            <button onClick={() => setShowBudget((v) => !v)} aria-expanded={showBudget} className="w-full flex items-center justify-between gap-2 text-left text-xs font-semibold">
+              <span>💡 Not sure of your budget? Work it out from your pay</span>
+              <span className="text-muted-foreground shrink-0">{showBudget ? "Hide" : "Open"}</span>
+            </button>
+            {showBudget && (
+              <div className="mt-3 space-y-2">
+                <label htmlFor="ai-pay" className="text-[11px] font-semibold text-muted-foreground block">Monthly take-home pay (KES)</label>
+                <input id="ai-pay" inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value.replace(/\D/g, ""))} placeholder="e.g. 45000" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-none focus:ring-2 focus:ring-primary/30" />
+                <label htmlFor="ai-other" className="text-[11px] font-semibold text-muted-foreground block">Other fixed monthly costs (KES, optional)</label>
+                <input id="ai-other" inputMode="numeric" value={otherCosts} onChange={(e) => setOtherCosts(e.target.value.replace(/\D/g, ""))} placeholder="e.g. loans, school fees" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-none focus:ring-2 focus:ring-primary/30" />
+                {budget.max > 0 && (
+                  <div className="pt-1" data-testid="ai-budget-result">
+                    <p className="text-sm font-bold text-trust">Suggested rent: KES {formatPrice(budget.min)} – {formatPrice(budget.max)}</p>
+                    <p className="text-[11px] text-muted-foreground">About KES {formatPrice(moveInEstimate(budget.max))} to move in (deposit + first month). Guide only: about a third of pay. Nothing is saved.</p>
+                    <button onClick={useBudget} className="mt-2 w-full py-2.5 rounded-xl gradient-trust text-xs font-semibold text-primary-foreground">Match homes in my budget</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Suggested queries */}
         {!results && !isSearching && (
