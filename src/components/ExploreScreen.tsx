@@ -292,14 +292,14 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
         </div>
 
         {/* Search */}
-        <div className="relative mb-4">
+        <div className={`relative ${showingResults || searchQuery ? "mb-4" : "mb-2 max-w-md"}`}>
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={isServices ? translate("Search providers, category, area...") : translate("Search by name, estate, or landmark...")}
-            className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className={`w-full pl-10 pr-4 rounded-xl bg-card card-shadow placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 ${showingResults || searchQuery ? "py-3.5 text-sm" : "py-2 text-xs"}`}
           />
         </div>
       </div>

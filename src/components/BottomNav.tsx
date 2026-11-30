@@ -1,5 +1,5 @@
 import { translate, useLanguage } from "@/lib/language";
-import { Home, Search, MessageCircle, User, Heart, LayoutDashboard } from "lucide-react";
+import { Home, MessageCircle, User, Heart, LayoutDashboard, Compass } from "lucide-react";
 import { haptic } from "@/lib/despia";
 import { useHideOnScroll } from "@/hooks/useHideOnScroll";
 import { useDesktopMode } from "@/lib/desktopMode";
@@ -19,7 +19,7 @@ const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, sh
   const tabs = [
     { id: "home", icon: Home, label: "Home" },
     ...(showDashboard ? [{ id: "dashboard", icon: LayoutDashboard, label: "Dashboard" }] : []),
-    { id: "search", icon: Search, label: "Search" },
+    { id: "search", icon: Compass, label: "Explore" },
     { id: "favorites", icon: Heart, label: "Saved" },
     { id: "chats", icon: MessageCircle, label: "Chats" },
     { id: "profile", icon: User, label: "Profile" },
