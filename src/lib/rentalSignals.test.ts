@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { affordableRange, campusFor, confirmState, replyLabel, whatsappMessage } from "./rentalSignals";
+import { affordableRange, campusFor, campusesFor, confirmState, replyLabel, whatsappMessage } from "./rentalSignals";
 
 const now = Date.parse("2026-11-30T12:00:00Z");
 describe("still available check", () => {
@@ -21,7 +21,8 @@ describe("student mode", () => {
   it("uses the provider's tag first, then the estate", () => {
     expect(campusFor({ estate: "Juja", nearbyLandmarks: [] })).toBe("jkuat");
     expect(campusFor({ estate: "Juja", nearbyLandmarks: [], campus: "uon" })).toBe("uon");
-    expect(campusFor({ estate: "Karen", nearbyLandmarks: [] })).toBeUndefined();
+    expect(campusFor({ estate: "Syokimau", nearbyLandmarks: [] })).toBeUndefined();
+    expect(campusesFor({ estate: "Karen", nearbyLandmarks: [] })).toEqual(expect.arrayContaining(["cuea", "cuk"]));
   });
 });
 describe("affordability", () => {

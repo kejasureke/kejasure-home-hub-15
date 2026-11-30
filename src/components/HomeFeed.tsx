@@ -11,7 +11,7 @@ import ServiceCard from "./ServiceCard";
 import ListingDetail from "./ListingDetail";
 import AdvancedFilters from "./AdvancedFilters";
 import AffordabilitySheet from "./AffordabilitySheet";
-import { CAMPUSES, campusFor, confirmState } from "@/lib/rentalSignals";
+import { CAMPUSES, campusesFor, confirmState } from "@/lib/rentalSignals";
 import CompareProperties from "./CompareProperties";
 import CompareSelectionModal from "./CompareSelectionModal";
 import AIPropertyMatch from "./AIPropertyMatch";
@@ -200,7 +200,7 @@ const HomeFeed = () => {
       const sqft = parseSqft(p.sizeSqft);
       const matchSqft = filters.minSqft === 0 && filters.maxSqft >= 100000 || !p.sizeSqft || (sqft >= filters.minSqft && sqft <= filters.maxSqft);
       const matchShared = !(segment === "Rentals" && huntMode === "shared") || !!p.sharedRoom;
-      const matchCampus = !(segment === "Rentals" && huntMode === "students") || (campus ? campusFor(p) === campus : !!campusFor(p));
+      const matchCampus = !(segment === "Rentals" && huntMode === "students") || (campus ? campusesFor(p).includes(campus) : campusesFor(p).length > 0);
       return matchShared && matchCampus && matchType && matchCounty && matchEstate && matchSearch && matchPrice && matchBedrooms && matchAmenities && matchVerified && matchSmileId && matchFurnished && matchPets && matchCommType && matchCommCategory && matchSqft;
     });
 
@@ -524,6 +524,30 @@ const HomeFeed = () => {
             </div>
           );
         })()}
+
+        {segment === "Rentals" && (
+          <div className="space-y-2 mt-3" data-testid="hunt-modes">
+            <div className="flex gap-2 overflow-x-auto scrollbar-none">
+              {([["all", "🏠", "All homes"], ["shared", "👥", "Shared / roommates"], ["students", "🎓", "Students"]] as const).map(([id, icon, label]) => (
+                <button key={id} onClick={() => { setHuntMode(id); if (id !== "students") setCampus(""); }} aria-pressed={huntMode === id}
+                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${huntMode === id ? "bg-card text-foreground" : "bg-card/20 backdrop-blur-sm text-primary-foreground"}`}>
+                  {icon} {translate(label)}
+                </button>
+              ))}
+              <button onClick={() => setShowAfford(true)} className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-foreground">
+                💡 {translate("What can I afford?")}
+              </button>
+            </div>
+            {huntMode === "students" && (
+              <select aria-label={translate("Campus")} value={campus} onChange={(e) => setCampus(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-card text-sm text-foreground outline-none">
+                <option value="">{translate("Near any campus")}</option>
+                {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            )}
+          </div>
+        )}
+
 
         {/* Quick Actions */}
         <div className="flex gap-2 mt-3">
@@ -951,29 +975,6 @@ const HomeFeed = () => {
                       />
                     ))}
                 </div>
-              </div>
-            )}
-
-            {segment === "Rentals" && (
-              <div className="space-y-2" data-testid="hunt-modes">
-                <div className="flex gap-2 overflow-x-auto scrollbar-none">
-                  {([["all", "🏠", "All homes"], ["shared", "👥", "Shared / roommates"], ["students", "🎓", "Students"]] as const).map(([id, icon, label]) => (
-                    <button key={id} onClick={() => { setHuntMode(id); if (id !== "students") setCampus(""); }} aria-pressed={huntMode === id}
-                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${huntMode === id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
-                      {icon} {translate(label)}
-                    </button>
-                  ))}
-                  <button onClick={() => setShowAfford(true)} className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-gold/15 text-foreground">
-                    💡 {translate("What can I afford?")}
-                  </button>
-                </div>
-                {huntMode === "students" && (
-                  <select aria-label={translate("Campus")} value={campus} onChange={(e) => setCampus(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none">
-                    <option value="">{translate("Near any campus")}</option>
-                    {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </select>
-                )}
               </div>
             )}
 
