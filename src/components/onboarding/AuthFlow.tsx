@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, Phone, ShieldCheck, Lock, Fingerprint, ChevronRight, Smartphone, Check, X } from "lucide-react";
+import { isKenyanMobileNational } from "../../../supabase/functions/_shared/phoneGate";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { haptic, requestBiometric, isDespia } from "@/lib/despia";
@@ -233,6 +234,9 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
   };
 
   const isPhoneValid = phone.length >= 9;
+  // Same rule the server applies before it sends a code, so the person gets a
+  // hint while typing instead of after pressing Send.
+  const phoneLooksMobile = isKenyanMobileNational(phone.replace(/^0/, ""));
   const canSubmitPhone = isPhoneValid && (mode !== "signup" || agreed);
   const isOtpFilled = otp.every((d) => d !== "");
   const isPinFilled = pin.every((d) => d !== "");
@@ -622,6 +626,12 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                 autoFocus
               />
             </div>
+
+            {isPhoneValid && !phoneLooksMobile && (
+              <p className="mt-2 px-1 text-[11px] leading-relaxed text-gold">
+                That's not a Kenyan mobile number. Landline, workline and internet-call numbers can't receive a code.
+              </p>
+            )}
 
             {mode === "signup" && (
               <label className="flex items-start gap-3 mt-6 px-1 active:opacity-80">

@@ -4,6 +4,7 @@
 // - Returns precise retryAfter (seconds) so the client cooldown matches the server.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { sendSms, isAfricasTalkingConfigured } from "../_shared/africastalking.ts";
+import { gatePhone } from "../_shared/phoneGate.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -59,6 +60,14 @@ Deno.serve(async (req) => {
   const phone = body.phone?.trim() ?? "";
   if (!isValidPhone(phone)) {
     return json({ error: "Invalid phone format. Use E.164 (e.g. +254712345678)." }, 400);
+  }
+
+  // Only Kenyan mobile numbers may receive a code: this drops landlines,
+  // worklines, toll-free and premium ranges, plus every foreign number the
+  // throwaway-call apps hand out (TextNow, Dingtone, Hushed...).
+  const gate = gatePhone(phone);
+  if (!gate.ok) {
+    return json({ error: gate.message, code: gate.code }, 400);
   }
 
   // App Store / Google Play reviewer account: fixed code, no SMS, no rate limit.
