@@ -40,7 +40,7 @@
 - Desktop tools: src/components/desktop/AGENTS.md.
 - Installed-screen exports use a /tmp staging build with base / and no PWA; hosted phone builds keep their existing behaviour.
 - Desktop premium operations use authenticated workspace RPCs and the listings bulk-edit trigger, because client display gates are bypassable; baseline owner records remain readable for essential phone workflows.
-- Desktop mode (native bridge present or >768px, always non-Despia) uses DesktopShell/DesktopFrame with fluid grids and contained windows; collapsed navigation retains its own rail to prevent text overlap.
+- Desktop mode (bridge or >768px, non-Despia) uses DesktopShell/DesktopFrame; collapsed nav keeps its own rail.
 
 ## Store payments
 - Route every purchase through StoreCheckout; guard native purchase launch to Despia only, because browsers and desktop must never start checkout. No alternate payment helpers or M-Pesa endpoints.
@@ -64,7 +64,7 @@
 
 ## Desktop store review
 - Desktop mode hides every plan, boost, price-to-pay and upgrade prompt (profile, listing form, workspace tier labels/locks, help FAQs, chat notes), because store reviewers reject desktop apps that ask for money outside their store.
-- Use shared desktop detection for purchase-screen wrappers and recheck it in payment actions, so resizing cannot bypass hidden controls; keep the desktop fallback in DesktopPlanNotice.
+- Recheck shared desktop detection in payment actions so resizing can't bypass hidden controls.
 
 ## Store purchases
 - Phone-app purchases go through Despia RevenueCat (`src/lib/storePurchases.ts`); access is granted only by the store-webhook function from `public.store_products`, because client purchase callbacks can be faked. Boosts attach to the listing recorded by `start_store_boost` just before purchase.
