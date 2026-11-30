@@ -87,16 +87,16 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
       {showCRUD && (
         <ListingCRUD type="rental" onClose={() => { setShowCRUD(false); setEditIdx(null); }} />
       )}
-      {boostProcessing && (
+      {!DESKTOP_BUILD && boostProcessing && (
         <BoostProcessingOverlay
           boostName={boostProcessing}
           onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
         />
       )}
-      {showPayment && (
+      {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="landlord" onBack={() => setShowPayment(false)} />
       )}
-      {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="landlord" />}
+      {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="landlord" />}
       {/* Header */}
       <div className="gradient-trust px-4 md:px-6 xl:px-8 pt-safe pb-8">
         <div className="flex items-center gap-3 mb-5">
@@ -154,24 +154,28 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
               <p className="text-xs text-muted-foreground">Create a new property listing</p>
             </div>
           </button>
-          <button onClick={() => setShowBoost(true)} className="w-full flex items-center gap-3 p-4 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
-            <div className="w-10 h-10 rounded-xl gradient-premium flex items-center justify-center">
-              <Zap className="w-5 h-5 text-accent-foreground" />
-            </div>
-            <div className="text-left">
-              <p className="text-sm font-semibold">Boost Listings</p>
-              <p className="text-xs text-muted-foreground">Get more visibility and leads</p>
-            </div>
-          </button>
-          <button onClick={() => setShowPayment(true)} className="w-full flex items-center gap-3 p-4 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
-            <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-              <Crown className="w-5 h-5 text-gold" />
-            </div>
-            <div className="text-left">
-              <p className="text-sm font-semibold">Premium Subscription</p>
-              <p className="text-xs text-muted-foreground">Active · Expires in 5 days</p>
-            </div>
-          </button>
+          {!DESKTOP_BUILD && (
+            <>
+              <button onClick={() => setShowBoost(true)} className="w-full flex items-center gap-3 p-4 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
+                <div className="w-10 h-10 rounded-xl gradient-premium flex items-center justify-center">
+                  <Zap className="w-5 h-5 text-accent-foreground" />
+                </div>
+                <div className="text-left">
+                  <p className="text-sm font-semibold">Boost Listings</p>
+                  <p className="text-xs text-muted-foreground">Get more visibility and leads</p>
+                </div>
+              </button>
+              <button onClick={() => setShowPayment(true)} className="w-full flex items-center gap-3 p-4 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
+                  <Crown className="w-5 h-5 text-gold" />
+                </div>
+                <div className="text-left">
+                  <p className="text-sm font-semibold">Premium Subscription</p>
+                  <p className="text-xs text-muted-foreground">Active · Expires in 5 days</p>
+                </div>
+              </button>
+            </>
+          )}
         </div>
 
         {/* Active Listings */}

@@ -108,7 +108,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
     { key: "overview", label: "Overview" },
     { key: "agents", label: "Agents" },
     { key: "leads", label: "Leads" },
-    { key: "billing", label: "Billing" },
+    ...(DESKTOP_BUILD ? [] : [{ key: "billing" as const, label: "Billing" }]),
   ];
 
   return (
@@ -124,7 +124,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
         />
       )}
       {showCRUD && <ListingCRUD type="rental" onClose={() => setShowCRUD(false)} />}
-      {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="agency" />}
+      {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="agency" />}
       {showAddAgent && (
         <div className="fixed inset-0 z-[70] flex items-end bg-foreground/30 backdrop-blur-sm" onClick={() => { if (!invitingAgent) setShowAddAgent(false); }}>
           <div className="w-full max-w-lg mx-auto bg-card rounded-t-3xl p-5 pb-8 animate-slide-up" onClick={(e) => e.stopPropagation()}>
@@ -216,13 +216,13 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
           </div>
         </div>
       )}
-      {boostProcessing && (
+      {!DESKTOP_BUILD && boostProcessing && (
         <BoostProcessingOverlay
           boostName={boostProcessing}
           onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
         />
       )}
-      {showPayment && (
+      {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="agency" onBack={() => setShowPayment(false)} />
       )}
       {/* Header */}
@@ -288,7 +288,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
               {[
                 { icon: Plus, label: "Add Listing", desc: "Create a new listing", gradient: "gradient-trust", action: () => setShowCRUD(true) },
                 { icon: UserPlus, label: "Add Agent", desc: "Invite a team member", gradient: "gradient-premium", action: () => setShowAddAgent(true) },
-                { icon: Zap, label: "Boost Agency", desc: "Increase visibility", gradient: "bg-secondary", action: () => setShowBoost(true) },
+                ...(DESKTOP_BUILD ? [] : [{ icon: Zap, label: "Boost Agency", desc: "Increase visibility", gradient: "bg-secondary", action: () => setShowBoost(true) }]),
               ].map((a) => (
                 <button key={a.label} onClick={(a as any).action} className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
                   <div className={`w-10 h-10 rounded-xl ${a.gradient} flex items-center justify-center`}>
@@ -404,7 +404,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
         )}
 
         {/* Billing Tab */}
-        {tab === "billing" && (
+        {!DESKTOP_BUILD && tab === "billing" && (
           <div className="pb-8">
             {/* Current Plan */}
             <div className="bg-card rounded-2xl card-shadow p-4 mb-5 border-2 border-primary/20">

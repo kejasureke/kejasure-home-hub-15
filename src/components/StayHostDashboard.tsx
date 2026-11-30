@@ -87,7 +87,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
     { key: "overview", label: "Overview" },
     { key: "calendar", label: "Calendar" },
     { key: "guests", label: "Guests" },
-    { key: "billing", label: "Billing" },
+    ...(DESKTOP_BUILD ? [] : [{ key: "billing" as const, label: "Billing" }]),
   ];
 
   return (
@@ -103,14 +103,14 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
         />
       )}
       {showCRUD && <ListingCRUD type="shortstay" onClose={() => setShowCRUD(false)} />}
-      {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="stayhost" />}
-      {boostProcessing && (
+      {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="stayhost" />}
+      {!DESKTOP_BUILD && boostProcessing && (
         <BoostProcessingOverlay
           boostName={boostProcessing}
           onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
         />
       )}
-      {showPayment && (
+      {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="stayhost" onBack={() => setShowPayment(false)} />
       )}
       {/* Header */}
@@ -174,7 +174,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
             <div className="space-y-2 mb-5">
               {[
                 { icon: Plus, label: "Add New Stay", desc: "List a new short stay", gradient: "gradient-premium", action: () => setShowCRUD(true) },
-                { icon: Zap, label: "Feature Stay", desc: "Boost your listing", gradient: "gradient-trust", action: () => setShowBoost(true) },
+                ...(DESKTOP_BUILD ? [] : [{ icon: Zap, label: "Feature Stay", desc: "Boost your listing", gradient: "gradient-trust", action: () => setShowBoost(true) }]),
                 { icon: Edit3, label: "Set Pricing", desc: "Nightly rates & cleaning fees", gradient: "bg-secondary", action: () => setShowCRUD(true) },
               ].map((a) => (
                 <button key={a.label} onClick={(a as any).action} className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
@@ -313,7 +313,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
         )}
 
         {/* Billing Tab */}
-        {tab === "billing" && (
+        {!DESKTOP_BUILD && tab === "billing" && (
           <div className="pb-8">
             <div className="bg-card rounded-2xl card-shadow p-4 mb-5 border-2 border-accent/30">
               <div className="flex items-center justify-between mb-3">

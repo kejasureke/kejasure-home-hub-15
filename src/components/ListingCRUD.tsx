@@ -648,7 +648,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
           description: isDesktopWindow()
             ? t(DESKTOP_PLAN_NOTICE)
             : t("Your {tier} plan allows {cap} active listing(s). Upgrade to add more.").replace("{tier}", t(res.limit.tier)).replace("{cap}", String(res.limit.cap)),
-          ...(isDesktopWindow() ? {} : { action: { label: t("See plans"), onClick: () => setShowPlans(true) } }),
+          ...(DESKTOP_BUILD || isDesktopWindow() ? {} : { action: { label: t("See plans"), onClick: () => setShowPlans(true) } }),
           duration: 8000,
         });
         return;

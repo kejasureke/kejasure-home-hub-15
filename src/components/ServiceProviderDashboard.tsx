@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { samplePortfolioPhotos } from "@/data/samplePortfolioPhotos";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
@@ -331,20 +332,20 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
     { key: "overview", label: "Overview" },
     { key: "bookings", label: "Bookings" },
     { key: "portfolio", label: "Portfolio" },
-    { key: "billing", label: "Billing" },
+    ...(DESKTOP_BUILD ? [] : [{ key: "billing" as const, label: "Billing" }]),
   ];
 
   return (
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto animate-slide-up">
       {showCRUD && <ListingCRUD type="service" onClose={() => setShowCRUD(false)} />}
-      {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="serviceprovider" />}
-      {boostProcessing && (
+      {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="serviceprovider" />}
+      {!DESKTOP_BUILD && boostProcessing && (
         <BoostProcessingOverlay
           boostName={boostProcessing}
           onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
         />
       )}
-      {showPayment && (
+      {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="serviceprovider" onBack={() => setShowPayment(false)} />
       )}
       {/* Header */}
@@ -414,7 +415,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
             <div className="space-y-2 mb-5">
               {[
                 { icon: Plus, label: "Add Service", desc: "List a new service", gradient: "gradient-trust", action: () => setShowCRUD(true) },
-                { icon: Zap, label: "Boost Profile", desc: "Appear first in searches", gradient: "gradient-premium", action: () => setShowBoost(true) },
+                ...(DESKTOP_BUILD ? [] : [{ icon: Zap, label: "Boost Profile", desc: "Appear first in searches", gradient: "gradient-premium", action: () => setShowBoost(true) }]),
                 { icon: Camera, label: "Add Portfolio", desc: "Showcase your work", gradient: "bg-secondary", action: () => setTab("portfolio") },
               ].map((a) => (
                 <button key={a.label} onClick={a.action} className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-card card-shadow active:scale-[0.98] transition-transform">
@@ -775,7 +776,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
         )}
 
         {/* Billing Tab */}
-        {tab === "billing" && (
+        {!DESKTOP_BUILD && tab === "billing" && (
           <div className="pb-8">
             {/* Provider Type Badge */}
             <div className="flex gap-2 mb-4">
