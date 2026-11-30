@@ -3,6 +3,7 @@ import { Home, Search, MessageCircle, User, Heart, LayoutDashboard } from "lucid
 import { haptic } from "@/lib/despia";
 import { useHideOnScroll } from "@/hooks/useHideOnScroll";
 import { useDesktopMode } from "@/lib/desktopMode";
+import { Button } from "@/components/ui/button";
 
 interface BottomNavProps {
   activeTab: string;
@@ -56,10 +57,14 @@ const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, sh
           const isActive = activeTab === tab.id;
           const badge = getBadge(tab.id);
           return (
-            <button
+            <Button
               key={tab.id}
+              variant="ghost"
+              size="icon"
+              aria-label={translate(tab.label)}
+              aria-current={isActive ? "page" : undefined}
               onClick={() => handleTap(tab.id)}
-              className="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl transition-all duration-200 relative"
+              className="h-11 w-11 rounded-xl transition-all duration-200 relative hover:bg-transparent [&_svg]:size-5"
             >
               <div className={`p-1.5 rounded-xl transition-all duration-300 relative ${isActive ? "bg-primary/10 scale-110" : "scale-100"}`} style={{ transitionTimingFunction: isActive ? "cubic-bezier(0.34, 1.56, 0.64, 1)" : "ease-out" }}>
                 <tab.icon
@@ -75,14 +80,7 @@ const BottomNav = ({ activeTab, onTabChange, chatBadge = 0, profileBadge = 0, sh
                   </span>
                 )}
               </div>
-              <span
-                className={`text-[10px] font-medium transition-colors duration-200 ${
-                  isActive ? "text-primary" : "text-muted-foreground"
-                }`}
-              >
-                {translate(tab.label)}
-              </span>
-            </button>
+            </Button>
           );
         })}
       </div>
