@@ -11,6 +11,7 @@ import PropertyQuickActions from "./PropertyQuickActions";
 import { useLongPress } from "@/hooks/useLongPress";
 import { toast } from "sonner";
 import { homeDetails, freshAvailability, useHouseHunting } from "@/lib/houseHunting";
+import { whatsappMessage, campusFor, campusName, confirmState, daysSinceConfirmed } from "@/lib/rentalSignals";
 interface PropertyCardProps {
   property: Property;
   onPress: (id: string) => void;
@@ -43,7 +44,7 @@ const PropertyCard = ({ property, onPress, liked = false, onToggleLike, compareM
       isFavorite={liked}
       onToggleFavorite={() => onToggleLike?.(property.id)}
       onShare={() => {
-        const text = `Check out ${property.title} on KejaSure — ${property.estate}, ${property.county}.`;
+        const text = whatsappMessage(property, `https://kejasureapp.lovable.app/listing/${property.id}`);
         if (navigator.share) navigator.share({ title: property.title, text }).catch(() => {});
         else { navigator.clipboard?.writeText(text); toast.success("Copied share message"); }
       }}
@@ -131,7 +132,22 @@ const PropertyCard = ({ property, onPress, liked = false, onToggleLike, compareM
       {/* Content */}
       {/* Content */}
       <div className="p-4 space-y-2.5">
-        <p className={`text-[11px] ${property.takenAt ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{property.takenAt ? translate("Taken — no longer available") : translate(details.availability === "taken" ? "Taken" : details.availability === "viewing" ? "Viewing arranged" : freshAvailability(details) ? "Confirmed this week" : "Availability not confirmed")}</p>
+        {(() => {
+          const server = confirmState(property.confirmedAt);
+          const days = daysSinceConfirmed(property.confirmedAt);
+          const text = property.takenAt ? translate("Taken — no longer available")
+            : server === "fresh" ? `✓ ${days === 0 ? translate("Confirmed available today") : translate("Confirmed available {n}d ago").replace("{n}", String(days))}`
+            : server === "stale" ? `⚠ ${translate("Not confirmed recently")}`
+            : translate(details.availability === "taken" ? "Taken" : details.availability === "viewing" ? "Viewing arranged" : freshAvailability(details) ? "Confirmed this week" : "Availability not confirmed");
+          return <p className={`text-[11px] ${property.takenAt ? "font-semibold text-foreground" : server === "fresh" ? "font-semibold text-trust" : server === "stale" ? "font-semibold text-accent-foreground" : "text-muted-foreground"}`}>{text}</p>;
+        })()}
+        {(property.replyBadge || property.sharedRoom || campusFor(property)) && (
+          <div className="flex flex-wrap gap-1">
+            {property.replyBadge && <span className="px-2 py-0.5 rounded-full bg-trust/10 text-trust text-[10px] font-semibold">⚡ {translate(property.replyBadge)}</span>}
+            {property.sharedRoom && <span className="px-2 py-0.5 rounded-full bg-secondary text-[10px] font-semibold">👥 {translate("Shared")}</span>}
+            {campusFor(property) && <span className="px-2 py-0.5 rounded-full bg-secondary text-[10px] font-semibold">🎓 {translate("Near")} {campusName(campusFor(property))}</span>}
+          </div>
+        )}
         {/* Title + Badge row */}
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-sm font-bold text-foreground leading-snug line-clamp-2 flex-1">{property.title}</h3>

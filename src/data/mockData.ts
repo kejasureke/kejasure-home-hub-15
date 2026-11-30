@@ -28,6 +28,16 @@ export interface Property {
   available: boolean;
   /** Set when the provider marked the home as taken (shown with a "Taken" badge for 3 days). */
   takenAt?: string;
+  /** Owner account of a published listing. */
+  ownerId?: string;
+  /** When the owner last tapped "Still available" (published listings only). */
+  confirmedAt?: string;
+  /** Room in a shared house / roommates wanted. */
+  sharedRoom?: boolean;
+  /** Campus id the provider tagged (see CAMPUSES). */
+  campus?: string;
+  /** Real reply badge text, set only from answered requests. */
+  replyBadge?: string;
   amenities: string[];
   landlordResponseTime: string;
   landlordResponseSpeed: "fast" | "moderate" | "slow";

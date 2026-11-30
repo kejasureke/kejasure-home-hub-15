@@ -10,6 +10,8 @@ import PropertyCard from "./PropertyCard";
 import ServiceCard from "./ServiceCard";
 import ListingDetail from "./ListingDetail";
 import AdvancedFilters from "./AdvancedFilters";
+import AffordabilitySheet from "./AffordabilitySheet";
+import { CAMPUSES, campusFor, confirmState } from "@/lib/rentalSignals";
 import CompareProperties from "./CompareProperties";
 import CompareSelectionModal from "./CompareSelectionModal";
 import AIPropertyMatch from "./AIPropertyMatch";
@@ -102,6 +104,9 @@ const HomeFeed = () => {
   const [otherFilter, setOtherFilter] = useState("All");
   const [serviceSort, setServiceSort] = useState<"featured" | "rating" | "reviews">("featured");
   const [commCategory, setCommCategory] = useState("All");
+  const [huntMode, setHuntMode] = useState<"all" | "shared" | "students">("all");
+  const [campus, setCampus] = useState("");
+  const [showAfford, setShowAfford] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [showAIMatch, setShowAIMatch] = useState(false);
   const [showNeighborhood, setShowNeighborhood] = useState(false);
@@ -194,7 +199,9 @@ const HomeFeed = () => {
       const parseSqft = (s?: string) => parseInt((s || "0").replace(/,/g, ""), 10) || 0;
       const sqft = parseSqft(p.sizeSqft);
       const matchSqft = filters.minSqft === 0 && filters.maxSqft >= 100000 || !p.sizeSqft || (sqft >= filters.minSqft && sqft <= filters.maxSqft);
-      return matchType && matchCounty && matchEstate && matchSearch && matchPrice && matchBedrooms && matchAmenities && matchVerified && matchSmileId && matchFurnished && matchPets && matchCommType && matchCommCategory && matchSqft;
+      const matchShared = !(segment === "Rentals" && huntMode === "shared") || !!p.sharedRoom;
+      const matchCampus = !(segment === "Rentals" && huntMode === "students") || (campus ? campusFor(p) === campus : !!campusFor(p));
+      return matchShared && matchCampus && matchType && matchCounty && matchEstate && matchSearch && matchPrice && matchBedrooms && matchAmenities && matchVerified && matchSmileId && matchFurnished && matchPets && matchCommType && matchCommCategory && matchSqft;
     });
 
     // Sort
@@ -207,11 +214,13 @@ const HomeFeed = () => {
     // Paid boosts: Gold is pinned first, then Hot Deal, then Silver (bumped to top). Stable within each group.
     const boostRank = (p: typeof result[number]) => p.boostKind === "gold" ? 3 : p.boostKind === "hotdeal" ? 2 : p.boostKind === "silver" ? 1 : 0;
     result = result.map((p, i) => ({ p, i })).sort((x, y) => boostRank(y.p) - boostRank(x.p) || x.i - y.i).map((x) => x.p);
-    // Homes marked as taken stay visible for 3 days but always sit below available ones.
-    result = [...result.filter((p) => !p.takenAt), ...result.filter((p) => p.takenAt)];
+    // Homes marked as taken stay visible for 3 days but always sit below available ones;
+    // homes not confirmed "still available" this week sit below confirmed ones.
+    const stale = (p: typeof result[number]) => confirmState(p.confirmedAt) === "stale";
+    result = [...result.filter((p) => !p.takenAt && !stale(p)), ...result.filter((p) => !p.takenAt && stale(p)), ...result.filter((p) => p.takenAt)];
 
     return result;
-  }, [segment, county, estate, searchQuery, filters, budgetSeeded, commCategory, properties]);
+  }, [segment, county, estate, searchQuery, filters, budgetSeeded, commCategory, properties, huntMode, campus]);
 
   const recentProperties = properties.filter((p) => recentIds.includes(p.id));
   const compareProperties = properties.filter((p) => compareIds.includes(p.id));
@@ -945,6 +954,29 @@ const HomeFeed = () => {
               </div>
             )}
 
+            {segment === "Rentals" && (
+              <div className="space-y-2" data-testid="hunt-modes">
+                <div className="flex gap-2 overflow-x-auto scrollbar-none">
+                  {([["all", "🏠", "All homes"], ["shared", "👥", "Shared / roommates"], ["students", "🎓", "Students"]] as const).map(([id, icon, label]) => (
+                    <button key={id} onClick={() => { setHuntMode(id); if (id !== "students") setCampus(""); }} aria-pressed={huntMode === id}
+                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${huntMode === id ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
+                      {icon} {translate(label)}
+                    </button>
+                  ))}
+                  <button onClick={() => setShowAfford(true)} className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-gold/15 text-foreground">
+                    💡 {translate("What can I afford?")}
+                  </button>
+                </div>
+                {huntMode === "students" && (
+                  <select aria-label={translate("Campus")} value={campus} onChange={(e) => setCampus(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none">
+                    <option value="">{translate("Near any campus")}</option>
+                    {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                )}
+              </div>
+            )}
+
             <h2 className="text-base font-semibold">
               {segment === "Short Stays" ? translate("All Short Stays") : segment === "Corporate Stay" ? translate("All Corporate & Expat Listings") : segment === "Business Spaces" ? translate("All Business Spaces") : translate("All Rentals")}
             </h2>
@@ -1004,6 +1036,12 @@ const HomeFeed = () => {
         )}
       </div>
 
+      {showAfford && (
+        <AffordabilitySheet
+          onClose={() => setShowAfford(false)}
+          onApply={(max) => { applyUserFilters({ ...filters, minPrice: 0, maxPrice: max }); setShowAfford(false); }}
+        />
+      )}
       <AdvancedFilters
         isOpen={showFilters}
         onClose={() => setShowFilters(false)}

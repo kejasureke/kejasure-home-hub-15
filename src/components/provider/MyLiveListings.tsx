@@ -4,9 +4,10 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { translate, useLanguage } from "@/lib/language";
 import { formatClock, isRecentlyTaken } from "@/lib/availability";
+import { CONFIRM_FRESH_DAYS, confirmState, daysSinceConfirmed } from "@/lib/rentalSignals";
 import { DESKTOP_PLAN_NOTICE, isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 
-type L = { id: string; title: string; segment: string; status: string; taken_at: string | null; busy_until: string | null; job_capacity: number };
+type L = { id: string; title: string; segment: string; status: string; taken_at: string | null; busy_until: string | null; job_capacity: number; availability_confirmed_at: string | null };
 const HOME_SEGMENTS = ["rental", "commercial", "corporate"] as const;
 
 const sixPmToday = () => { const d = new Date(); d.setHours(18, 0, 0, 0); return d.getTime() > Date.now() ? d : new Date(Date.now() + 60 * 60 * 1000); };
@@ -24,7 +25,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
   const load = useCallback(async () => {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) { setList([]); return; }
-    let q = supabase.from("listings").select("id, title, segment, status, taken_at, busy_until, job_capacity").eq("owner_id", u.user.id).in("status", ["active", "rented"]);
+    let q = supabase.from("listings").select("id, title, segment, status, taken_at, busy_until, job_capacity, availability_confirmed_at").eq("owner_id", u.user.id).in("status", ["active", "rented"]);
     q = kind === "services" ? q.eq("segment", "service") : q.in("segment", [...HOME_SEGMENTS]);
     const { data } = await q.order("created_at", { ascending: false });
     setList((data as L[] | null) ?? []);
@@ -33,7 +34,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
 
   if (!list || list.length === 0) return null;
 
-  const update = async (ids: string[], patch: { status?: "active" | "rented"; busy_until?: string | null; job_capacity?: number }, ok: string) => {
+  const update = async (ids: string[], patch: { status?: "active" | "rented"; busy_until?: string | null; job_capacity?: number; availability_confirmed_at?: string }, ok: string) => {
     setSaving(true);
     const { error } = await supabase.from("listings").update(patch).in("id", ids);
     setSaving(false);
@@ -92,6 +93,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
     <section className="mb-5">
       <h3 className="text-base font-semibold mb-1">{translate("Your homes")}</h3>
       <p className="text-[11px] text-muted-foreground mb-3">{translate("Mark a home taken once a tenant agrees. Tenants see “Taken” for 3 days, then it's hidden.")}</p>
+      <p className="text-[11px] text-muted-foreground mb-3">{translate("Tap “Still available” at least every {n} days. Homes you haven't confirmed show “Not confirmed recently” and move lower.").replace("{n}", String(CONFIRM_FRESH_DAYS))}</p>
       <div className="space-y-2">
         {list.map((l) => {
           const taken = l.status === "rented";
@@ -102,7 +104,21 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
                 <p className={`text-[11px] ${taken ? "text-muted-foreground" : "text-trust font-semibold"}`}>
                   {taken ? (isRecentlyTaken(l.taken_at) ? translate("Taken — visible to tenants for 3 days") : translate("Taken — hidden from tenants")) : translate("Available")}
                 </p>
+                {!taken && (
+                  <p className={`text-[10px] ${confirmState(l.availability_confirmed_at) === "stale" ? "text-destructive font-semibold" : "text-muted-foreground"}`}>
+                    {confirmState(l.availability_confirmed_at) === "stale" ? translate("Not confirmed recently — tenants see this") : daysSinceConfirmed(l.availability_confirmed_at) === 0 ? translate("Confirmed today") : translate("Confirmed {n}d ago").replace("{n}", String(daysSinceConfirmed(l.availability_confirmed_at) ?? 0))}
+                  </p>
+                )}
               </div>
+              {!taken && (
+                <button
+                  disabled={saving}
+                  onClick={() => update([l.id], { availability_confirmed_at: new Date().toISOString() }, "Thanks — tenants now see this home as confirmed")}
+                  className="shrink-0 px-3 py-2 rounded-xl text-[11px] font-semibold active:scale-95 disabled:opacity-60 bg-trust/10 text-trust"
+                >
+                  {translate("Still available")}
+                </button>
+              )}
               <button
                 disabled={saving}
                 onClick={() => update([l.id], { status: taken ? "active" : "rented" }, taken ? "Home is available again" : "Marked as taken. Waiting requests were closed.")}

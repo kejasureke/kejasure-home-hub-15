@@ -72,3 +72,9 @@
 
 - Account deletion uses checked application-data and Storage cleanup before auth removal; fail visibly rather than claiming partial cleanup succeeded.
 - Phone-only controls use DESKTOP_BUILD gates so the desktop build compiles them out.
+
+## Rental trust signals
+- "Still available" confirmations live in listings.availability_confirmed_at (trigger clamps future dates, re-opening refreshes); homes unconfirmed for 7+ days sort lower, because stale listings are the main renter complaint.
+- Reply badges come only from provider_response_stats (median first accept/decline, 90 days, min 3 answers) and apply to every provider type; never show invented response times for published listings.
+- Shared-house and campus tags are stored in listing rules (shared, campus); student matching falls back to the estate list in src/lib/rentalSignals.ts.
+- Inside Despia the html gets data-in-app="true" (no web worker, no tap highlight/selection on controls; .web-only hidden), so the phone app never shows website-only behaviour.

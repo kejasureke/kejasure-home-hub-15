@@ -241,6 +241,19 @@ img {
   -webkit-user-select: none;
 }
 
+/* Inside the Despia phone app: behave like a native app, not a web page. */
+html[data-in-app="true"] {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-in-app="true"] :where(button, a, [role="button"], nav, label) {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-in-app="true"] .web-only { display: none !important; }
+
 /* Desktop is an explicit runtime mode, including narrow native windows. */
 html[data-desktop="true"] {
   --radius: 0.5rem;

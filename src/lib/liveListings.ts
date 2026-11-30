@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Property, ServiceProvider } from "@/data/mockData";
 import { OTHER_SERVICES, cleanSubServices } from "@/data/serviceCategories";
 import { fetchServiceStatus, isRecentlyTaken } from "@/lib/availability";
+import { confirmState, fetchReplyStats, replyLabel, replySpeed } from "@/lib/rentalSignals";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** A home is "live" (can receive real requests) only when it exists as a published account listing. */
@@ -33,7 +34,8 @@ async function load(): Promise<Property[]> {
     const { data: urls } = await supabase.storage.from("listing-media").createSignedUrls(paths, 60 * 60 * 6);
     urls?.forEach((u) => { if (u.path && u.signedUrl) signed[u.path] = u.signedUrl; });
   }
-  return data.map((l: any): Property => {
+  const stats = await fetchReplyStats(data.map((l: any) => l.owner_id));
+  const mapped = data.map((l: any): Property => {
     const imgs = [...(l.listing_images ?? [])]
       .sort((a: any, b: any) => a.sort_order - b.sort_order)
       .map((i: any) => signed[i.url] || i.url)
@@ -60,8 +62,13 @@ async function load(): Promise<Property[]> {
       available: l.status === "active",
       takenAt: l.status === "rented" ? l.taken_at ?? undefined : undefined,
       amenities: Array.isArray(l.amenities) ? l.amenities : [],
-      landlordResponseTime: "—",
-      landlordResponseSpeed: "moderate",
+      landlordResponseTime: replyLabel(stats[l.owner_id]?.medianMinutes)?.replace("Usually replies ", "") ?? "—",
+      landlordResponseSpeed: replySpeed(stats[l.owner_id]?.medianMinutes),
+      replyBadge: replyLabel(stats[l.owner_id]?.medianMinutes) ?? undefined,
+      ownerId: l.owner_id,
+      confirmedAt: l.availability_confirmed_at ?? undefined,
+      sharedRoom: !!rules.shared,
+      campus: typeof rules.campus === "string" ? rules.campus : undefined,
       lastActive: "—",
       nearbyLandmarks: l.landmark ? [l.landmark] : [],
       description: l.description ?? "",
@@ -72,6 +79,8 @@ async function load(): Promise<Property[]> {
       homeDetails: rules.homeDetails,
     };
   });
+  // Homes not confirmed as available in the last week drop below confirmed ones.
+  return [...mapped.filter((p) => confirmState(p.confirmedAt) !== "stale"), ...mapped.filter((p) => confirmState(p.confirmedAt) === "stale")];
 }
 
 export function refreshLiveListings() {
@@ -155,13 +164,16 @@ let svcCache: ServiceProvider[] | null = null;
 async function loadServices(): Promise<ServiceProvider[]> {
   const { data } = await supabase
     .from("listings")
-    .select("id, title, description, subcategory, price_kes, county, estate, lat, lng, boost_expires_at, boost_kind, verification, rules")
+    .select("id, owner_id, title, description, subcategory, price_kes, county, estate, lat, lng, boost_expires_at, boost_kind, verification, rules")
     .eq("status", "active")
     .eq("segment", "service")
     .order("boost_expires_at", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false })
     .limit(100);
-  const status = await fetchServiceStatus((data ?? []).map((l: any) => l.id));
+  const [status, stats] = await Promise.all([
+    fetchServiceStatus((data ?? []).map((l: any) => l.id)),
+    fetchReplyStats((data ?? []).map((l: any) => l.owner_id)),
+  ]);
   return (data ?? []).map((l: any): ServiceProvider => {
     const st = status[l.id];
     const boostedNow = !!l.boost_expires_at && new Date(l.boost_expires_at) > new Date();
@@ -172,7 +184,7 @@ async function loadServices(): Promise<ServiceProvider[]> {
       subServices: l.subcategory === OTHER_SERVICES ? cleanSubServices(l.rules?.otherServices) : undefined,
       rating: 0,
       reviews: 0,
-      responseSpeed: "—",
+      responseSpeed: replyLabel(stats[l.owner_id]?.medianMinutes) ?? "—",
       areaServed: [l.estate, l.county].filter(Boolean).join(", ") || "Kenya",
       tier: "Basic",
       boosted: boostedNow,

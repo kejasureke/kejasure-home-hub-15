@@ -43,6 +43,8 @@ const unregisterStale = async (): Promise<void> => {
 
 export const registerAppServiceWorker = (): void => {
   if (import.meta.env.MODE === "desktop" || desktopNative()) return;
+  // The Despia phone app is not a website: no offline web worker inside it.
+  if (typeof navigator !== "undefined" && navigator.userAgent.toLowerCase().includes("despia")) { void unregisterStale(); return; }
   if (!("serviceWorker" in navigator)) return;
   if (isRefusedContext()) {
     void unregisterStale();

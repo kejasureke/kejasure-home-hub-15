@@ -1,6 +1,7 @@
 import { Copy, Check, Mail, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import type { Property } from "@/data/mockData";
+import { whatsappMessage } from "@/lib/rentalSignals";
 
 interface ShareListingSheetProps {
   property: Property;
@@ -44,7 +45,7 @@ const ShareListingSheet = ({ property, onClose }: ShareListingSheetProps) => {
   };
 
   const shareOptions = [
-    { label: "WhatsApp", icon: <WhatsAppIcon className="w-[18px] h-[18px]" />, color: "bg-[#25D366]", action: () => window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`) },
+    { label: "WhatsApp", icon: <WhatsAppIcon className="w-[18px] h-[18px]" />, color: "bg-[#25D366]", action: () => window.open(`https://wa.me/?text=${encodeURIComponent(whatsappMessage(property, shareUrl))}`) },
     { label: "X", icon: <XIcon className="w-[16px] h-[16px]" />, color: "bg-black dark:bg-white dark:text-black", action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`) },
     { label: "Facebook", icon: <FacebookIcon className="w-[18px] h-[18px]" />, color: "bg-[#1877F2]", action: () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`) },
     { label: "Instagram", icon: <InstagramIcon className="w-[18px] h-[18px]" />, color: "bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#dc2743]", action: () => window.open(`https://www.instagram.com/`) },

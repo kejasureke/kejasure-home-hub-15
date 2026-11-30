@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { createPortal } from "react-dom";
 import SubscriptionPlans from "./SubscriptionPlans";
 import { publishListing, isLiveListingId } from "@/lib/liveListings";
+import { CAMPUSES } from "@/lib/rentalSignals";
 import { OTHER_SERVICES, OTHER_SUBSERVICES, cleanSubServices, readProviderServicePick } from "@/data/serviceCategories";
 import DesktopWindow from "@/components/desktop/DesktopWindow";
 
@@ -51,6 +52,8 @@ interface ListingFormData {
   videoUrl: string;
   furnished: boolean;
   petFriendly: boolean;
+  shared?: boolean;
+  campus?: string;
   deposit: string;
   moveInDate: string;
   size: string;
@@ -229,6 +232,8 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
       return pick ? { serviceCategory: pick.category, otherServices: pick.otherServices } : {};
     })() : {}),
     ...editData,
+    shared: (editData as any)?.shared ?? (editData as any)?.sharedRoom ?? false,
+    campus: (editData as any)?.campus ?? "",
   });
   const [showSuccess, setShowSuccess] = useState(false);
   const [aiGenerating, setAiGenerating] = useState(false);
@@ -627,6 +632,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
         lat: gpsPin?.lat, lng: gpsPin?.lng, amenities: form.amenities,
         rules: {
           furnished: form.furnished, petFriendly: extraDetails.pets === "yes", homeDetails: extraDetails,
+          ...(type !== "service" && form.type === "rental" ? { shared: !!form.shared, campus: form.campus || null } : {}),
           ...(type === "service" && form.serviceCategory === OTHER_SERVICES ? { otherServices: cleanSubServices(form.otherServices) } : {}),
         },
         photos: form.photos,
@@ -961,6 +967,29 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                     {form.petFriendly && <Check className="w-3.5 h-3.5" />} Pet Friendly
                   </button>
                 </div>
+                {form.type === "rental" && (
+                  <div className="space-y-3">
+                    <button
+                      onClick={() => update({ shared: !form.shared })}
+                      aria-pressed={!!form.shared}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${form.shared ? "bg-primary text-primary-foreground" : "bg-card card-shadow text-foreground"}`}
+                    >
+                      {form.shared && <Check className="w-3.5 h-3.5" />} 👥 {t("Shared house / roommates wanted")}
+                    </button>
+                    <div>
+                      <label htmlFor="listing-campus" className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t("Good for students near (optional)")}</label>
+                      <select
+                        id="listing-campus"
+                        value={form.campus ?? ""}
+                        onChange={(e) => update({ campus: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                      >
+                        <option value="">{t("Not specific to a campus")}</option>
+                        {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                )}
               </>
             )}
 

@@ -19,6 +19,7 @@ if (!redirectingToLandingPage) {
 
   // Initialize native runtime helpers on app launch.
   if (isDespia()) {
+    document.documentElement.dataset.inApp = "true";
     registerBiometricCallbacks();
     const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
     syncStatusBarWithTheme(currentTheme);
