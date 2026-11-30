@@ -312,8 +312,8 @@ const ProfileScreen = () => {
         </>
       )}
 
-      {/* Role Mode Switcher */}
-      <div className="mb-4 p-4 rounded-2xl bg-card card-shadow">
+      {/* Role Mode Switcher (phone only) */}
+      {!noPaidOffers && <div className="mb-4 p-4 rounded-2xl bg-card card-shadow">
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="text-xs font-semibold text-foreground">{translate("Active Mode")}</p>
@@ -351,7 +351,7 @@ const ProfileScreen = () => {
             );
           })}
         </div>
-      </div>
+      </div>}
 
       {/* Menu */}
       <div className="space-y-2">

@@ -306,6 +306,9 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
           )}
+          {isDesktop ? (
+            <p className="p-4 text-[11px] text-muted-foreground">{translate("Account deletion, phone number and linked computers are managed in the KejaSure phone app.")}</p>
+          ) : (
           <button
             onClick={() => setShowDeleteConfirm(true)}
             className="w-full flex items-center gap-3 p-4 text-destructive"
@@ -318,6 +321,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               <p className="text-[11px] text-destructive/70">Permanently delete your account and data</p>
             </div>
           </button>
+          )}
         </Section>
 
         <Section title={translate("Blocked users")}>

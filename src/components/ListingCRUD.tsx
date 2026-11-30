@@ -390,7 +390,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
     update({ photos: [...form.photos, ...dataUrls] });
     haptic("success");
     // Stamp the listing GPS pin automatically on first photo.
-    if (!gpsPin && gpsState !== "locating") void capturePin();
+    if (!noPaidOffers && !gpsPin && gpsState !== "locating") void capturePin();
   };
 
   const removePhoto = (i: number) => {
@@ -1084,8 +1084,8 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
               </div>
             )}
 
-            {/* GPS pin — confirm you're at the property */}
-            <div className={`p-4 rounded-2xl border-2 ${gpsPin ? "border-trust/30 bg-trust/5" : "border-dashed border-border bg-card"}`}>
+            {/* GPS pin — confirm you're at the property (phone only) */}
+            {noPaidOffers ? <p className="text-xs text-muted-foreground">{t("Add the property GPS pin from the KejaSure phone app while you are at the property.")}</p> : <div className={`p-4 rounded-2xl border-2 ${gpsPin ? "border-trust/30 bg-trust/5" : "border-dashed border-border bg-card"}`}>
               <div className="flex items-start gap-3">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${gpsPin ? "bg-trust/15" : "bg-secondary"}`}>
                   {gpsPin ? <CheckCircle2 className="w-5 h-5 text-trust" /> : <Crosshair className="w-5 h-5 text-muted-foreground" />}
@@ -1112,7 +1112,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                   </button>
                 </div>
               </div>
-            </div>
+            </div>}
           </div>
         )}
 
