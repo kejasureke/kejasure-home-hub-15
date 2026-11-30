@@ -64,10 +64,10 @@
 - [x] Click through every desktop screen (listing detail, chat, dashboards) at 1280x900 and 1000x700 — all open, no phone-only message.
 
 # Store payments (subscriptions + boosts)
-- [x] M-Pesa purchase hidden in phone app and desktop
+- [x] Remove M-Pesa checkout, legacy client helpers and both deployed endpoints; preserve store purchases, safety warnings and historical records. Fifteen purchase/platform tests pass; signed-in phone-browser checkout shows the store-only notice, desktop resize remains blocked, and no legacy payment requests occur. Actual native store purchases still require the setup below.
 - [x] Desktop QR linking from phone (Settings → Linked computers)
 - [ ] Waiting on user: also create subscription products in the stores
 - [ ] Waiting on user: enable camera permission in Despia build for QR scanning
 - [ ] Waiting on user: create boost products in App Store Connect, Google Play and RevenueCat (12 consumables: boost_<silver|gold|hotdeal>_<landlord|agency|host|service>)
-- [ ] Then: boosts in the Despia app pay via in-app purchase; backend verifies the purchase before activating; web/desktop keep M-Pesa
+- [x] Route boosts in Despia through store checkout and verified store activation; browsers and desktop have no alternative checkout.
 - [ ] Store purchases go live — waits on: RevenueCat project linked in Despia, matching products in App Store Connect / Google Play (codes in store_products), webhook URL + REVENUECAT_WEBHOOK_SECRET saved, then a sandbox test purchase on a phone.

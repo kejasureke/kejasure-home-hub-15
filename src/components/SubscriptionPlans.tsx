@@ -6,8 +6,7 @@ import { useOverlayClose } from "@/hooks/useOverlayClose";
 import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { Button } from "./ui/button";
 import { toast } from "@/hooks/use-toast";
-import MpesaPaymentFlow from "./MpesaPaymentFlow";
-import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
+import { useDesktopMode } from "@/lib/desktopMode";
 import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 import StoreCheckout from "./StoreCheckout";
 import { canBuyInStore, openRestorePurchases } from "@/lib/storePurchases";
@@ -176,49 +175,6 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
   const [showPayment, setShowPayment] = useState(false);
   useHardwareBack(!showPayment, triggerClose);
 
-  const handleSubscriptionSuccess = async (plan: { name: string; price: number; duration: string }, transactionId: string) => {
-    if (isDesktopWindow()) return;
-    try {
-      await import("@/integrations/supabase/actions").then(async ({ createSubscription, recordPayment }) => {
-        await createSubscription({
-          plan_id: null,
-          plan_name: plan.name,
-          role: role as any,
-          price: plan.price,
-          duration: plan.duration || "",
-          auto_renew: false,
-          currency: "KES",
-          metadata: { transaction_id: transactionId, category: `${label} Subscription` },
-        });
-        await recordPayment({
-          subscription_id: null,
-          amount: plan.price,
-          currency: "KES",
-          method: "M-Pesa",
-          status: "completed",
-          transaction_id: transactionId,
-          metadata: { plan: plan.name, category: `${label} Subscription` },
-        });
-      });
-    } catch (error) {
-      console.error(error);
-      toast({
-        title: "Subscription saved locally",
-        description: "Payment succeeded, but saving the subscription to the server failed.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const mpesaPlans = plans.filter(p => p.price > 0).map(p => ({
-    name: p.name,
-    price: p.price,
-    // Tenant passes are named by their length ("24 Hours", "3 Days", "7 Days")
-    duration: p.duration || (/hour|day|week/i.test(p.name) ? p.name : "/month"),
-    features: p.features.slice(0, 4),
-    current: p.current,
-  }));
-
   if (label === "Tenant") {
     return (
       <div className={`fixed inset-0 z-[60] bg-background overflow-y-auto overscroll-contain ${closing ? "animate-slide-down" : "animate-slide-up"}`}>
@@ -237,22 +193,10 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
     );
   }
 
-  if (showPayment && canBuyInStore()) {
+  if (showPayment) {
     return <StoreCheckout kind="subscription" role={role} planName={plans[selectedPlan].name} onClose={() => setShowPayment(false)} />;
   }
 
-  if (showPayment) {
-    return (
-      <MpesaPaymentFlow
-        plans={mpesaPlans}
-        selectedPlanIndex={Math.max(0, selectedPlan - (plans[0].price === 0 ? 1 : 0))}
-        category={`${label} Subscription`}
-        role={role}
-        onClose={() => setShowPayment(false)}
-        onSuccess={handleSubscriptionSuccess}
-      />
-    );
-  }
 
   return (
     <div className={`fixed inset-0 z-[60] bg-background overflow-y-auto overscroll-contain ${closing ? "animate-slide-down" : "animate-slide-up"}`}>
@@ -367,7 +311,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
                 <p>{translate("Cancel or manage renewal in your Apple account subscriptions or Google Play subscriptions. Deleting KejaSure does not cancel your subscription. Access continues until the paid period ends.")}</p>
               </>
             ) : (
-              <p>{translate("This payment buys one month of access and does not renew automatically. Access ends when the paid period expires.")}</p>
+              <p>{translate("Plans and boosts can only be purchased in the KejaSure phone app through the App Store or Google Play.")}</p>
             )}
             <div className="flex flex-wrap gap-x-4">
               <Button asChild variant="link" className="h-auto p-0 text-xs"><a href="/terms" target="_blank" rel="noopener noreferrer">{translate("Terms of Service")}</a></Button>

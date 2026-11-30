@@ -272,23 +272,7 @@ export const billingApi = {
       .order("ends_at", { ascending: false })
       .limit(1)
       .maybeSingle(),
-  subscribe: async (planId: string) => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not signed in");
-    // Client can only request a pending subscription. A trusted server function
-    // must verify the M-Pesa payment and activate it (set status, dates, receipt).
-    return supabase.from("subscriptions").insert({
-      user_id: user.id,
-      plan_id: planId,
-      status: "pending",
-    });
-  },
-  boost: async (_listingId: string, _pkg: string, _priceKes: number, _days: number) => {
-    // Boost activation is server-only. Trigger the payment/verification edge function
-    // (e.g. supabase.functions.invoke('mpesa-boost-callback', ...)) — clients cannot
-    // insert into boost_purchases directly.
-    throw new Error("Boost activation must go through the server-side payment verification function.");
-  },
+
 };
 
 // ---------- Reviews ----------

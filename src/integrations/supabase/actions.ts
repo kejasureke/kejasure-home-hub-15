@@ -1,5 +1,4 @@
 import { supabase } from "./client";
-import { DESKTOP_PLAN_NOTICE, isDesktopWindow } from "@/lib/desktopMode";
 
 export type UpsertProfileArgs = {
   phone?: string | null;
@@ -16,28 +15,6 @@ export type UpsertProfileArgs = {
   stay_type?: string | null;
   bio?: string | null;
   plan_name?: string | null;
-};
-
-export type CreateSubscriptionArgs = {
-  plan_id?: string | null;
-  plan_name: string;
-  role: string;
-  price: number;
-  duration: string;
-  auto_renew?: boolean;
-  currency?: string;
-  metadata?: Record<string, unknown> | null;
-};
-
-export type CreatePaymentArgs = {
-  subscription_id?: string | null;
-  listing_id?: string | null;
-  amount: number;
-  currency?: string;
-  method: string;
-  status?: string | null;
-  transaction_id?: string | null;
-  metadata?: Record<string, unknown> | null;
 };
 
 export const upsertProfile = async (args: UpsertProfileArgs) => {
@@ -58,14 +35,4 @@ export const upsertProfile = async (args: UpsertProfileArgs) => {
     window.dispatchEvent(new CustomEvent("profile-updated"));
   }
   return res;
-};
-
-export const createSubscription = async (args: CreateSubscriptionArgs) => {
-  if (isDesktopWindow()) return { data: null, error: new Error(DESKTOP_PLAN_NOTICE) };
-  return supabase.rpc("create_subscription" as never, args as never);
-};
-
-export const recordPayment = async (args: CreatePaymentArgs) => {
-  if (isDesktopWindow()) return { data: null, error: new Error(DESKTOP_PLAN_NOTICE) };
-  return supabase.rpc("create_payment" as never, args as never);
 };

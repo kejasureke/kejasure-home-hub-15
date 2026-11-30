@@ -4,10 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { translate, useLanguage } from "@/lib/language";
 import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { isDesktopWindow } from "@/lib/desktopMode";
+import { Button } from "./ui/button";
 import { openSignIn } from "@/lib/guestGate";
 import {
   boostProductId, hasActiveBoost, hasActiveStorePlan, launchStorePurchase, openRestorePurchases,
-  subscriptionProductId, waitForServerConfirmation,
+  subscriptionProductId, waitForServerConfirmation, canBuyInStore, STORE_ONLY_NOTICE,
 } from "@/lib/storePurchases";
 
 type Props =
@@ -27,11 +28,17 @@ export default function StoreCheckout(props: Props) {
   useEffect(() => {
     if (started.current || isDesktopWindow()) return;
     started.current = true;
+    if (!canBuyInStore()) {
+      setError(translate(STORE_ONLY_NOTICE));
+      setState("error");
+      return;
+    }
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { props.onClose(); openSignIn(); return; }
       const since = new Date(Date.now() - 60_000);
       try {
+        if (!canBuyInStore()) throw new Error(translate(STORE_ONLY_NOTICE));
         let productId: string;
         if (props.kind === "boost") {
           productId = boostProductId(props.role, props.boostKind);
@@ -82,12 +89,12 @@ export default function StoreCheckout(props: Props) {
         <h2 className="text-lg font-bold text-foreground mb-1">{title}</h2>
         {body && <p className="text-sm text-muted-foreground mb-5">{body}</p>}
         {state !== "confirming" && state !== "starting" && (
-          <button onClick={props.onClose} className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold">
+          <Button onClick={props.onClose} className="w-full h-11 rounded-xl bg-primary text-primary-foreground font-semibold">
             {state === "store" ? translate("Cancel") : translate("OK")}
-          </button>
+          </Button>
         )}
-        {(state === "pending" || state === "error") && (
-          <button onClick={openRestorePurchases} className="mt-2 w-full h-10 text-sm text-primary font-medium">{translate("Restore purchases")}</button>
+        {(state === "pending" || state === "error") && canBuyInStore() && (
+          <Button variant="link" onClick={openRestorePurchases} className="mt-2 w-full h-10 text-sm text-primary font-medium">{translate("Restore purchases")}</Button>
         )}
       </div>
     </div>

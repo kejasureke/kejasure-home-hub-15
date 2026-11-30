@@ -2,11 +2,9 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Zap, TrendingUp, Eye, Clock, Check, Star, Crown, Sparkles } from "lucide-react";
 import { useOverlayClose } from "@/hooks/useOverlayClose";
-import MpesaPaymentFlow from "./MpesaPaymentFlow";
 import { useDesktopMode } from "@/lib/desktopMode";
 import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 import StoreCheckout from "./StoreCheckout";
-import { canBuyInStore } from "@/lib/storePurchases";
 
 interface BoostListingFlowProps {
   onBack: () => void;
@@ -92,24 +90,11 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
     })();
   }, [role]);
 
-  if (showPayment && selectedListing && canBuyInStore()) {
+  if (showPayment && selectedListing) {
     const b = boostPlans[selectedBoost];
     return <StoreCheckout kind="boost" role={role} boostKind={b.kind} planName={b.name} listingId={selectedListing} onClose={() => setShowPayment(false)} />;
   }
 
-  if (showPayment && selectedListing) {
-    return (
-      <MpesaPaymentFlow
-        plans={boostPlans.map(p => ({ name: p.name, price: p.price, duration: p.duration, features: p.features }))}
-        selectedPlanIndex={selectedBoost}
-        category={`${boostPlans[selectedBoost].name} Boost`}
-        kind="boost"
-        role={role}
-        listingId={selectedListing}
-        onClose={() => setShowPayment(false)}
-      />
-    );
-  }
 
   return (
     <div className={`fixed inset-0 z-[60] bg-background overflow-y-auto ${closing ? "animate-slide-down" : "animate-slide-up"}`}>

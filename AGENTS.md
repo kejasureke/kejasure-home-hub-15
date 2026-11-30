@@ -29,7 +29,7 @@
 
 ## Provider plans
 - Active-listing caps live in the subscription plans table and are enforced by a listings trigger; plan payments must match plans by role and tier, because tier names repeat across provider types.
-- Payment amounts and lengths are set server-side (plans table for subscriptions, boost catalog in the STK push function) and the callback confirms each result with Safaricom before activating, because app-sent prices and callback bodies can be forged.
+- Store product grants are resolved server-side and activated only by the verified store webhook, because client purchase callbacks can be forged.
 - Verification flags on profiles are written only by backend functions or admins (a profiles trigger reverts other changes), because badges are trusted by other users.
 
 ## Fair availability
@@ -42,7 +42,7 @@
 - Desktop mode (native bridge present or >768px, always non-Despia) uses DesktopShell/DesktopFrame with fluid grids and contained windows; collapsed navigation retains its own rail to prevent text overlap.
 
 ## Store payments
-- All paid features (subscriptions and boosts) are bought only through App Store/Google Play in the Despia app; MpesaPaymentFlow shows no purchase in Despia or desktop (no outside link or price), because stores reject non-store payment for digital features.
+- Route every purchase through StoreCheckout; guard native purchase launch to Despia only, because browsers and desktop must never start checkout. No alternate payment helpers or M-Pesa endpoints.
 
 ## Desktop linking
 - Route native desktop capabilities through desktopNative only when the injected bridge exists outside Despia/phone browsers; preserve Despia paths because desktop presence must never override phone capabilities.

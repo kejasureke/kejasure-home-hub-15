@@ -1,6 +1,7 @@
 import despia from "despia-native";
 import { supabase } from "@/integrations/supabase/client";
 import { isDespia } from "./despia";
+import { isDesktopWindow } from "./desktopMode";
 
 // Store product codes must match App Store Connect / Google Play Console and the
 // public.store_products table. The server decides what each code grants.
@@ -19,7 +20,8 @@ export function platformProductId(productId: string, kind: "subscription" | "boo
   return kind === "subscription" && ua.includes("android") ? `${productId}:monthly` : productId;
 }
 
-export const canBuyInStore = () => isDespia();
+export const STORE_ONLY_NOTICE = "Plans and boosts can only be purchased in the KejaSure phone app through the App Store or Google Play.";
+export const canBuyInStore = () => isDespia() && !isDesktopWindow();
 
 declare global {
   interface Window { onRevenueCatPurchase?: () => void }
@@ -27,6 +29,7 @@ declare global {
 
 /** Opens the native Apple/Google purchase sheet. Resolves when the store reports success. */
 export function launchStorePurchase(userId: string, productId: string, kind: "subscription" | "boost"): Promise<void> {
+  if (!canBuyInStore()) return Promise.reject(new Error(STORE_ONLY_NOTICE));
   return new Promise((resolve) => {
     window.onRevenueCatPurchase = () => { window.onRevenueCatPurchase = undefined; resolve(); };
     despia(`revenuecat://purchase?external_id=${encodeURIComponent(userId)}&product=${encodeURIComponent(platformProductId(productId, kind))}`);
