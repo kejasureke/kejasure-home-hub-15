@@ -162,6 +162,13 @@
       "when": 1795968778853,
       "tag": "0022_store_purchases",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796048191545,
+      "tag": "0023_availability_check_and_reply_speed",
+      "breakpoints": true
     }
   ]
 }

@@ -602,6 +602,7 @@ export type Database = {
       listings: {
         Row: {
           amenities: Json
+          availability_confirmed_at: string | null
           bathrooms: number | null
           bedrooms: number | null
           boost_expires_at: string | null
@@ -634,6 +635,7 @@ export type Database = {
         }
         Insert: {
           amenities?: Json
+          availability_confirmed_at?: string | null
           bathrooms?: number | null
           bedrooms?: number | null
           boost_expires_at?: string | null
@@ -666,6 +668,7 @@ export type Database = {
         }
         Update: {
           amenities?: Json
+          availability_confirmed_at?: string | null
           bathrooms?: number | null
           bedrooms?: number | null
           boost_expires_at?: string | null
@@ -1704,6 +1707,14 @@ export type Database = {
         }[]
       }
       my_referral_code: { Args: never; Returns: string }
+      provider_response_stats: {
+        Args: { _owner_ids: string[] }
+        Returns: {
+          answered: number
+          median_minutes: number
+          owner_id: string
+        }[]
+      }
       purge_old_otp_attempts: { Args: never; Returns: undefined }
       purge_old_otp_codes: { Args: never; Returns: undefined }
       purge_old_otp_verify_attempts: { Args: never; Returns: undefined }
