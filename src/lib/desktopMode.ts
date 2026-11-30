@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { isDespia } from "@/lib/despia";
 import { desktopNative } from "./desktopNative";
 
+/** True only in the installed Mac/Windows screens build (vite --mode desktop); phone-only code is compiled out. */
+export const DESKTOP_BUILD = import.meta.env.MODE === "desktop";
+
 export const DESKTOP_MIN_WIDTH = 769;
 
 /** Desktop layout only for wide browser windows; Despia always gets the mobile UI. */

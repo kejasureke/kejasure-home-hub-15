@@ -1,4 +1,4 @@
-import { DESKTOP_PLAN_NOTICE, isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
+import { DESKTOP_PLAN_NOTICE, isDesktopWindow, useDesktopMode, DESKTOP_BUILD } from "@/lib/desktopMode";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowLeft, ArrowRight, Camera, Video, X, Check, Zap, MapPin,
@@ -390,7 +390,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
     update({ photos: [...form.photos, ...dataUrls] });
     haptic("success");
     // Stamp the listing GPS pin automatically on first photo.
-    if (!noPaidOffers && !gpsPin && gpsState !== "locating") void capturePin();
+    if (!(DESKTOP_BUILD || noPaidOffers) && !gpsPin && gpsState !== "locating") void capturePin();
   };
 
   const removePhoto = (i: number) => {
@@ -1085,7 +1085,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
             )}
 
             {/* GPS pin — confirm you're at the property (phone only) */}
-            {noPaidOffers ? <p className="text-xs text-muted-foreground">{t("Add the property GPS pin from the KejaSure phone app while you are at the property.")}</p> : <div className={`p-4 rounded-2xl border-2 ${gpsPin ? "border-trust/30 bg-trust/5" : "border-dashed border-border bg-card"}`}>
+            {DESKTOP_BUILD || noPaidOffers ? <p className="text-xs text-muted-foreground">{t("Add the property GPS pin from the KejaSure phone app while you are at the property.")}</p> : <div className={`p-4 rounded-2xl border-2 ${gpsPin ? "border-trust/30 bg-trust/5" : "border-dashed border-border bg-card"}`}>
               <div className="flex items-start gap-3">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${gpsPin ? "bg-trust/15" : "bg-secondary"}`}>
                   {gpsPin ? <CheckCircle2 className="w-5 h-5 text-trust" /> : <Crosshair className="w-5 h-5 text-muted-foreground" />}
@@ -1620,7 +1620,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
         {/* Step 5: Featured Boost */}
         {step === 4 && (
           <div className="space-y-4 animate-fade-in">
-            {!noPaidOffers && (<>
+            {!(DESKTOP_BUILD || noPaidOffers) && (<>
             <h2 className="text-lg font-bold flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-accent" /> Featured Boost
             </h2>
@@ -1721,7 +1721,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                   <span className="text-muted-foreground">Amenities</span>
                   <span className="font-semibold text-foreground">{form.amenities.length} selected</span>
                 </div>
-                {form.featured && !noPaidOffers && (
+                {form.featured && !(DESKTOP_BUILD || noPaidOffers) && (
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">Boost</span>
                     <span className="font-semibold text-accent">{form.boostDays} days</span>
@@ -1785,7 +1785,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
           </button>
         )}
       </div>
-      {showPlans && !noPaidOffers && createPortal(
+      {showPlans && !(DESKTOP_BUILD || noPaidOffers) && createPortal(
         <div className="fixed inset-0 z-[110]">
           <SubscriptionPlans onBack={() => setShowPlans(false)} />
         </div>,

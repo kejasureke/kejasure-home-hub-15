@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import KYCPromptBanner from "./KYCPromptBanner";
@@ -113,7 +114,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
   return (
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto animate-slide-up">
       <div className="pt-safe-compact"><LocalHomeManager /></div>
-      {showKYCDirect && (
+      {!DESKTOP_BUILD && showKYCDirect && (
         <KYCVerificationFlow
           onClose={(completed?: boolean) => {
             setShowKYCDirect(false);
@@ -246,7 +247,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
 
       {/* Tabs */}
       <div className="px-4 -mt-4">
-        <KYCPromptBanner role="agency" />
+        {!DESKTOP_BUILD && <KYCPromptBanner role="agency" />}
         <KYCSnoozeBanner role="agency" />
         <div className="flex gap-1 p-1 rounded-xl bg-card card-shadow mb-4">
           {tabs.map((t) => (

@@ -12,7 +12,7 @@ import { useLowData } from "@/lib/houseHunting";
 import { Switch } from "@/components/ui/switch";
 import BlockedUsersList from "@/components/BlockedUsersList";
 import LinkedDevicesScreen from "@/components/LinkedDevicesScreen";
-import { useDesktopMode } from "@/lib/desktopMode";
+import { useDesktopMode, DESKTOP_BUILD } from "@/lib/desktopMode";
 import { unlinkThisComputer } from "@/lib/deviceLink";
 import { supabase } from "@/integrations/supabase/client";
 import { desktopNative, confirmDesktopAction } from "@/lib/desktopNative";
@@ -216,16 +216,16 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
       <div className="px-4 py-5 pb-20">
         <Section title={translate("Notifications")}>
           <SettingRow icon={Bell} label={translate("Push Notifications")} subtitle={translate("Listing alerts & messages")} right={<Toggle enabled={pushEnabled} onToggle={() => setPushEnabled(!pushEnabled)} />} />
-          {phoneOnly && <SettingRow icon={Smartphone} label={translate("SMS Alerts")} subtitle={translate("Important updates via SMS")} right={<Toggle enabled={smsEnabled} onToggle={() => setSmsEnabled(!smsEnabled)} />} />}
+          {!DESKTOP_BUILD && phoneOnly && <SettingRow icon={Smartphone} label={translate("SMS Alerts")} subtitle={translate("Important updates via SMS")} right={<Toggle enabled={smsEnabled} onToggle={() => setSmsEnabled(!smsEnabled)} />} />}
           <SettingRow icon={Bell} label={translate("Price Drop Alerts")} subtitle={translate("Get notified on price changes")} right={<Toggle enabled={priceAlerts} onToggle={() => setPriceAlerts(!priceAlerts)} />} />
           <SettingRow icon={Volume2} label={translate("Notification Sound")} subtitle={translate("Play sound for alerts")} right={<Toggle enabled={soundEnabled} onToggle={() => setSoundEnabled(!soundEnabled)} />} />
         </Section>
 
         <Section title={translate("Privacy & Security")}>
-          {phoneOnly && <SettingRow icon={Lock} label={translate("Biometric Login")} subtitle={translate("Use fingerprint or face unlock")} right={<Toggle enabled={biometricEnabled} onToggle={toggleBiometric} />} />}
-          {phoneOnly && <SettingRow icon={MapPin} label={translate("Location Services")} subtitle={translate("Nearby listings & map features")} right={<Toggle enabled={locationEnabled} onToggle={toggleLocation} />} />}
+          {!DESKTOP_BUILD && phoneOnly && <SettingRow icon={Lock} label={translate("Biometric Login")} subtitle={translate("Use fingerprint or face unlock")} right={<Toggle enabled={biometricEnabled} onToggle={toggleBiometric} />} />}
+          {!DESKTOP_BUILD && phoneOnly && <SettingRow icon={MapPin} label={translate("Location Services")} subtitle={translate("Nearby listings & map features")} right={<Toggle enabled={locationEnabled} onToggle={toggleLocation} />} />}
           <SettingRow icon={Eye} label={translate("Profile Visibility")} subtitle={translate(visibilityLabel)} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowVisibility(true)} />
-          {phoneOnly && <SettingRow icon={Shield} label={translate("Change PIN")} subtitle={translate("Update your 4-digit PIN")} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowPinFlow(true)} />}
+          {!DESKTOP_BUILD && phoneOnly && <SettingRow icon={Shield} label={translate("Change PIN")} subtitle={translate("Update your 4-digit PIN")} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowPinFlow(true)} />}
         </Section>
 
         <Section title={translate("Preferences")}>
@@ -294,7 +294,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
         </Section>
 
         <Section title={translate("Account")}>
-          {isDesktop ? (
+          {DESKTOP_BUILD || isDesktop ? (
             <button onClick={async () => { if (await confirmDesktopAction("Unlink this computer from KejaSure")) await unlinkThisComputer(); }} className="w-full flex items-center gap-3 p-4">
               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-primary" /></div>
               <div className="flex-1 text-left"><p className="text-sm font-semibold">Log out of this computer</p><p className="text-[11px] text-muted-foreground">Scan the code again with your phone to come back</p></div>
@@ -306,7 +306,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
           )}
-          {isDesktop ? (
+          {DESKTOP_BUILD || isDesktop ? (
             <p className="p-4 text-[11px] text-muted-foreground">{translate("Account deletion, phone number and linked computers are managed in the KejaSure phone app.")}</p>
           ) : (
           <button
@@ -342,9 +342,9 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
 
       {showShareSheet && <ShareKejaSureSheet onClose={() => setShowShareSheet(false)} />}
 
-      {showLinked && <LinkedDevicesScreen onBack={() => setShowLinked(false)} />}
+      {!DESKTOP_BUILD && showLinked && <LinkedDevicesScreen onBack={() => setShowLinked(false)} />}
       {/* Delete Confirmation */}
-      {showDeleteConfirm && (
+      {!DESKTOP_BUILD && showDeleteConfirm && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/40 backdrop-blur-sm" onClick={() => setShowDeleteConfirm(false)}>
           <div className="w-[85%] max-w-sm bg-card rounded-3xl p-6 animate-scale-in" onClick={(e) => e.stopPropagation()}>
             <div className="flex flex-col items-center mb-5">
@@ -414,7 +414,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
       )}
 
       {/* Change PIN */}
-      {showPinFlow && (
+      {!DESKTOP_BUILD && showPinFlow && (
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-foreground/40 backdrop-blur-sm" onClick={closePinFlow}>
           <div className="w-full sm:w-[85%] sm:max-w-sm bg-card rounded-t-3xl sm:rounded-3xl p-6 animate-slide-up" onClick={(e) => e.stopPropagation()}>
             {pinStep === "done" ? (

@@ -1,4 +1,4 @@
-import { useDesktopMode } from "@/lib/desktopMode";
+import { useDesktopMode, DESKTOP_BUILD } from "@/lib/desktopMode";
 import { translate, useLanguage } from "@/lib/language";
 import { User, Settings, ShieldCheck, Crown, ChevronRight, LogOut, HelpCircle, Bell, BarChart3, Building2, Home, Wrench, Shield, Scale, Search, Star, MapPin, Zap, Briefcase, Palmtree, RefreshCw, Calendar, ShieldAlert, BellRing } from "lucide-react";
 import ScamCheckScreen from "./ScamCheckScreen";
@@ -116,7 +116,7 @@ const ProfileScreen = () => {
   if (showServiceProvider) return <ServiceProviderDashboard onBack={() => setShowServiceProvider(false)} />;
   if (showAdmin) return <AdminPanel onBack={() => setShowAdmin(false)} />;
   if (showDispute) return <DisputeFlow onClose={() => setShowDispute(false)} role={role} />;
-  if (showKYC) return <KYCVerificationFlow onClose={() => setShowKYC(false)} activeRole={role} />;
+  if (!DESKTOP_BUILD && showKYC) return <KYCVerificationFlow onClose={() => setShowKYC(false)} activeRole={role} />;
   if (showSettings) return <SettingsScreen onBack={() => setShowSettings(false)} />;
   if (showHelp) return <HelpSupportScreen onBack={() => setShowHelp(false)} />;
   if (showSavedSearches) return (
@@ -129,11 +129,11 @@ const ProfileScreen = () => {
     />
   );
   if (showReviews) return <ReviewRatingFlow onClose={() => setShowReviews(false)} writeOnly={isTenant} />;
-  if (showSubscription && !noPaidOffers) return <SubscriptionPlans onBack={() => setShowSubscription(false)} currentRole={role} />;
+  if (showSubscription && !(DESKTOP_BUILD || noPaidOffers)) return <SubscriptionPlans onBack={() => setShowSubscription(false)} currentRole={role} />;
   if (showNeighborhood) return <NeighborhoodSafety onBack={() => setShowNeighborhood(false)} />;
   if (showScamCheck) return <ScamCheckScreen onBack={() => setShowScamCheck(false)} />;
   if (showAlerts) return <ListingAlertsScreen onBack={() => setShowAlerts(false)} />;
-  if (showBoost && !noPaidOffers) return <BoostListingFlow onBack={() => setShowBoost(false)} role={role} />;
+  if (showBoost && !(DESKTOP_BUILD || noPaidOffers)) return <BoostListingFlow onBack={() => setShowBoost(false)} role={role} />;
   if (showNotifications) return (
     <NotificationsScreen
       onBack={() => setShowNotifications(false)}
@@ -177,9 +177,9 @@ const ProfileScreen = () => {
     ...(!isTenant ? [{ icon: dashboardItem.icon, label: dashboardItem.label, subtitle: dashboardItem.subtitle, action: dashboardItem.action }] : []),
     { icon: ShieldAlert, label: "Scam Check", subtitle: "Check a number or listing before you pay", action: () => setShowScamCheck(true) },
     { icon: BellRing, label: "New Listing Alerts", subtitle: "Know the minute a match is listed", action: () => setShowAlerts(true) },
-    ...(!isTenant && !noPaidOffers ? [{ icon: Crown, label: "Subscription Plans", subtitle: "Manage your plan", action: () => setShowSubscription(true) }] : []),
-    ...(!isTenant && !noPaidOffers ? [{ icon: Zap, label: "Boost Listings", subtitle: "Get more visibility", action: () => setShowBoost(true) }] : []),
-    ...(!isTenant && !noPaidOffers ? [{ icon: ShieldCheck, label: "Verification", subtitle: isVerified ? "✓ ID verified" : "Verify your identity", action: () => setShowKYC(true) }] : []),
+    ...(!isTenant && !(DESKTOP_BUILD || noPaidOffers) ? [{ icon: Crown, label: "Subscription Plans", subtitle: "Manage your plan", action: () => setShowSubscription(true) }] : []),
+    ...(!isTenant && !(DESKTOP_BUILD || noPaidOffers) ? [{ icon: Zap, label: "Boost Listings", subtitle: "Get more visibility", action: () => setShowBoost(true) }] : []),
+    ...(!isTenant && !(DESKTOP_BUILD || noPaidOffers) ? [{ icon: ShieldCheck, label: "Verification", subtitle: isVerified ? "✓ ID verified" : "Verify your identity", action: () => setShowKYC(true) }] : []),
     { icon: MapPin, label: "Neighborhood Safety", subtitle: "Area scores & insights", action: () => setShowNeighborhood(true) },
     { icon: Scale, label: "Disputes & Safety", subtitle: isTenant ? "Report a viewing problem or unsafe home" : "Report tenant problems & track disputes", action: () => setShowDispute(true) },
     { icon: Search, label: "Saved Searches", subtitle: "Manage alerts & filters", action: () => setShowSavedSearches(true) },
@@ -209,7 +209,7 @@ const ProfileScreen = () => {
           const dash = 2 * Math.PI * 30; // radius 30
           return (
             <button
-              onClick={() => !isTenant && !isVerified && !noPaidOffers && setShowKYC(true)}
+              onClick={() => !isTenant && !isVerified && !(DESKTOP_BUILD || noPaidOffers) && setShowKYC(true)}
               className="relative w-16 h-16 shrink-0"
               aria-label={`Verification: ${completed} of ${tiers.length} complete`}
             >
@@ -278,7 +278,7 @@ const ProfileScreen = () => {
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-semibold">
                 <ShieldCheck className="w-3 h-3" /> {translate("Phone verified")} </span>
             )}
-            {isTenant || noPaidOffers ? null : me.activePlan ? (
+            {isTenant || DESKTOP_BUILD || noPaidOffers ? null : me.activePlan ? (
               <span className="tier-badge-premium inline-block capitalize">{me.activePlan} {translate("plan")}</span>
             ) : (
               <button
@@ -303,7 +303,7 @@ const ProfileScreen = () => {
       </div>
 
       {/* Liveness re-check + trust ladder only matter for people who list or offer services */}
-      {!isTenant && !noPaidOffers && (
+      {!isTenant && !(DESKTOP_BUILD || noPaidOffers) && (
         <>
           <ReVerifyBanner role={role} onVerify={() => setShowKYC(true)} />
           <div className="mb-4">
@@ -313,7 +313,7 @@ const ProfileScreen = () => {
       )}
 
       {/* Role Mode Switcher (phone only) */}
-      {!noPaidOffers && <div className="mb-4 p-4 rounded-2xl bg-card card-shadow">
+      {!(DESKTOP_BUILD || noPaidOffers) && <div className="mb-4 p-4 rounded-2xl bg-card card-shadow">
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="text-xs font-semibold text-foreground">{translate("Active Mode")}</p>

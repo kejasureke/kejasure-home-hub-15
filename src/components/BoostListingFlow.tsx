@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Zap, TrendingUp, Eye, Clock, Check, Star, Crown, Sparkles } from "lucide-react";
@@ -259,5 +260,5 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
 
 export default function PlatformBoostListingFlow(props: BoostListingFlowProps) {
   const desktop = useDesktopMode();
-  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : <BoostListingFlow {...props} />;
+  return DESKTOP_BUILD || desktop ? <DesktopPlanNotice onClose={props.onBack} /> : <BoostListingFlow {...props} />;
 }

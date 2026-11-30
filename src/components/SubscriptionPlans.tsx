@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { translate, useLanguage } from "@/lib/language";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -347,5 +348,5 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
 
 export default function PlatformSubscriptionPlans(props: SubscriptionPlansProps) {
   const desktop = useDesktopMode();
-  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : createPortal(<SubscriptionPlans {...props} />, document.body);
+  return DESKTOP_BUILD || desktop ? <DesktopPlanNotice onClose={props.onBack} /> : createPortal(<SubscriptionPlans {...props} />, document.body);
 }

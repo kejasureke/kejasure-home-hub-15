@@ -71,4 +71,4 @@
 - Provider upgrade shortcuts open shared SubscriptionPlans in a body portal so every purchase includes terms and platform routing. Identity capture never generates a verdict; only server KYC approval completes verification.
 
 - Account deletion uses checked application-data and Storage cleanup before auth removal; fail visibly rather than claiming partial cleanup succeeded.
-- Desktop hides KYC, SMS, biometrics, location, PIN, role switch, deletion, GPS pins: phone is main control.
+- Phone-only controls use DESKTOP_BUILD gates so the desktop build compiles them out.

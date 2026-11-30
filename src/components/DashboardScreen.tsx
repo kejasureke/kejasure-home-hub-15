@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -74,7 +75,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
   return (
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto animate-slide-up">
       <div className="pt-safe-compact"><LocalHomeManager /></div>
-      {showKYCDirect && (
+      {!DESKTOP_BUILD && showKYCDirect && (
         <KYCVerificationFlow
           onClose={(completed?: boolean) => {
             setShowKYCDirect(false);
@@ -120,7 +121,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
 
       {/* Stats */}
       <div className="px-4 md:px-6 xl:px-8 -mt-4">
-        <KYCPromptBanner role="landlord" />
+        {!DESKTOP_BUILD && <KYCPromptBanner role="landlord" />}
         <KYCSnoozeBanner role="landlord" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {stats.map((stat) => (

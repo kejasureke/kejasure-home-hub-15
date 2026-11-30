@@ -1,3 +1,4 @@
+import { DESKTOP_BUILD } from "@/lib/desktopMode";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -92,7 +93,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
   return (
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto animate-slide-up">
       <div className="pt-safe-compact"><LocalHomeManager /></div>
-      {showKYCDirect && (
+      {!DESKTOP_BUILD && showKYCDirect && (
         <KYCVerificationFlow
           onClose={(completed?: boolean) => {
             setShowKYCDirect(false);
@@ -134,7 +135,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
 
       {/* Tabs */}
       <div className="px-4 -mt-4">
-        <KYCPromptBanner role="stayhost" />
+        {!DESKTOP_BUILD && <KYCPromptBanner role="stayhost" />}
         <KYCSnoozeBanner role="stayhost" />
         <div className="flex gap-1 p-1 rounded-xl bg-card card-shadow mb-4">
           {tabs.map((t) => (
