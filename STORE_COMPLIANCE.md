@@ -1,40 +1,36 @@
 # KejaSure store-readiness checklist
 
-Reviewed 29 October 2026. This is not a certification or a guarantee of approval.
+Reviewed 30 November 2026. Not a certification or approval guarantee.
 
-## Fixed in the app
-- Privacy Policy and Terms are accessible in Settings, not only signup.
-- Signup and Settings share policy text, avoiding contradictory disclosures.
-- Public `/privacy`, `/terms` and `/delete-account` pages work without onboarding, sign-in or a mobile browser. Use the published origin `https://kejasureapp.lovable.app` when entering store URLs after publishing.
-- The inactive deletion-confirmation button now opens clear deletion-request instructions and an email action; it no longer pretends to delete an account.
-- Removed misleading privacy claims that identity checks retain only a reference or that location is used only on the map.
-- Aligned subscription-only payment wording and removed conflicting blanket refund promises from signup/support.
-- Public privacy → deletion navigation checked at phone and desktop sizes: no page errors or horizontal overflow.
+## Verified in this review
+- OTP verification creates a real signed-in session using the existing internal email identity; phone numbers remain on profiles, not the disabled native phone-login provider.
+- OTP_PASSWORD_SECRET is configured; its old startup failure did not reproduce.
+- M-Pesa checkout and deployed endpoints are deleted. Store purchases remain Despia-only; desktop never checks out.
+- Account deletion checks errors, removes application messages and saved data, and removes upload bytes through Storage before deleting the account. A disposable OTP account with an avatar upload and saved search was deleted; all three read back as absent.
+- Financial records remain separately retained. This does not erase backups or processor-held copies or cancel store subscriptions.
+- Purchase confirmation matches the selected plan/boost and requires current access. Store event failures return retryable errors instead of false success; duplicate handling distinguishes completed events from incomplete processing.
+- Listing reports use actual saved report IDs; sample reports and fake screenshot attachments no longer claim success. A real report was submitted, read back, reviewed and dismissed through the UI.
+- Moderation loading/save errors are visible rather than appearing as empty queues or successful actions. Unsupported guaranteed response times were removed from touched report/dispute surfaces.
 
-## Approval blockers / not completed
-1. **Actual account deletion:** no implemented account/data deletion service was found. The email link opens a request; it does not process deletion. Support must have an operational, verified process with identity checks, timing, deletion of associated data and disclosed retention exceptions. Apple generally expects direct in-app initiation; email-only handling should not be presumed acceptable. Full deletion is outside this frontend-only change.
-2. **Store billing:** tenant passes and provider plans unlock digital app features. M-Pesa does not automatically qualify for an exception to Apple In-App Purchase / Google Play Billing in Kenya. Existing billing was left unchanged; resolve store billing or obtain applicable store guidance before submission. Do not relabel digital access as physical rent to evade billing rules.
-3. **UGC safety:** listing reports only show a local success state, chat reporting is not wired, and user blocking is absent. Real report submission, enforced blocking and an operational moderation process are needed; these cannot be fixed by visual changes alone.
-4. **Owner-approved privacy information:** confirm the legal entity, monitored support/privacy contact, data retention periods, international processing, processor agreements, rights request handling and exact SDK/AI data collection. The policy text is a draft disclosure, not proof of compliance. The existing support email was reused, not verified.
-5. **Store console declarations:** Apple privacy labels, Google Data Safety and deletion URL declarations must match actual data processing and SDK behavior. Console access was not available for this review.
-6. **Native permissions/build:** inspect the actual Despia iOS/Android packages, purpose strings, SDK privacy manifests, Android target SDK and photo-picker permissions. Request only needed permissions in context; avoid broad SMS reading/storage access for autofill. None of these native-package settings were verified.
-7. **Reviewer access:** supply a legitimate review account and instructions that do not depend on reviewers receiving a Kenyan OTP or making a real M-Pesa payment. Do not add hidden production authentication bypasses.
-8. **Website/store alignment:** use consistent branding, subscriptions-only payments, support contacts and policy URLs on the separate marketing site and store listing. That separate project was not changed or verified.
-9. **Honest production content:** sample listings, trust badges and locally simulated Settings controls remain. Do not submit unsupported verification/safety claims or advertise controls as enforced when they only change the screen.
-10. **WebView quality:** check the real devices for swipe navigation, status-bar safe areas, offline recovery, camera, biometric fallback, notification routing and crashes. Native features add value but do not guarantee Apple minimum-functionality approval.
+## Owner / external requirements
+1. **Store billing:** configure all 8 subscription products and 12 boost products using the exact public store catalog IDs. Connect RevenueCat to Despia and both stores. Save REVENUECAT_WEBHOOK_SECRET securely and use the same value as the RevenueCat webhook Authorization header. The secure form was declined in this review; this remains missing. Point the webhook at this project's store-webhook endpoint. Test purchase, renewal, cancellation, restore, refund and retry on actual native builds. No real store transaction was performed here.
+2. **Privacy:** finalise legal entity, monitored contact, retention periods, international processing, processor agreements and backup/provider deletion. Complete Apple privacy labels and Google Data Safety against actual SDK behaviour, not assumed defaults. Use https://kejasureapp.lovable.app/privacy and /delete-account after publishing.
+3. **Despia:** verify camera/photo permission descriptions, SDK privacy manifests, required Android target level, permission-denial fallback, safe areas, notification routing and biometrics on the submitted builds. Despia does not automatically guarantee compliance.
+4. **Content:** owner will replace sample content after database migration. Screenshots and advertised benefits must reflect supported, working features.
+5. **Moderation operations:** assign a monitored support contact and a person to review reports and disputes. Blocking and report triggers exist; human response cannot be supplied by UI code. This review exercised listing-report submission/review, not every blocked-pair or abusive-language scenario.
+6. **Reviewer access:** provide working reviewer phone/code securely in review notes; verify reviewer sign-in and phone-link access in the actual builds. Normal real-SMS delivery was not exercised in this review.
+7. **Remaining device issue:** Project monitoring still reports landscape phone-browser logout under the explicit 769px desktop rule. It was outside the requested finding-1 fixes; decide whether phone-browser identity should override width before changing that rule.
 
-## Desktop release steps outside the code
-- Sign Mac and Windows installers with the owner's appropriate Apple and Windows signing certificates; signing identities and native store/build access are not available here.
-- Each desktop store listing needs screenshots of the actual phone-linked workspace, the published privacy-policy link, and its completed age-rating form.
-- Apple can still reject a hosted-site wrapper under minimum-functionality rules. The desktop-specific workspace with no checkout supports the review case; it does not guarantee approval.
+## Desktop recommendation
+The strongest functional improvement is to bundle the actual workspace into Tauri rather than loading the whole interface from the website. Keep hosted account data, but deliver listings, inbox, calendar and reports as installed app screens. Implement the optional native bridge in Rust for system notifications, unread badges, Open/Save dialogs and Touch ID/Windows Hello. Then add a secure offline read-only portfolio with explicit last-sync status and genuine network recovery; defer offline editing until conflict handling is designed. These are recommendations, not delivered changes, and do not guarantee Apple approval.
+
+Sign Mac/Windows installers using the owner's signing identities, apply Mac sandbox/entitlements appropriate to the store build, and verify native installation, phone linking and capabilities. Complete real linked-workspace screenshots, privacy link and age-rating forms in each store.
 
 ## Official references
-- Apple App Review Guidelines (1.2 UGC, 3.1.1 purchases, 4.2 minimum functionality, 5.1.1 privacy/account deletion): https://developer.apple.com/app-store/review/guidelines/
-- Apple account deletion guidance: https://developer.apple.com/support/offering-account-deletion-in-your-app/
+- Apple review: https://developer.apple.com/app-store/review/guidelines/
+- Apple deletion: https://developer.apple.com/support/offering-account-deletion-in-your-app/
 - Google User Data: https://support.google.com/googleplay/android-developer/answer/10144311
 - Google account deletion: https://support.google.com/googleplay/android-developer/answer/13327111
-- Google Data Safety: https://support.google.com/googleplay/android-developer/answer/10787469
-- Google Payments: https://support.google.com/googleplay/android-developer/answer/9858738
 - Google UGC: https://support.google.com/googleplay/android-developer/answer/9876937
 
-Policies and regional exceptions can change; recheck the official text at submission.
+Recheck current policy text and requirements at submission.

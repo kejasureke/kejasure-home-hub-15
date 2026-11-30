@@ -68,3 +68,5 @@
 ## Store purchases
 - Phone-app purchases go through Despia RevenueCat (`src/lib/storePurchases.ts`); access is granted only by the store-webhook function from `public.store_products`, because client purchase callbacks can be faked. Boosts attach to the listing recorded by `start_store_boost` just before purchase.
 - Provider upgrade shortcuts open shared SubscriptionPlans in a body portal so every purchase includes terms and platform routing. Identity capture never generates a verdict; only server KYC approval completes verification.
+
+- Account deletion uses checked application-data and Storage cleanup before auth removal; fail visibly rather than claiming partial cleanup succeeded.

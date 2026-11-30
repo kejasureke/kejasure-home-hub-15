@@ -73,8 +73,8 @@
 - [ ] Store purchases go live — waits on: RevenueCat project linked in Despia, matching products in App Store Connect / Google Play (codes in store_products), webhook URL + REVENUECAT_WEBHOOK_SECRET saved, then a sandbox test purchase on a phone.
 
 # Store rejection follow-up
-- [ ] Fix OTP session creation and verify the configured login secret without weakening security.
-- [ ] Harden store purchase confirmation and retry handling; native store setup remains external.
-- [ ] Delete associated messages, uploads and account data with checked errors; verify on a disposable account.
-- [ ] Improve moderation error handling and honest review messaging; human staffing remains external.
-- [ ] Refresh store checklist with external requirements and desktop functionality recommendations.
+- [x] Fix OTP session creation; live test-code login succeeded, configured secret confirmed, old monitoring findings resolved.
+- [x] Harden selected-product/expiry confirmation and retryable store-event writes; native purchase verification is blocked by missing RevenueCat webhook secret and external store setup.
+- [x] Add checked associated-data/upload deletion; disposable OTP account, uploaded avatar and saved search removed and read back absent; Settings deletion also removed the moderator test account, listing and report (fresh session rejected). Provider copies, backups and financial retention remain external.
+- [x] Improve moderation errors, real report IDs and honest review messaging; signed-in report/review/dismissal flow passed. Human staffing remains external.
+- [x] Refresh store checklist with external requirements and desktop functionality recommendations.

@@ -189,7 +189,7 @@ const DisputeFlow = ({ onClose, role }: DisputeFlowProps) => {
           </div>
           <h2 className="text-xl font-extrabold text-foreground mb-2">{translate("Dispute Filed")}</h2>
           <p className="text-sm text-muted-foreground mb-5 max-w-xs">
-            {translate("Our team will review your dispute and respond within 48 hours. You'll get updates in the app and by SMS.")}
+            {translate("Your dispute has been saved for review. You can check its status in the app.")}
           </p>
 
           <div className="w-full bg-card rounded-2xl card-shadow p-4 mb-5 text-left">
@@ -208,7 +208,7 @@ const DisputeFlow = ({ onClose, role }: DisputeFlowProps) => {
               </div>
               <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">{translate("Expected Response")}</span>
-                <span className="font-semibold text-foreground">{translate("Within 48 hours")}</span>
+                <span className="font-semibold text-foreground">{translate("Awaiting review")}</span>
               </div>
             </div>
           </div>
@@ -466,7 +466,7 @@ const DisputeFlow = ({ onClose, role }: DisputeFlowProps) => {
           <div className="flex items-center gap-2 p-3 rounded-xl bg-accent/5 border border-accent/15 mb-5">
             <Clock className="w-4 h-4 text-accent shrink-0" />
             <p className="text-[11px] text-muted-foreground">
-              {translate("We'll respond within")} <span className="font-semibold text-accent-foreground">{translate("48 hours")}</span>.{" "}
+              {translate("Your dispute will be reviewed by the KejaSure team.")}{" "}
               {translate("Urgent safety concerns are prioritized.")}
             </p>
           </div>

@@ -103,7 +103,7 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
             <div className="flex items-center gap-2 p-2.5 rounded-xl bg-trust/5 border border-trust/15 w-full mb-4">
               <ShieldAlert className="w-4 h-4 text-trust shrink-0" />
               <p className="text-[11px] text-muted-foreground">
-                If this is confirmed fraudulent, it will be <span className="font-semibold text-trust">removed immediately</span> and the poster warned.
+                {translate("Confirmed violations may result in content removal or account restrictions.")}
               </p>
             </div>
             <button

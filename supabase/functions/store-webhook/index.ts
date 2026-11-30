@@ -67,12 +67,12 @@ Deno.serve(async (req) => {
     return json({ ok: true, result })
   }
 
-  if (!userId) return finish('no_user')
-  const { data: product } = await admin.from('store_products').select('*').eq('product_id', productId).eq('active', true).maybeSingle()
-  if (!product) return finish('unknown_product')
+  if (!userId) return await finish('no_user')
+  const { data: product } = await checked(admin.from('store_products').select('*').eq('product_id', productId).eq('active', true).maybeSingle())
+  if (!product) return await finish('unknown_product')
 
-  if (!['APP_STORE', 'PLAY_STORE'].includes(ev.store)) return finish('unsupported_store');
-  if (!ev.transaction_id) return finish('missing_transaction');
+  if (!['APP_STORE', 'PLAY_STORE'].includes(ev.store)) return await finish('unsupported_store');
+  if (!ev.transaction_id) return await finish('missing_transaction');
   const store = ev.store === 'PLAY_STORE' ? 'play_store' : ev.store === 'APP_STORE' ? 'app_store' : String(ev.store ?? '').toLowerCase() || null
   const tx = ev.transaction_id ? String(ev.transaction_id) : null
   const origTx = ev.original_transaction_id ? String(ev.original_transaction_id) : tx
@@ -84,13 +84,13 @@ Deno.serve(async (req) => {
     if (REVOKE.includes(ev.type)) {
       await checked(admin.from('subscriptions').update({ status: ev.type === 'REFUND' ? 'cancelled' : 'expired', ends_at: new Date().toISOString() })
         .eq('user_id', userId).eq('store_original_transaction_id', origTx).eq('status', 'active'))
-      return finish('revoked')
+      return await finish('revoked')
     }
-    if (!GRANT.includes(ev.type)) return finish('ignored')
-    if (endsAt.getTime() <= now) return finish('already_expired')
+    if (!GRANT.includes(ev.type)) return await finish('ignored')
+    if (endsAt.getTime() <= now) return await finish('already_expired')
 
-    const { data: existing } = await admin.from('subscriptions').select('id')
-      .eq('user_id', userId).eq('store_original_transaction_id', origTx).order('created_at', { ascending: false }).limit(1).maybeSingle()
+    const { data: existing } = await checked(admin.from('subscriptions').select('id')
+      .eq('user_id', userId).eq('store_original_transaction_id', origTx).order('created_at', { ascending: false }).limit(1).maybeSingle())
     // Only one active plan per account.
     let q = admin.from('subscriptions').update({ status: 'expired' }).eq('user_id', userId).eq('status', 'active')
     if (existing) q = q.neq('id', existing.id)
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
     if (ev.type === 'INITIAL_PURCHASE' || ev.type === 'PRODUCT_CHANGE') {
       await checked(admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Plan activated', body: 'Your plan is now active.', deep_link: '/settings/subscription' }))
     }
-    return finish('subscription_active')
+    return await finish('subscription_active')
   }
 
   // Boosts: one-time purchases tied to the listing the user chose just before buying.
@@ -114,18 +114,26 @@ Deno.serve(async (req) => {
         await checked(admin.from('listings').update({ boost_expires_at: null, boost_kind: null }).eq('id', bp.listing_id))
       }
     }
-    return finish('boost_revoked')
+    return await finish('boost_revoked')
   }
-  if (!['NON_RENEWING_PURCHASE', 'INITIAL_PURCHASE'].includes(ev.type)) return finish('ignored')
+  if (!['NON_RENEWING_PURCHASE', 'INITIAL_PURCHASE'].includes(ev.type)) return await finish('ignored')
 
-  const { data: intent } = await admin.from('store_boost_intents').select('id, listing_id')
+  if (tx) {
+    const { data: previousBoost } = await checked(admin.from('boost_purchases').select('listing_id, expires_at').eq('user_id', userId).eq('store_transaction_id', tx).maybeSingle());
+    if (previousBoost) {
+      await checked(admin.from('listings').update({ boost_expires_at: previousBoost.expires_at, boost_kind: product.boost_kind }).eq('id', previousBoost.listing_id));
+      return await finish('boost_active');
+    }
+  }
+
+  const { data: intent } = await checked(admin.from('store_boost_intents').select('id, listing_id')
     .eq('user_id', userId).eq('product_id', product.product_id).is('consumed_at', null)
     .gte('created_at', new Date(now - 24 * 3600000).toISOString())
-    .order('created_at', { ascending: false }).limit(1).maybeSingle()
-  if (!intent) return finish('no_listing_intent')
-  const { data: claimed } = await admin.from('store_boost_intents').update({ consumed_at: new Date().toISOString() })
-    .eq('id', intent.id).is('consumed_at', null).select('id')
-  if (!claimed?.length) return finish('intent_taken')
+    .order('created_at', { ascending: false }).limit(1).maybeSingle())
+  if (!intent) return await finish('no_listing_intent')
+  const { data: claimed } = await checked(admin.from('store_boost_intents').update({ consumed_at: new Date().toISOString() })
+    .eq('id', intent.id).is('consumed_at', null).select('id'))
+  if (!claimed?.length) return await finish('intent_taken')
 
   const boostEnds = new Date(now + product.duration_days * 86400000)
   const { error: bpErr } = await admin.from('boost_purchases').insert({
@@ -140,7 +148,7 @@ Deno.serve(async (req) => {
   }
   await checked(admin.from('listings').update({ boost_expires_at: boostEnds.toISOString(), boost_kind: product.boost_kind }).eq('id', intent.listing_id))
   await checked(admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Boost active', body: `${product.boost_name} is now live.`, deep_link: `/listing/${intent.listing_id}` }))
-  return finish('boost_active')
+  return await finish('boost_active')
   } catch (error) {
     console.error('Store event processing failed');
     if (processingEvent) await admin.from('store_events').delete().eq('event_id', processingEvent).is('result', null);

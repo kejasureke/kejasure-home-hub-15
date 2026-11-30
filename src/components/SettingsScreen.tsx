@@ -348,7 +348,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               </div>
               <h3 className="text-lg font-bold">{translate("Delete Account")}</h3>
               <p className="text-sm text-muted-foreground text-center mt-1">
-                This permanently deletes your account, profile, listings and requests. This can't be undone.
+                {translate("This removes your account, profile, listings, messages, requests and uploaded files. Purchase records and provider-held copies require separate handling. Store subscriptions must be cancelled in your store settings.")}
               </p>
             </div>
             <Button variant="destructive" disabled={deleting} onClick={deleteMyAccount} className="w-full mb-2">
