@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2, XCircle, AlertTriangle, Shield, Eye, RotateCcw } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { translate, useLanguage } from "@/lib/language";
 
 type VerificationMode = "listing" | "identity";
 type VerificationStatus = "idle" | "scanning" | "complete";
@@ -14,7 +15,6 @@ interface VerificationCheck {
 interface AIPhotoVerificationProps {
   mode: VerificationMode;
   onComplete?: (passed: boolean, score: number) => void;
-  simulateMatch?: boolean;
 }
 
 const listingChecks: Omit<VerificationCheck, "status">[] = [
@@ -45,7 +45,8 @@ const SmileIDLogo = () => (
   </svg>
 );
 
-const AIPhotoVerification = ({ mode, onComplete, simulateMatch = true }: AIPhotoVerificationProps) => {
+const AIPhotoVerification = ({ mode, onComplete }: AIPhotoVerificationProps) => {
+  useLanguage();
   const [status, setStatus] = useState<VerificationStatus>("idle");
   const [progress, setProgress] = useState(0);
   const [checks, setChecks] = useState<VerificationCheck[]>(
@@ -53,6 +54,16 @@ const AIPhotoVerification = ({ mode, onComplete, simulateMatch = true }: AIPhoto
   );
   const [overallScore, setOverallScore] = useState(0);
   const [passed, setPassed] = useState(false);
+
+  // Selfie capture is not a verdict; approval comes only from the KYC server response.
+  if (mode === "identity") {
+    return (
+      <div role="status" className="flex items-start gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+        <Shield className="w-4 h-4 shrink-0 text-primary" />
+        <p>{translate("Selfie captured — not yet verified. Submit your documents for review. Your badge appears only after approval.")}</p>
+      </div>
+    );
+  }
 
   const startVerification = () => {
     setStatus("scanning");
@@ -75,10 +86,7 @@ const AIPhotoVerification = ({ mode, onComplete, simulateMatch = true }: AIPhoto
         let result: VerificationCheck["status"];
         let detail: string | undefined;
 
-        if (mode === "identity" && idx === 2) {
-          result = simulateMatch ? "pass" : "fail";
-          detail = simulateMatch ? "98.7% match confidence" : "Face mismatch — retry with better lighting";
-        } else if (rand > 0.15) {
+        if (rand > 0.15) {
           result = "pass";
           detail = getPassDetail(mode, idx);
         } else if (rand > 0.05) {

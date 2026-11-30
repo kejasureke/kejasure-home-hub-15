@@ -21,6 +21,9 @@
 - [ ] Verify account-specific translated flows — blocked by no available requesting-user preview session.
 
 # Store readiness
+- [x] Route all provider upgrades through the shared plan/store flow and add renewal, cancellation and policy disclosures; four role-specific purchase handoffs tested, signed-in phone screens and desktop isolation checked. Real native purchases still require the store setup below.
+- [x] Remove simulated identity results and missing-photo advancement; show review status until server approval. Pending/approved/rejected/cancelled-capture tests pass; browser file selection and simulated pending response checked, not a live Smile ID approval.
+- [ ] Real-only listings and evidence-based neighbourhood scores — deferred by the owner for later.
 - [x] Expand the shared public/signup/Settings privacy policy with data-use, device-linking, hosting-cookie and current visitor-analytics disclosures.
 - [ ] Finalize personal-data retention periods — waiting on the owner's actual retention policy, including identity documents and post-deletion records.
 - [ ] Use https://app.kejasure.ke/privacy on the store listing after connecting the domain and publishing; the hostname currently does not resolve.

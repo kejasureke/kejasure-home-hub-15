@@ -993,5 +993,16 @@
   "Home is available again": "Nyumba inapatikana tena",
   "Marked as taken. Waiting requests were closed.": "Imewekwa kama imechukuliwa. Maombi yanayosubiri yamefungwa.",
   "Available again": "Inapatikana tena",
-  "Mark taken": "Weka imechukuliwa"
+  "Mark taken": "Weka imechukuliwa",
+  "Subscription terms": "Masharti ya usajili",
+  "Payment is charged to your Apple or Google account. The store shows the final price before you confirm.": "Malipo yatatozwa kwenye akaunti yako ya Apple au Google. Duka linaonyesha bei ya mwisho kabla ya kuthibitisha.",
+  "This subscription automatically renews every month unless you cancel at least 24 hours before the current period ends. Your store account is charged for renewal within 24 hours before the period ends.": "Usajili huu hujisasisha kila mwezi isipokuwa ughairi angalau saa 24 kabla ya kipindi cha sasa kuisha. Akaunti yako ya duka itatozwa kwa kusasisha ndani ya saa 24 kabla ya kipindi kuisha.",
+  "Cancel or manage renewal in your Apple account subscriptions or Google Play subscriptions. Deleting KejaSure does not cancel your subscription. Access continues until the paid period ends.": "Ghairi au dhibiti kusasisha kwenye usajili wa akaunti yako ya Apple au Google Play. Kufuta KejaSure hakughairi usajili wako. Ufikiaji unaendelea hadi kipindi ulicholipia kiishe.",
+  "This payment buys one month of access and does not renew automatically. Access ends when the paid period expires.": "Malipo haya yanakupa ufikiaji wa mwezi mmoja na hayajisasishi kiotomatiki. Ufikiaji unaisha kipindi ulicholipia kinapoisha.",
+  "Selfie captured — not yet verified. Submit your documents for review. Your badge appears only after approval.": "Selfie imepigwa — bado haijathibitishwa. Wasilisha nyaraka zako zikaguliwe. Beji yako itaonekana baada ya kuidhinishwa tu.",
+  "Your documents are under review. No identity badge is granted until approval.": "Nyaraka zako zinakaguliwa. Hakuna beji ya utambulisho inayotolewa hadi uidhinishwe.",
+  "Identity review after submission": "Ukaguzi wa utambulisho baada ya kuwasilisha",
+  "Your documents and selfie are shared securely with Smile ID for identity verification, as explained in our Privacy Policy.": "Nyaraka na selfie yako zinashirikiwa kwa usalama na Smile ID kwa uthibitishaji wa utambulisho, kama ilivyoelezwa kwenye Sera yetu ya Faragha.",
+  "Review times vary; you can check your verification status in Profile.": "Muda wa ukaguzi hutofautiana; unaweza kuangalia hali ya uthibitishaji kwenye Wasifu.",
+  "Under Review": "Inakaguliwa"
 }

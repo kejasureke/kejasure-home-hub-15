@@ -6,6 +6,7 @@ import { openCamera, haptic } from "@/lib/despia";
 import { submitSmileIdJob, waitForVerdict } from "@/lib/kyc/smileid";
 import { markLivenessChecked } from "@/lib/trust";
 import { setRegistrationType } from "@/lib/trust";
+import { translate, useLanguage } from "@/lib/language";
 
 
 interface KYCVerificationFlowProps {
@@ -26,6 +27,7 @@ const categoryBadgeConfig: Record<VerificationCategory, { label: string; color: 
 };
 
 const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerificationFlowProps) => {
+  useLanguage();
   const { closing, triggerClose } = useOverlayClose(onClose);
   const [step, setStep] = useState<Step>("type_select");
   const [verificationCategory, setVerificationCategory] = useState<VerificationCategory | null>(null);
@@ -68,14 +70,13 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
   };
 
   const handleProcessing = async () => {
+    if (!verificationCategory || !docType || !idFrontFile || !selfieFile || (docType === "national_id" && !idBackFile)) return;
     setStep("processing");
     setFailReason(null);
     try {
       const check = verificationCategory === "business"
         ? "doc_verification"
-        : selfieFile
-        ? "biometric_kyc"
-        : "enhanced_kyc";
+        : "biometric_kyc";
 
       const { submissionId, status, sync } = await submitSmileIdJob({
         check,
@@ -107,7 +108,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
         setResult("success");
       } else if (verdict === "pending") {
         setResult("pending");
-        setFailReason("Your documents are still under review. We'll notify you as soon as smile.id responds.");
+        setFailReason(translate("Your documents are under review. No identity badge is granted until approval."));
       } else {
         haptic("error");
         setResult("failed");
@@ -216,7 +217,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
                 <ChevronRight className="w-5 h-5 text-muted-foreground" />
               </div>
               <div className="space-y-1.5 ml-15">
-                {["National ID / Passport", "Selfie / liveness check", "Instant government-register match"].map((f) => (
+                {["National ID / Passport", "Selfie / liveness check", translate("Identity review after submission")].map((f) => (
                   <div key={f} className="flex items-center gap-2 text-xs text-muted-foreground">
                     <CheckCircle2 className="w-3 h-3 text-primary shrink-0" />
                     <span>{f}</span>
@@ -263,7 +264,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
               <div className="flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <p className="text-[11px] text-muted-foreground">
-                  Your data is encrypted and processed securely. We only use it for identity verification and never share it with third parties.
+                  {translate("Your documents and selfie are shared securely with Smile ID for identity verification, as explained in our Privacy Policy.")}
                 </p>
               </div>
             </div>
@@ -318,7 +319,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
             <>
             {/* Front */}
             <div
-              onClick={() => openCamera((f) => { haptic("success"); setIdFrontFile(f); setIdFrontUploaded(true); })}
+              onClick={() => openCamera((f) => { if (!f) return; haptic("success"); setIdFrontFile(f); setIdFrontUploaded(true); })}
               className={`p-6 rounded-2xl border-2 border-dashed text-center cursor-pointer transition-all active:scale-[0.98] ${
                 idFrontUploaded ? "border-primary bg-primary/5" : "border-border bg-card"
               }`}
@@ -343,7 +344,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
             {/* Back (only for national ID) */}
             {(docType === "national_id") && (
               <div
-                onClick={() => openCamera((f) => { haptic("success"); setIdBackFile(f); setIdBackUploaded(true); })}
+                onClick={() => openCamera((f) => { if (!f) return; haptic("success"); setIdBackFile(f); setIdBackUploaded(true); })}
                 className={`p-6 rounded-2xl border-2 border-dashed text-center cursor-pointer transition-all active:scale-[0.98] ${
                   idBackUploaded ? "border-primary bg-primary/5" : "border-border bg-card"
                 }`}
@@ -394,8 +395,8 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
             <button
               onClick={() => setStep("selfie")}
               disabled={
-                !idFrontUploaded ||
-                (docType === "national_id" && !idBackUploaded) ||
+                !idFrontFile ||
+                (docType === "national_id" && !idBackFile) ||
                 (verificationCategory !== "business" && idNumber.trim().length < 5)
               }
               className="w-full py-4 rounded-xl gradient-trust text-sm font-bold text-primary-foreground active:scale-[0.98] transition-all disabled:opacity-40"
@@ -424,9 +425,10 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
             <div
               onClick={() => {
                 openCamera((f) => {
+                  if (!f) return;
                   setSelfieFile(f);
-                  setSelfieCapture("capturing");
-                  setTimeout(() => { haptic("success"); setSelfieCapture("done"); }, 1500);
+                  haptic("success");
+                  setSelfieCapture("done");
                 });
 
               }}
@@ -463,12 +465,12 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
             </div>
 
             {selfieCapture === "done" && (
-              <AIPhotoVerification mode="identity" simulateMatch={true} />
+              <AIPhotoVerification mode="identity" />
             )}
 
             <button
               onClick={handleProcessing}
-              disabled={selfieCapture !== "done"}
+              disabled={selfieCapture !== "done" || !selfieFile}
               className="w-full py-4 rounded-xl gradient-trust text-sm font-bold text-primary-foreground active:scale-[0.98] transition-all disabled:opacity-40 mt-4"
             >
               Submit for Verification
@@ -543,12 +545,12 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
                 <div className="w-20 h-20 rounded-full bg-accent/15 flex items-center justify-center mb-5">
                   <Clock className="w-10 h-10 text-accent-foreground" />
                 </div>
-                <h2 className="text-xl font-bold text-foreground mb-2">Under Review</h2>
+                <h2 className="text-xl font-bold text-foreground mb-2">{translate("Under Review")}</h2>
                 <p className="text-sm text-muted-foreground text-center mb-6 max-w-[280px]">
                   {failReason ?? "Your documents are being reviewed. We'll notify you as soon as there's a result."}
                 </p>
                 <div className="w-full max-w-xs space-y-2 mb-6">
-                  {["You can keep using the app meanwhile", "Most checks clear within a few minutes", "You'll get a notification with the outcome"].map((t) => (
+                  {["You can keep using the app meanwhile", translate("Review times vary; you can check your verification status in Profile."), "You'll get a notification with the outcome"].map((t) => (
                     <div key={t} className="flex items-center gap-2 text-xs text-muted-foreground">
                       <Clock className="w-3 h-3 text-primary shrink-0" />
                       <span>{t}</span>

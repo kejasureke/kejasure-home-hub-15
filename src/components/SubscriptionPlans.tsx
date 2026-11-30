@@ -1,5 +1,6 @@
 import { translate, useLanguage } from "@/lib/language";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Crown, Check, ShieldCheck, Zap, Star, MapPin, Phone, MessageCircle, BarChart3, Bell, Heart, SlidersHorizontal, TrendingUp, Sparkles, Receipt, Clock } from "lucide-react";
 import { useOverlayClose } from "@/hooks/useOverlayClose";
 import { useHardwareBack } from "@/hooks/useHardwareBack";
@@ -354,7 +355,27 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
         </div>
 
         {/* CTA */}
-        <button
+        {plans[selectedPlan]?.price > 0 && (
+          <section className="mb-4 space-y-2 text-xs text-muted-foreground" aria-label={translate("Subscription terms")}>
+            <h3 className="font-semibold text-foreground">
+              {translate(plans[selectedPlan].name)} · KES {plans[selectedPlan].price.toLocaleString()} / {translate("1 month")}
+            </h3>
+            {canBuyInStore() ? (
+              <>
+                <p>{translate("Payment is charged to your Apple or Google account. The store shows the final price before you confirm.")}</p>
+                <p>{translate("This subscription automatically renews every month unless you cancel at least 24 hours before the current period ends. Your store account is charged for renewal within 24 hours before the period ends.")}</p>
+                <p>{translate("Cancel or manage renewal in your Apple account subscriptions or Google Play subscriptions. Deleting KejaSure does not cancel your subscription. Access continues until the paid period ends.")}</p>
+              </>
+            ) : (
+              <p>{translate("This payment buys one month of access and does not renew automatically. Access ends when the paid period expires.")}</p>
+            )}
+            <div className="flex flex-wrap gap-x-4">
+              <Button asChild variant="link" className="h-auto p-0 text-xs"><a href="/terms" target="_blank" rel="noopener noreferrer">{translate("Terms of Service")}</a></Button>
+              <Button asChild variant="link" className="h-auto p-0 text-xs"><a href="/privacy" target="_blank" rel="noopener noreferrer">{translate("Privacy Policy")}</a></Button>
+            </div>
+          </section>
+        )}
+        <Button
           onClick={() => {
             if (plans[selectedPlan].price === 0) {
               toast({ title: translate("You're on the Free plan"), description: translate("Free forever — upgrade anytime for more listings and boosts.") });
@@ -362,18 +383,18 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
             }
             setShowPayment(true);
           }}
-          className="w-full py-4 rounded-xl gradient-trust text-sm font-bold text-primary-foreground active:scale-[0.98] transition-transform flex items-center justify-center gap-2 mb-3"
+          className="w-full h-auto min-h-12 py-4 whitespace-normal gradient-trust text-sm font-bold text-primary-foreground active:scale-[0.98] transition-transform gap-2 mb-3"
         >
           <Zap className="w-4 h-4" />
           {plans[selectedPlan].price === 0
             ? translate("Continue on Free")
             : `${translate("Subscribe")} — KES ${plans[selectedPlan].price.toLocaleString()}${translate(plans[selectedPlan].duration)}`}
-        </button>
+        </Button>
 
         <p className="text-center text-[10px] text-muted-foreground">
           {translate("Cancel anytime")} </p>
         {canBuyInStore() && (
-          <button onClick={openRestorePurchases} className="w-full mt-2 text-xs text-primary font-medium">{translate("Restore purchases")}</button>
+          <Button variant="link" onClick={openRestorePurchases} className="w-full mt-2 text-xs font-medium">{translate("Restore purchases")}</Button>
         )}
       </div>
     </div>
@@ -382,5 +403,5 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
 
 export default function PlatformSubscriptionPlans(props: SubscriptionPlansProps) {
   const desktop = useDesktopMode();
-  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : <SubscriptionPlans {...props} />;
+  return desktop ? <DesktopPlanNotice onClose={props.onBack} /> : createPortal(<SubscriptionPlans {...props} />, document.body);
 }

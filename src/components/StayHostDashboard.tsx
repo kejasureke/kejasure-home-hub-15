@@ -10,7 +10,7 @@ import {
   Calendar, BarChart3, Receipt, RefreshCw, MapPin, ChevronRight, X,
   Home, Star, Clock, CheckCircle2, Bed, Moon as MoonIcon, Edit3, Trash2, MessageCircle as MsgIcon
 } from "lucide-react";
-import MpesaPaymentFlow from "./MpesaPaymentFlow";
+import SubscriptionPlans from "./SubscriptionPlans";
 import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import KYCVerificationFlow from "./KYCVerificationFlow";
@@ -82,14 +82,6 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
   }, [autoOpenKYC, isVerified, onKYCOpened]);
   const currentPlan = plans.find((p) => p.current)!;
 
-  const hostMpesaPlans = plans.filter((p) => p.price > 0).map((p) => ({
-    name: p.name,
-    price: p.price,
-    duration: "1 month",
-    features: p.features,
-    popular: p.current,
-  }));
-
   const tabs: { key: Tab; label: string }[] = [
     { key: "overview", label: "Overview" },
     { key: "calendar", label: "Calendar" },
@@ -118,13 +110,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
         />
       )}
       {showPayment && (
-        <MpesaPaymentFlow
-          plans={hostMpesaPlans}
-          selectedPlanIndex={0}
-          category="Stay Host Plan"
-          role="stayhost"
-          onClose={() => setShowPayment(false)}
-        />
+        <SubscriptionPlans currentRole="stayhost" onBack={() => setShowPayment(false)} />
       )}
       {/* Header */}
       <div className="gradient-premium px-4 pt-safe pb-8">

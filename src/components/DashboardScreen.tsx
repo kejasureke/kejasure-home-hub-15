@@ -6,7 +6,7 @@ import KYCSnoozeBanner from "./KYCSnoozeBanner";
 import VerificationBadge from "./VerificationBadge";
 import { useKYCStatus } from "@/hooks/useKYCStatus";
 import { Eye, Users, MessageCircle, Calendar, Zap, Plus, TrendingUp, Crown, ArrowLeft, Edit3, Trash2, CheckCircle2, X, Clock, MapPin } from "lucide-react";
-import MpesaPaymentFlow from "./MpesaPaymentFlow";
+import SubscriptionPlans from "./SubscriptionPlans";
 import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import KYCVerificationFlow from "./KYCVerificationFlow";
@@ -27,12 +27,6 @@ const stats = [
   { label: "Leads", value: "148", icon: Users, change: "+8%" },
   { label: "Chats", value: "67", icon: MessageCircle, change: "+23%" },
   { label: "Bookings", value: "12", icon: Calendar, change: "+5%" },
-];
-
-const landlordPlans = [
-  { name: "Free", price: 0, duration: "forever", features: ["1 active listing", "Standard placement"] },
-  { name: "Pro", price: 750, duration: "1 month", features: ["5 listings", "Basic analytics", "1 monthly boost"], popular: true },
-  { name: "Premium", price: 1450, duration: "1 month", features: ["15 listings", "Commercial + corporate stays", "2 monthly boosts", "Full analytics"] },
 ];
 
 const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenProps) => {
@@ -99,13 +93,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
         />
       )}
       {showPayment && (
-        <MpesaPaymentFlow
-          plans={landlordPlans.filter((p) => p.price > 0)}
-          selectedPlanIndex={0}
-          category="Landlord Plan"
-          role="landlord"
-          onClose={() => setShowPayment(false)}
-        />
+        <SubscriptionPlans currentRole="landlord" onBack={() => setShowPayment(false)} />
       )}
       {showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="landlord" />}
       {/* Header */}

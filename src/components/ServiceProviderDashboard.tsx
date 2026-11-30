@@ -32,7 +32,7 @@ import {
   Calendar, BarChart3, RefreshCw, MapPin, ChevronRight, ChevronLeft,
   Star, Clock, CheckCircle2, Wrench, Camera, Shield, Award, User, Building2, Image, Trash2, ArrowLeftRight, Pencil, GripVertical, RotateCcw
 } from "lucide-react";
-import MpesaPaymentFlow from "./MpesaPaymentFlow";
+import SubscriptionPlans from "./SubscriptionPlans";
 import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import BeforeAfterSlider from "./BeforeAfterSlider";
@@ -327,14 +327,6 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
   const currentPlan = individualPlans.find((p) => p.current)!;
   const allPlans = providerType === "individual" ? individualPlans : businessPlans;
 
-  const serviceMpesaPlans = [...individualPlans, ...businessPlans].filter((p) => p.price > 0).map((p) => ({
-    name: p.name,
-    price: p.price,
-    duration: "1 month",
-    features: p.features,
-    popular: p.current,
-  }));
-
   const tabs: { key: Tab; label: string }[] = [
     { key: "overview", label: "Overview" },
     { key: "bookings", label: "Bookings" },
@@ -353,13 +345,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
         />
       )}
       {showPayment && (
-        <MpesaPaymentFlow
-          plans={serviceMpesaPlans}
-          selectedPlanIndex={0}
-          category="Service Provider Plan"
-          role="serviceprovider"
-          onClose={() => setShowPayment(false)}
-        />
+        <SubscriptionPlans currentRole="serviceprovider" onBack={() => setShowPayment(false)} />
       )}
       {/* Header */}
       <div className="px-4 pt-safe pb-8" style={{ background: "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--trust-light)))" }}>
