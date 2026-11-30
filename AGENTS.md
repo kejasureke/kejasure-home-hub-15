@@ -37,7 +37,7 @@
 - Provider inboxes read requests through the incoming-requests database function, so providers see only a tenant's first name, never the full profile.
 
 ## Desktop layout
-- Desktop tools: see src/components/desktop/AGENTS.md.
+- Desktop tools: src/components/desktop/AGENTS.md.
 - Installed-screen exports use a /tmp staging build with base / and no PWA; hosted phone builds keep their existing behaviour.
 - Desktop premium operations use authenticated workspace RPCs and the listings bulk-edit trigger, because client display gates are bypassable; baseline owner records remain readable for essential phone workflows.
 - Desktop mode (native bridge present or >768px, always non-Despia) uses DesktopShell/DesktopFrame with fluid grids and contained windows; collapsed navigation retains its own rail to prevent text overlap.
@@ -71,3 +71,4 @@
 - Provider upgrade shortcuts open shared SubscriptionPlans in a body portal so every purchase includes terms and platform routing. Identity capture never generates a verdict; only server KYC approval completes verification.
 
 - Account deletion uses checked application-data and Storage cleanup before auth removal; fail visibly rather than claiming partial cleanup succeeded.
+- Desktop hides ID verification, SMS alerts, biometrics, location and PIN change; the phone is the main control.

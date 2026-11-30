@@ -179,7 +179,7 @@ const ProfileScreen = () => {
     { icon: BellRing, label: "New Listing Alerts", subtitle: "Know the minute a match is listed", action: () => setShowAlerts(true) },
     ...(!isTenant && !noPaidOffers ? [{ icon: Crown, label: "Subscription Plans", subtitle: "Manage your plan", action: () => setShowSubscription(true) }] : []),
     ...(!isTenant && !noPaidOffers ? [{ icon: Zap, label: "Boost Listings", subtitle: "Get more visibility", action: () => setShowBoost(true) }] : []),
-    ...(!isTenant ? [{ icon: ShieldCheck, label: "Verification", subtitle: isVerified ? "✓ ID verified" : "Verify your identity", action: () => setShowKYC(true) }] : []),
+    ...(!isTenant && !noPaidOffers ? [{ icon: ShieldCheck, label: "Verification", subtitle: isVerified ? "✓ ID verified" : "Verify your identity", action: () => setShowKYC(true) }] : []),
     { icon: MapPin, label: "Neighborhood Safety", subtitle: "Area scores & insights", action: () => setShowNeighborhood(true) },
     { icon: Scale, label: "Disputes & Safety", subtitle: isTenant ? "Report a viewing problem or unsafe home" : "Report tenant problems & track disputes", action: () => setShowDispute(true) },
     { icon: Search, label: "Saved Searches", subtitle: "Manage alerts & filters", action: () => setShowSavedSearches(true) },
@@ -209,7 +209,7 @@ const ProfileScreen = () => {
           const dash = 2 * Math.PI * 30; // radius 30
           return (
             <button
-              onClick={() => !isTenant && !isVerified && setShowKYC(true)}
+              onClick={() => !isTenant && !isVerified && !noPaidOffers && setShowKYC(true)}
               className="relative w-16 h-16 shrink-0"
               aria-label={`Verification: ${completed} of ${tiers.length} complete`}
             >
@@ -303,7 +303,7 @@ const ProfileScreen = () => {
       </div>
 
       {/* Liveness re-check + trust ladder only matter for people who list or offer services */}
-      {!isTenant && (
+      {!isTenant && !noPaidOffers && (
         <>
           <ReVerifyBanner role={role} onVerify={() => setShowKYC(true)} />
           <div className="mb-4">

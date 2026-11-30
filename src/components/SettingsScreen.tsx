@@ -26,6 +26,7 @@ const BIOMETRIC_KEY = "kejasure_biometric_enabled";
 const LOCATION_KEY = "kejasure_location_enabled";
 
 const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
+  const phoneOnly = !useDesktopMode();
   const lowData = useLowData();
   const { language, setLanguage } = useLanguage();
   const { closing, triggerClose } = useOverlayClose(onBack);
@@ -215,16 +216,16 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
       <div className="px-4 py-5 pb-20">
         <Section title={translate("Notifications")}>
           <SettingRow icon={Bell} label={translate("Push Notifications")} subtitle={translate("Listing alerts & messages")} right={<Toggle enabled={pushEnabled} onToggle={() => setPushEnabled(!pushEnabled)} />} />
-          <SettingRow icon={Smartphone} label={translate("SMS Alerts")} subtitle={translate("Important updates via SMS")} right={<Toggle enabled={smsEnabled} onToggle={() => setSmsEnabled(!smsEnabled)} />} />
+          {phoneOnly && <SettingRow icon={Smartphone} label={translate("SMS Alerts")} subtitle={translate("Important updates via SMS")} right={<Toggle enabled={smsEnabled} onToggle={() => setSmsEnabled(!smsEnabled)} />} />}
           <SettingRow icon={Bell} label={translate("Price Drop Alerts")} subtitle={translate("Get notified on price changes")} right={<Toggle enabled={priceAlerts} onToggle={() => setPriceAlerts(!priceAlerts)} />} />
           <SettingRow icon={Volume2} label={translate("Notification Sound")} subtitle={translate("Play sound for alerts")} right={<Toggle enabled={soundEnabled} onToggle={() => setSoundEnabled(!soundEnabled)} />} />
         </Section>
 
         <Section title={translate("Privacy & Security")}>
-          <SettingRow icon={Lock} label={translate("Biometric Login")} subtitle={translate("Use fingerprint or face unlock")} right={<Toggle enabled={biometricEnabled} onToggle={toggleBiometric} />} />
-          <SettingRow icon={MapPin} label={translate("Location Services")} subtitle={translate("Nearby listings & map features")} right={<Toggle enabled={locationEnabled} onToggle={toggleLocation} />} />
+          {phoneOnly && <SettingRow icon={Lock} label={translate("Biometric Login")} subtitle={translate("Use fingerprint or face unlock")} right={<Toggle enabled={biometricEnabled} onToggle={toggleBiometric} />} />}
+          {phoneOnly && <SettingRow icon={MapPin} label={translate("Location Services")} subtitle={translate("Nearby listings & map features")} right={<Toggle enabled={locationEnabled} onToggle={toggleLocation} />} />}
           <SettingRow icon={Eye} label={translate("Profile Visibility")} subtitle={translate(visibilityLabel)} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowVisibility(true)} />
-          <SettingRow icon={Shield} label={translate("Change PIN")} subtitle={translate("Update your 4-digit PIN")} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowPinFlow(true)} />
+          {phoneOnly && <SettingRow icon={Shield} label={translate("Change PIN")} subtitle={translate("Update your 4-digit PIN")} right={<ChevronRight className="w-4 h-4 text-muted-foreground" />} onClick={() => setShowPinFlow(true)} />}
         </Section>
 
         <Section title={translate("Preferences")}>
