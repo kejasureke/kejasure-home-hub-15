@@ -70,12 +70,6 @@ const disputes = [
   { id: "D-010", tenant: "Faith O.", provider: "CleanPro", issue: "Service not delivered", status: "resolved", date: "3 days ago" },
 ];
 
-const failedPayments = [
-  { user: "James K.", plan: "Landlord Pro", amount: "KES 1,000", reason: "Insufficient funds", date: "1 hr ago" },
-  { user: "Ann W.", plan: "Tenant Unlock", amount: "KES 100", reason: "Timeout", date: "3 hrs ago" },
-  { user: "Peter M.", plan: "Service Basic", amount: "KES 500", reason: "Wrong PIN", date: "Yesterday" },
-];
-
 const expiringSubscriptions = [
   { user: "KejaPrime Agency", plan: "Growth", amount: "KES 5,000", expires: "Tomorrow" },
   { user: "SwiftMovers KE", plan: "Pro", amount: "KES 1,000", expires: "2 days" },
@@ -342,22 +336,6 @@ const AdminPanel = ({ onBack }: AdminPanelProps) => {
             <h3 className="text-base font-semibold mb-3">Recent Reports</h3>
             <ReportsQueue />
 
-            {/* Failed STK Pushes */}
-            <h3 className="text-base font-semibold mb-3">Failed Payments</h3>
-            <div className="space-y-2">
-              {failedPayments.map((p) => (
-                <div key={p.user + p.date} className="flex items-center gap-3 p-3 rounded-xl bg-card card-shadow">
-                  <XCircle className="w-4 h-4 text-destructive shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs font-semibold">{p.user}</p>
-                    <p className="text-[10px] text-muted-foreground">{p.plan} · {p.amount} · {p.reason}</p>
-                  </div>
-                  <button className="text-[10px] font-bold text-primary flex items-center gap-0.5">
-                    <RefreshCw className="w-3 h-3" /> Retry
-                  </button>
-                </div>
-              ))}
-            </div>
           </div>
         )}
 
