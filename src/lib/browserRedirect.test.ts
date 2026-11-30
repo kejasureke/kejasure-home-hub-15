@@ -21,6 +21,11 @@ describe("browser landing-page redirect", () => {
     expect(browserRedirectUrl({ ...visit, installedDesktop: true })).toBeNull();
   });
 
+  it("keeps the desktop wrapper on the application when it asks for the app", () => {
+    expect(browserRedirectUrl({ ...visit, search: "?desktop=1" })).toBeNull();
+    expect(browserRedirectUrl({ ...visit, search: "?desktop=0" })).toBe(KEJASURE_LANDING_PAGE);
+  });
+
   it.each(["/privacy", "/terms", "/delete-account", "/~oauth", "/auth/callback"])(
     "keeps %s publicly accessible",
     (pathname) => expect(browserRedirectUrl({ ...visit, pathname })).toBeNull(),

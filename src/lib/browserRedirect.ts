@@ -15,6 +15,7 @@ export interface BrowserVisit {
   pathname: string;
   userAgent: string;
   installedDesktop?: boolean;
+  search?: string;
 }
 
 export function browserRedirectUrl({
@@ -22,10 +23,13 @@ export function browserRedirectUrl({
   pathname,
   userAgent,
   installedDesktop = false,
+  search = "",
 }: BrowserVisit): string | null {
   // Development, preview and installed-screen origins keep their current behavior.
   if (hostname.toLowerCase() !== PUBLIC_APP_HOST) return null;
   if (installedDesktop || userAgent.toLowerCase().includes("despia")) return null;
+  // The desktop wrapper asks for the app itself instead of the landing page.
+  if (new URLSearchParams(search).get("desktop") === "1") return null;
 
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
   if (PUBLIC_PATHS.has(normalizedPath)) return null;
@@ -40,6 +44,7 @@ export function redirectBrowserVisitors(): boolean {
     pathname: window.location.pathname,
     userAgent: navigator.userAgent,
     installedDesktop: window.kejasureDesktop?.isDesktop === true,
+    search: window.location.search,
   });
   if (!destination) return false;
   window.location.replace(destination);
