@@ -51,7 +51,7 @@ export default function StoreCheckout(props: Props) {
         await launchStorePurchase(user.id, productId, props.kind);
         setState("confirming");
         const ok = await waitForServerConfirmation(() =>
-          props.kind === "boost" ? hasActiveBoost(props.listingId, since) : hasActiveStorePlan(user.id, since));
+          props.kind === "boost" ? hasActiveBoost(props.listingId, since, props.planName) : hasActiveStorePlan(user.id, since, productId));
         setState(ok ? "done" : "pending");
       } catch (e) {
         setError(e instanceof Error ? e.message : translate("Something went wrong."));

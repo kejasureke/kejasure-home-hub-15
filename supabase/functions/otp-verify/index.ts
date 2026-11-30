@@ -102,10 +102,8 @@ const ensureAuthUser = async (phone: string) => {
     },
     body: JSON.stringify({
       email,
-      phone,
       password,
       email_confirm: true,
-      phone_confirm: true,
       user_metadata: { provider: "otp", phone },
     }),
   });
@@ -122,17 +120,19 @@ const ensureAuthUser = async (phone: string) => {
     // identity + password synced, otherwise the grant below fails.
     const existing = await findAuthUser(phone, email);
     if (existing?.id) {
-      await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${existing.id}`, {
+      const updated = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${existing.id}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
           apikey: SERVICE_ROLE_KEY,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, password, email_confirm: true }),
+        body: JSON.stringify({ email, phone: "", password, email_confirm: true }),
       });
+      if (!updated.ok) throw new Error("Could not sync verified account identity");
+      return;
     }
-    return;
+    throw new Error("Could not locate existing verified account");
   }
 
   throw new Error(`Could not ensure auth user: ${JSON.stringify(payload)}`);
@@ -196,7 +196,9 @@ Deno.serve(async (req) => {
     return json({ error: "Server error" }, 500);
   }
   if ((recentFails?.length ?? 0) >= PHONE_FAIL_LIMIT) {
-    const oldest = new Date(recentFails![PHONE_FAIL_LIMIT - 1].created_at).getTime();
+    const oldestFail = recentFails?.[PHONE_FAIL_LIMIT - 1];
+    if (!oldestFail) return json({ error: "Server error" }, 500);
+    const oldest = new Date(oldestFail.created_at).getTime();
     const retryAfter = Math.max(
       1,
       Math.ceil((oldest + PHONE_FAIL_WINDOW_SECONDS * 1000 - now) / 1000),
@@ -287,7 +289,7 @@ Deno.serve(async (req) => {
     if (userId) {
       const { data: prof } = await supabase
         .from("profiles").select("kyc_tier").eq("id", userId).maybeSingle();
-      const update: Record<string, unknown> = { phone_verified: true };
+      const update: Record<string, unknown> = { phone, phone_verified: true };
       if (!prof || prof.kyc_tier === "none") update.kyc_tier = "phone";
       const { error: pErr } = await supabase.from("profiles").update(update).eq("id", userId);
       if (pErr) console.error("failed to mark phone verified", pErr);

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { translate, useLanguage } from "@/lib/language";
 import { toast } from "@/hooks/use-toast";
 
 interface Row { id: string; target_type: string; target_id: string; reason: string; notes: string | null; status: string; created_at: string }
@@ -10,13 +12,17 @@ const ago = (t: number) => { const h = Math.floor((Date.now() - t) / 3600000); r
 
 // Review queue: oldest first, grouped per reported listing or user.
 const ReportsQueue = () => {
+  useLanguage();
+  const [error, setError] = useState(false);
   const [groups, setGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
     setLoading(true);
-    const { data } = await supabase.from("reports").select("id,target_type,target_id,reason,notes,status,created_at")
+    setError(false);
+    const { data, error: loadError } = await supabase.from("reports").select("id,target_type,target_id,reason,notes,status,created_at")
       .in("status", ["open", "reviewing"]).order("created_at", { ascending: true }).limit(200);
+    if (loadError) { setError(true); setLoading(false); return; }
     const rows = (data ?? []) as Row[];
     const map = new Map<string, Group>();
     for (const r of rows) {
@@ -39,36 +45,47 @@ const ReportsQueue = () => {
   };
   useEffect(() => { void load(); }, []);
 
-  const closeReports = async (g: Group, status: "resolved" | "dismissed") =>
-    supabase.from("reports").update({ status }).in("id", g.reports.map((r) => r.id));
+  const closeReports = async (g: Group, status: "resolved" | "dismissed") => {
+    const { error } = await supabase.from("reports").update({ status }).in("id", g.reports.map((r) => r.id));
+    if (error) { toast({ title: translate("Could not update reports"), variant: "destructive" }); return false; }
+    return true;
+  };
 
   const takeDown = async (g: Group) => {
     if (g.type === "message") {
       const { error } = await supabase.from("messages").update({ hidden_at: new Date().toISOString(), moderation_reason: "admin_removed" }).eq("id", g.targetId);
       if (error) { toast({ title: "Couldn't hide message", variant: "destructive" }); return; }
-      await closeReports(g, "resolved"); toast({ title: "Message removed" }); void load(); return;
+      if (!await closeReports(g, "resolved")) return; toast({ title: "Message removed" }); void load(); return;
     }
     const q = supabase.from("listings").update({ status: "rejected" });
     const { error } = g.type === "user" ? await q.eq("owner_id", g.targetId).in("status", ["active", "archived"]) : await q.eq("id", g.targetId);
     if (error) { toast({ title: "Couldn't take down", variant: "destructive" }); return; }
-    await closeReports(g, "resolved");
-    toast({ title: "Taken down", description: "The owner has been notified." });
+    if (!await closeReports(g, "resolved")) return;
+    toast({ title: "Taken down", description: translate("The reported content is no longer visible.") });
     void load();
   };
   const dismiss = async (g: Group) => {
-    await closeReports(g, "dismissed");
-    if (g.type === "message" && g.listingStatus === "archived") await supabase.from("messages").update({ hidden_at: null }).eq("id", g.targetId);
-    else if (g.listingStatus === "archived") await supabase.from("listings").update({ status: "active" }).eq("id", g.targetId);
-    toast({ title: "Reports dismissed" });
+    if (g.listingStatus === "archived") {
+      const { error } = g.type === "message"
+        ? await supabase.from("messages").update({ hidden_at: null }).eq("id", g.targetId)
+        : await supabase.from("listings").update({ status: "active" }).eq("id", g.targetId);
+      if (error) { toast({ title: translate("Could not restore content"), variant: "destructive" }); return; }
+    }
+    if (!await closeReports(g, "dismissed")) return;
+    toast({ title: "Reports dismissed" }); void load();
+  };
+  const startReview = async (g: Group) => {
+    const { error } = await supabase.from("reports").update({ status: "reviewing" }).in("id", g.reports.map((r) => r.id));
+    if (error) { toast({ title: translate("Could not update reports"), variant: "destructive" }); return; }
     void load();
   };
-  const startReview = async (g: Group) => { await supabase.from("reports").update({ status: "reviewing" }).in("id", g.reports.map((r) => r.id)); void load(); };
 
   if (loading) return <p className="text-xs text-muted-foreground mb-5">Loading reports…</p>;
+  if (error) return <div className="mb-5"><p>{translate("Could not load reports")}</p><Button variant="outline" onClick={() => void load()}>{translate("Retry")}</Button></div>;
   if (!groups.length) return <p className="text-xs text-muted-foreground mb-5">No open reports. 🎉</p>;
   return (
     <div className="space-y-2 mb-5">
-      <p className="text-[11px] text-muted-foreground">Review every report within 24 hours. 3 reports from different users hide a listing automatically.</p>
+      <p className="text-[11px] text-muted-foreground">Review pending reports promptly. 3 reports from different users hide a listing automatically.</p>
       {groups.map((g) => {
         const overdue = Date.now() - g.oldest > SLA_MS;
         const reasons = [...new Set(g.reports.map((r) => r.reason))].join(", ");
@@ -84,9 +101,9 @@ const ReportsQueue = () => {
               First reported {ago(g.oldest)}{overdue ? " · OVERDUE" : ""}{g.listingStatus === "archived" ? " · hidden pending review" : ""}{g.reports[0].status === "reviewing" ? " · in review" : ""}
             </p>
             <div className="flex gap-2 mt-3">
-              {g.reports[0].status === "open" && <button onClick={() => startReview(g)} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Start review</button>}
-              <button onClick={() => takeDown(g)} className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">{g.type === "user" ? "Take down all listings" : g.type === "message" ? "Remove message" : "Take down"}</button>
-              <button onClick={() => dismiss(g)} className="flex-1 py-2 rounded-lg bg-secondary text-foreground text-[10px] font-semibold">Dismiss{g.listingStatus === "archived" ? " & restore" : ""}</button>
+              {g.reports[0].status === "open" && <Button onClick={() => startReview(g)} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Start review</Button>}
+              <Button onClick={() => takeDown(g)} className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">{g.type === "user" ? "Take down all listings" : g.type === "message" ? "Remove message" : "Take down"}</Button>
+              <Button onClick={() => dismiss(g)} className="flex-1 py-2 rounded-lg bg-secondary text-foreground text-[10px] font-semibold">Dismiss{g.listingStatus === "archived" ? " & restore" : ""}</Button>
             </div>
           </div>
         );

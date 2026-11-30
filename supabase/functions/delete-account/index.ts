@@ -2,6 +2,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
+import { removeAccountData } from "./cleanup.ts";
 
 const Body = z.object({ confirm: z.literal("DELETE") });
 const json = (b: unknown, s = 200) =>
@@ -9,6 +10,7 @@ const json = (b: unknown, s = 200) =>
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
     const auth = req.headers.get("Authorization") ?? "";
     const url = Deno.env.get("SUPABASE_URL")!;
@@ -19,14 +21,9 @@ Deno.serve(async (req) => {
     if (!parsed.success) return json({ error: parsed.error.flatten() }, 400);
 
     const uid = user.id;
-    // Best effort: remove the person's own content; tables that don't exist are skipped.
-    const steps: [string, string][] = [
-      ["listings", "owner_id"], ["bookings", "tenant_id"], ["user_blocks", "blocker_id"],
-      ["user_blocks", "blocked_id"], ["device_links", "user_id"], ["notifications", "user_id"],
-      ["kyc_submissions", "user_id"], ["user_roles", "user_id"],
-    ];
-    for (const [t, c] of steps) await admin.from(t).delete().eq(c, uid);
-    await admin.from("profiles").delete().eq("id", uid);
+    const { data: profile, error: profileError } = await admin.from("profiles").select("phone").eq("id", uid).maybeSingle();
+    if (profileError) return json({ error: "Could not check account data" }, 500);
+    await removeAccountData(admin, uid, profile?.phone ?? user.user_metadata?.phone ?? user.phone);
     const { error } = await admin.auth.admin.deleteUser(uid);
     if (error) return json({ error: "Could not delete account" }, 500);
     return json({ ok: true });

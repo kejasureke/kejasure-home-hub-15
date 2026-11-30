@@ -39,6 +39,13 @@ Deno.serve(async (req) => {
 
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 
+  const checked = async (query: any) => {
+    const result = await query;
+    if (result.error) throw result.error;
+    return result;
+  };
+  let processingEvent: string | null = null;
+  try {
   const ids: string[] = [ev.app_user_id, ev.original_app_user_id, ...(Array.isArray(ev.aliases) ? ev.aliases : [])]
   const userId = ids.find((v) => typeof v === 'string' && UUID.test(v)) ?? null
   const productId = baseProduct(ev.type === 'PRODUCT_CHANGE' ? (ev.new_product_id ?? ev.product_id) : ev.product_id)
@@ -48,9 +55,15 @@ Deno.serve(async (req) => {
     event_id: String(ev.id).slice(0, 200), event_type: String(ev.type).slice(0, 60), user_id: userId,
     product_id: productId || null, environment: ev.environment ?? null, payload: body,
   })
-  if (dupErr) return json({ ok: true, duplicate: true })
+  if (dupErr) {
+    if (dupErr.code !== '23505') throw dupErr;
+    const { data: previous } = await checked(admin.from('store_events').select('result').eq('event_id', String(ev.id).slice(0, 200)).single());
+    if (previous?.result) return json({ ok: true, duplicate: true });
+    return json({ error: 'Event processing is still pending; retry later' }, 503);
+  }
+  processingEvent = String(ev.id).slice(0, 200);
   const finish = async (result: string) => {
-    await admin.from('store_events').update({ result }).eq('event_id', String(ev.id).slice(0, 200))
+    await checked(admin.from('store_events').update({ result }).eq('event_id', String(ev.id).slice(0, 200)))
     return json({ ok: true, result })
   }
 
@@ -58,6 +71,8 @@ Deno.serve(async (req) => {
   const { data: product } = await admin.from('store_products').select('*').eq('product_id', productId).eq('active', true).maybeSingle()
   if (!product) return finish('unknown_product')
 
+  if (!['APP_STORE', 'PLAY_STORE'].includes(ev.store)) return finish('unsupported_store');
+  if (!ev.transaction_id) return finish('missing_transaction');
   const store = ev.store === 'PLAY_STORE' ? 'play_store' : ev.store === 'APP_STORE' ? 'app_store' : String(ev.store ?? '').toLowerCase() || null
   const tx = ev.transaction_id ? String(ev.transaction_id) : null
   const origTx = ev.original_transaction_id ? String(ev.original_transaction_id) : tx
@@ -67,8 +82,8 @@ Deno.serve(async (req) => {
 
   if (product.kind === 'subscription') {
     if (REVOKE.includes(ev.type)) {
-      await admin.from('subscriptions').update({ status: ev.type === 'REFUND' ? 'cancelled' : 'expired', ends_at: new Date().toISOString() })
-        .eq('user_id', userId).eq('store_original_transaction_id', origTx).eq('status', 'active')
+      await checked(admin.from('subscriptions').update({ status: ev.type === 'REFUND' ? 'cancelled' : 'expired', ends_at: new Date().toISOString() })
+        .eq('user_id', userId).eq('store_original_transaction_id', origTx).eq('status', 'active'))
       return finish('revoked')
     }
     if (!GRANT.includes(ev.type)) return finish('ignored')
@@ -79,13 +94,13 @@ Deno.serve(async (req) => {
     // Only one active plan per account.
     let q = admin.from('subscriptions').update({ status: 'expired' }).eq('user_id', userId).eq('status', 'active')
     if (existing) q = q.neq('id', existing.id)
-    await q
+    await checked(q)
     const row = { plan_id: product.plan_id, status: 'active', starts_at: startsAt.toISOString(), ends_at: endsAt.toISOString(), store, store_transaction_id: tx }
-    if (existing) await admin.from('subscriptions').update(row).eq('id', existing.id)
-    else await admin.from('subscriptions').insert({ ...row, user_id: userId, store_original_transaction_id: origTx })
+    if (existing) await checked(admin.from('subscriptions').update(row).eq('id', existing.id))
+    else await checked(admin.from('subscriptions').insert({ ...row, user_id: userId, store_original_transaction_id: origTx }))
 
     if (ev.type === 'INITIAL_PURCHASE' || ev.type === 'PRODUCT_CHANGE') {
-      await admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Plan activated', body: 'Your plan is now active.', deep_link: '/settings/subscription' })
+      await checked(admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Plan activated', body: 'Your plan is now active.', deep_link: '/settings/subscription' }))
     }
     return finish('subscription_active')
   }
@@ -95,8 +110,8 @@ Deno.serve(async (req) => {
     if (tx) {
       const { data: bp } = await admin.from('boost_purchases').select('listing_id').eq('store_transaction_id', tx).maybeSingle()
       if (bp) {
-        await admin.from('boost_purchases').update({ expires_at: new Date().toISOString() }).eq('store_transaction_id', tx)
-        await admin.from('listings').update({ boost_expires_at: null, boost_kind: null }).eq('id', bp.listing_id)
+        await checked(admin.from('boost_purchases').update({ expires_at: new Date().toISOString() }).eq('store_transaction_id', tx))
+        await checked(admin.from('listings').update({ boost_expires_at: null, boost_kind: null }).eq('id', bp.listing_id))
       }
     }
     return finish('boost_revoked')
@@ -117,8 +132,18 @@ Deno.serve(async (req) => {
     listing_id: intent.listing_id, user_id: userId, package: product.boost_name, price_kes: 0,
     starts_at: new Date(now).toISOString(), expires_at: boostEnds.toISOString(), store, store_transaction_id: tx,
   })
-  if (bpErr) return finish('boost_duplicate')
-  await admin.from('listings').update({ boost_expires_at: boostEnds.toISOString(), boost_kind: product.boost_kind }).eq('id', intent.listing_id)
-  await admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Boost active', body: `${product.boost_name} is now live.`, deep_link: `/listing/${intent.listing_id}` })
+  if (bpErr) {
+    if (bpErr.code !== '23505') {
+      await checked(admin.from('store_boost_intents').update({ consumed_at: null }).eq('id', intent.id));
+      throw bpErr;
+    }
+  }
+  await checked(admin.from('listings').update({ boost_expires_at: boostEnds.toISOString(), boost_kind: product.boost_kind }).eq('id', intent.listing_id))
+  await checked(admin.from('notifications').insert({ user_id: userId, type: 'payment', title: 'Boost active', body: `${product.boost_name} is now live.`, deep_link: `/listing/${intent.listing_id}` }))
   return finish('boost_active')
+  } catch (error) {
+    console.error('Store event processing failed');
+    if (processingEvent) await admin.from('store_events').delete().eq('event_id', processingEvent).is('result', null);
+    return json({ error: 'Purchase confirmation could not be saved; retry required' }, 503);
+  }
 })

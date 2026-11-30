@@ -71,3 +71,10 @@
 - [ ] Waiting on user: create boost products in App Store Connect, Google Play and RevenueCat (12 consumables: boost_<silver|gold|hotdeal>_<landlord|agency|host|service>)
 - [x] Route boosts in Despia through store checkout and verified store activation; browsers and desktop have no alternative checkout.
 - [ ] Store purchases go live — waits on: RevenueCat project linked in Despia, matching products in App Store Connect / Google Play (codes in store_products), webhook URL + REVENUECAT_WEBHOOK_SECRET saved, then a sandbox test purchase on a phone.
+
+# Store rejection follow-up
+- [ ] Fix OTP session creation and verify the configured login secret without weakening security.
+- [ ] Harden store purchase confirmation and retry handling; native store setup remains external.
+- [ ] Delete associated messages, uploads and account data with checked errors; verify on a disposable account.
+- [ ] Improve moderation error handling and honest review messaging; human staffing remains external.
+- [ ] Refresh store checklist with external requirements and desktop functionality recommendations.

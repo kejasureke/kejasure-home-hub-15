@@ -1,4 +1,11 @@
 {
+  "Your report has been sent to KejaSure for review.": "Ripoti yako imetumwa kwa KejaSure kwa ukaguzi.",
+  "Sample listings cannot be reported": "Matangazo ya mfano hayawezi kuripotiwa",
+  "Could not update reports": "Haikuwezekana kusasisha ripoti",
+  "Could not restore content": "Haikuwezekana kurejesha maudhui",
+  "Could not load reports": "Haikuwezekana kupakia ripoti",
+  "The reported content is no longer visible.": "Maudhui yaliyoripotiwa hayaonekani tena.",
+  "Open KejaSure → Profile → Settings → Delete Account and confirm. We remove your account and associated app data; if removal fails, the app asks you to retry.": "Fungua KejaSure → Wasifu → Mipangilio → Futa Akaunti na uthibitishe. Tunaondoa akaunti yako na data yake; ikishindikana, programu itakuomba ujaribu tena.",
   "Plans and boosts can only be purchased in the KejaSure phone app through the App Store or Google Play.": "Mipango na boosts zinaweza kununuliwa tu katika programu ya simu ya KejaSure kupitia App Store au Google Play.",
   "New message": "Ujumbe mpya",
   "New enquiry": "Ombi jipya",

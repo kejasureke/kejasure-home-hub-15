@@ -62,7 +62,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
     if (!m || !isUuid(m.id)) return;
     const { error } = await trustApi.report("message", m.id, reason);
     toast(error ? { title: translate("Couldn't send report"), variant: "destructive" }
-      : { title: translate("Report sent"), description: translate("Our team reviews chat reports within 24 hours.") });
+      : { title: translate("Report sent"), description: translate("Your report has been sent to KejaSure for review.") });
   };
   const [safetyDismissed, setSafetyDismissed] = useState(false);
   const [showPhoneReveal, setShowPhoneReveal] = useState(false);

@@ -49,15 +49,26 @@ export async function waitForServerConfirmation(check: () => Promise<boolean>, t
   return false;
 }
 
-export async function hasActiveStorePlan(userId: string, since: Date) {
-  const { data } = await supabase.from("subscriptions").select("id")
+export async function hasActiveStorePlan(userId: string, since: Date, productId?: string) {
+  let query = supabase.from("subscriptions").select("id")
     .eq("user_id", userId).eq("status", "active").not("store", "is", null)
-    .gte("updated_at", since.toISOString()).limit(1);
+    .lte("starts_at", new Date().toISOString()).gt("ends_at", new Date().toISOString())
+    .gte("updated_at", since.toISOString());
+  if (productId) {
+    const { data: product, error } = await supabase.from("store_products").select("plan_id").eq("product_id", productId).eq("active", true).maybeSingle();
+    if (error || !product?.plan_id) return false;
+    query = query.eq("plan_id", product.plan_id);
+  }
+  const { data, error } = await query.limit(1);
+  if (error) return false;
   return !!data?.length;
 }
 
-export async function hasActiveBoost(listingId: string, since: Date) {
-  const { data } = await supabase.from("boost_purchases").select("id")
-    .eq("listing_id", listingId).not("store", "is", null).gte("created_at", since.toISOString()).limit(1);
+export async function hasActiveBoost(listingId: string, since: Date, boostName?: string) {
+  let query = supabase.from("boost_purchases").select("id")
+    .eq("listing_id", listingId).not("store", "is", null).gt("expires_at", new Date().toISOString()).gte("created_at", since.toISOString());
+  if (boostName) query = query.eq("package", boostName);
+  const { data, error } = await query.limit(1);
+  if (error) return false;
   return !!data?.length;
 }

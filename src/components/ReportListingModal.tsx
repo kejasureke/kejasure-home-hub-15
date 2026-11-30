@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { translate, useLanguage } from "@/lib/language";
 import { toast } from "@/hooks/use-toast";
 import {
   AlertTriangle, Flag, ShieldAlert, Camera, Send, CheckCircle2, X,
@@ -41,6 +42,8 @@ const reportReasons = [
 type ReportStep = "reason" | "details" | "submitted";
 
 const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing" }: ReportListingModalProps) => {
+  useLanguage();
+  const [reportId, setReportId] = useState("");
   const reasons = kind === "person" ? personReasons : kind === "service" ? serviceReasons : reportReasons;
   const heading = kind === "person" ? "Report User" : kind === "service" ? "Report Service" : "Report Listing";
   const noun = kind === "person" ? "this person" : kind === "service" ? "this service" : "this listing";
@@ -48,11 +51,13 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
   const [step, setStep] = useState<ReportStep>("reason");
   const [selectedReason, setSelectedReason] = useState<string | null>(null);
   const [details, setDetails] = useState("");
-  const [hasScreenshot, setHasScreenshot] = useState(false);
 
   const handleSubmit = async () => {
     if (sending || !selectedReason) return;
-    // Sample listings have no real record to report against.
+    if (!isUuid(listingId)) {
+      toast({ title: translate("Sample listings cannot be reported"), variant: "destructive" });
+      return;
+    }
     if (isUuid(listingId)) {
       setSending(true);
       const { data: auth } = await supabase.auth.getUser();
@@ -63,13 +68,15 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
         const { data: l } = await supabase.from("listings").select("owner_id").eq("id", listingId).maybeSingle();
         if (l?.owner_id) { targetType = "user"; targetId = l.owner_id; }
       }
-      const { error } = await supabase.from("reports").insert({
+      const { data: report, error } = await supabase.from("reports").insert({
         reporter_id: auth.user.id, target_type: targetType, target_id: targetId,
         reason: kind === "person" && targetType === "listing" ? `person:${selectedReason}` : selectedReason,
         notes: details.trim().slice(0, 1000) || null,
-      });
+      }).select("id").single();
       setSending(false);
       if (error) { toast({ title: "Couldn't send report", description: "Check your connection and try again.", variant: "destructive" }); return; }
+      if (!report?.id) return;
+      setReportId(report.id);
     }
     setStep("submitted");
   };
@@ -85,11 +92,11 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">Report Submitted</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Thank you for helping keep KejaSure safe. Our team will review this report within 24 hours.
+              {translate("Your report has been sent to KejaSure for review.")}
             </p>
             <div className="w-full bg-secondary/50 rounded-xl p-3 mb-4 text-left">
               <p className="text-[10px] text-muted-foreground mb-1">Report ID</p>
-              <p className="text-xs font-bold text-foreground">RPT-{Math.random().toString(36).substring(2, 8).toUpperCase()}</p>
+              <p className="text-xs font-bold text-foreground">{reportId}</p>
               <p className="text-[10px] text-muted-foreground mt-2">{kind === "person" ? "User" : kind === "service" ? "Service" : "Listing"}</p>
               <p className="text-xs font-semibold text-foreground">{listingTitle}</p>
             </div>
@@ -182,20 +189,6 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
               />
               <p className="text-[10px] text-muted-foreground mt-1 text-right">{details.length}/500</p>
             </div>
-
-            {/* Screenshot toggle */}
-            <button
-              onClick={() => setHasScreenshot(!hasScreenshot)}
-              className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 mb-4 transition-all ${
-                hasScreenshot ? "border-primary bg-primary/5" : "border-border"
-              }`}
-            >
-              <Camera className={`w-5 h-5 ${hasScreenshot ? "text-primary" : "text-muted-foreground"}`} />
-              <div className="text-left">
-                <p className="text-xs font-semibold">{hasScreenshot ? "Screenshot attached" : "Attach screenshot"}</p>
-                <p className="text-[10px] text-muted-foreground">Helps our team investigate faster</p>
-              </div>
-            </button>
 
             <div className="flex gap-2">
               <button
