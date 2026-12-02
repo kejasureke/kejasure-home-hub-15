@@ -76,6 +76,3 @@
 ## Rental trust signals
 - Availability confirmations (listings.availability_confirmed_at, 7-day freshness) and reply badges (provider_response_stats, min 3 real answers) are server-backed; never invent response times.
 - Despia sets html[data-in-app] to drop website-only behaviour.
-
-## Phone sign-in
-- otp-send accepts only Kenyan mobile ranges (shared `supabase/functions/_shared/phoneGate.ts`, also used for the sign-up hint), because foreign, landline and toll-free numbers are how throwaway internet-call numbers get in; no paid carrier lookup by owner choice.

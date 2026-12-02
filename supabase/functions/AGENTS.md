@@ -1,0 +1,1 @@
+- otp-send accepts only Kenyan mobile ranges via `_shared/phoneGate.ts` (also used by the sign-up hint), because foreign, landline and toll-free numbers are how throwaway internet-call numbers get in; no paid carrier lookup by owner choice.
