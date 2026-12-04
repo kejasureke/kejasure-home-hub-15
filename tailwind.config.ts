@@ -59,9 +59,6 @@ export default {
           DEFAULT: "hsl(var(--premium-gold))",
           foreground: "hsl(var(--premium-gold-foreground))",
         },
-        mpesa: {
-          DEFAULT: "hsl(var(--mpesa-green))",
-        },
         cream: {
           DEFAULT: "hsl(var(--cream-gold))",
         },

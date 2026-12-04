@@ -1,49 +1,20 @@
-import { DESKTOP_BUILD } from "@/lib/desktopMode";
+import { DESKTOP_BUILD, useDesktopMode } from "@/lib/desktopMode";
 import { translate, useLanguage } from "@/lib/language";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Crown, Check, ShieldCheck, Zap, Star, MapPin, Phone, MessageCircle, BarChart3, Bell, Heart, SlidersHorizontal, TrendingUp, Sparkles, Receipt, Clock } from "lucide-react";
+import { ArrowLeft, Crown, Check, ShieldCheck, Zap } from "lucide-react";
 import { useOverlayClose } from "@/hooks/useOverlayClose";
 import { useHardwareBack } from "@/hooks/useHardwareBack";
 import { Button } from "./ui/button";
 import { toast } from "@/hooks/use-toast";
-import { useDesktopMode } from "@/lib/desktopMode";
 import DesktopPlanNotice from "./desktop/DesktopPlanNotice";
 import StoreCheckout from "./StoreCheckout";
-import { canBuyInStore, openRestorePurchases } from "@/lib/storePurchases";
+import { canBuyInStore, isProviderRole, openRestorePurchases } from "@/lib/storePurchases";
 
 interface SubscriptionPlansProps {
   onBack: () => void;
   currentRole?: string;
 }
-
-const tenantPlans = [
-  {
-    name: "24 Hours",
-    price: 30,
-    duration: "",
-    features: ["Exact map pin location", "Full landlord phone number", "In-app chat access", "Direct service contact", "Short stay booking confirmation"],
-    notIncluded: ["Unlimited favorites", "Advanced filters", "Verified featured listings first"],
-    current: false,
-  },
-  {
-    name: "3 Days",
-    price: 50,
-    duration: "",
-    features: ["Everything in 24 Hours", "Unlimited favorites", "Advanced filters", "Priority county alerts", "Verified featured listings first"],
-    notIncluded: ["Price drop alerts"],
-    popular: true,
-    current: false,
-  },
-  {
-    name: "7 Days",
-    price: 100,
-    duration: "",
-    features: ["Everything in 3 Days", "Price drop alerts", "Neighborhood safety scores", "Verified-only feed", "Priority support"],
-    notIncluded: [],
-    current: false,
-  },
-];
 
 const landlordPlans = [
   {
@@ -163,7 +134,7 @@ const getPlansForRole = (role: string) => {
     case "agency": return { plans: agencyPlans, label: "Agency" };
     case "stayhost": return { plans: stayHostPlans, label: "Stay Host" };
     case "serviceprovider": return { plans: serviceProviderPlans, label: "Service Provider" };
-    default: return { plans: tenantPlans, label: "Tenant" };
+    default: return null;
   }
 };
 
@@ -171,28 +142,14 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
   useLanguage();
   const { closing, triggerClose } = useOverlayClose(onBack);
   const role = currentRole || localStorage.getItem("kejasure_role") || "tenant";
-  const { plans, label } = getPlansForRole(role);
-  const [selectedPlan, setSelectedPlan] = useState(() => plans.findIndex(p => p.popular) ?? 1);
+  const planConfig = getPlansForRole(role);
+  const plans = planConfig?.plans ?? [];
+  const label = planConfig?.label ?? "";
+  const [selectedPlan, setSelectedPlan] = useState(() => Math.max(0, plans.findIndex(p => p.popular)));
   const [showPayment, setShowPayment] = useState(false);
   useHardwareBack(!showPayment, triggerClose);
 
-  if (label === "Tenant") {
-    return (
-      <div className={`fixed inset-0 z-[60] bg-background overflow-y-auto overscroll-contain ${closing ? "animate-slide-down" : "animate-slide-up"}`}>
-        <div className="sticky top-0 z-20 gradient-premium px-4 pt-safe-compact pb-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={triggerClose} aria-label={translate("Back")} className="text-accent-foreground shrink-0">
-            <ArrowLeft className="w-5 h-5 text-accent-foreground" />
-          </Button>
-          <h1 className="text-lg font-bold text-accent-foreground">{translate("Subscription Plans")}</h1>
-        </div>
-        <div className="px-6 py-12 text-center">
-          <Crown className="w-12 h-12 text-primary mx-auto mb-4" />
-          <h2 className="text-xl font-extrabold mb-2">{translate("KejaSure is free for tenants")}</h2>
-          <p className="text-sm text-muted-foreground">{translate("Browse, chat and request viewings at no cost. Contacts unlock once your booking is accepted.")}</p>
-        </div>
-      </div>
-    );
-  }
+  if (!planConfig) return null;
 
   if (showPayment) {
     return <StoreCheckout kind="subscription" role={role} planName={plans[selectedPlan].name} onClose={() => setShowPayment(false)} />;
@@ -348,5 +305,10 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
 
 export default function PlatformSubscriptionPlans(props: SubscriptionPlansProps) {
   const desktop = useDesktopMode();
+  const role = props.currentRole || localStorage.getItem("kejasure_role") || "tenant";
+  useEffect(() => {
+    if (!isProviderRole(role)) props.onBack();
+  }, [role, props.onBack]);
+  if (!isProviderRole(role)) return null;
   return DESKTOP_BUILD || desktop ? <DesktopPlanNotice onClose={props.onBack} /> : createPortal(<SubscriptionPlans {...props} />, document.body);
 }

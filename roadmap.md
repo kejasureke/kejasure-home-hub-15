@@ -1,3 +1,7 @@
+# v1 payment cleanup
+- [ ] Remove tenant subscription plans, prices, terms, purchase routes and paid-request wording; tenants request and chat free after acceptance.
+- [ ] Permanently delete the two legacy M-Pesa payment records and remove the legacy M-Pesa table, receipt fields, credentials, styling and orphaned code.
+
 # Kenyan house-hunting improvements
 - [x] Add the three-pending-viewing limit to the mobile request screen; limit and freed-slot checks pass.
 - [ ] Enforce the three-request limit across phones — current request screen saves only locally; blocked by frontend-only scope.

@@ -70,6 +70,7 @@ Deno.serve(async (req) => {
   if (!userId) return await finish('no_user')
   const { data: product } = await checked(admin.from('store_products').select('*').eq('product_id', productId).eq('active', true).maybeSingle())
   if (!product) return await finish('unknown_product')
+  if (product.role === 'tenant') return await finish('tenant_purchases_not_supported')
 
   if (!['APP_STORE', 'PLAY_STORE'].includes(ev.store)) return await finish('unsupported_store');
   if (!ev.transaction_id) return await finish('missing_transaction');

@@ -7,8 +7,10 @@ import { isDesktopWindow } from "./desktopMode";
 // public.store_products table. The server decides what each code grants.
 const ROLE_KEY: Record<string, string> = { stayhost: "host", serviceprovider: "service_provider" };
 export const storeRole = (role: string) => ROLE_KEY[role] ?? role;
+export const isProviderRole = (role: string) => ["landlord", "agency", "stayhost", "serviceprovider"].includes(role);
 
 export function subscriptionProductId(role: string, tier: string) {
+  if (!isProviderRole(role)) throw new Error("Subscriptions are only available to providers.");
   return `ks_${storeRole(role)}_${tier.trim().toLowerCase()}_monthly`;
 }
 export function boostProductId(role: string, kind: "silver" | "gold" | "hotdeal") {

@@ -38,6 +38,6 @@ describe("associated account data deletion", () => {
   it("preserves separately retained purchase records", async () => {
     const { admin, calls } = fixture();
     await removeAccountData(admin, "account-id");
-    expect(calls.filter(call => ["subscriptions", "boost_purchases", "mpesa_payments", "store_events"].includes(call.table))).toEqual([]);
+    expect(calls.filter(call => ["subscriptions", "boost_purchases", "store_events"].includes(call.table))).toEqual([]);
   });
 });

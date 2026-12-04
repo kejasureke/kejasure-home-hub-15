@@ -484,7 +484,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
             </div>
             <div className="p-4 rounded-2xl bg-trust/5 border border-trust/20 mb-3">
               <p className="text-xs text-muted-foreground text-center">
-                {translate(noPaidOffers ? "Phone numbers unlock only after an accepted booking." : "Phone numbers require an active subscription and an accepted booking. Payment alone does not unlock contacts.")} </p>
+                {translate("Phone numbers unlock only after an accepted booking.")} </p>
             </div>
             <div className="p-4 rounded-2xl bg-destructive/5 border border-destructive/20 mb-5 space-y-1.5">
               <div className="flex items-center gap-2">

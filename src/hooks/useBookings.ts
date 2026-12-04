@@ -32,9 +32,6 @@ export interface Booking {
   landlordName: string;
   landlordPhone?: string;
   responseTime?: string;
-  paid?: boolean;
-  paidAmount?: number;
-  paidAt?: number;
   /** Id of the real request on the server, when it was sent to a live listing. */
   remoteId?: string;
   /** Why the request closed on its own: expired, taken, dates_taken, slot_full, unavailable. */

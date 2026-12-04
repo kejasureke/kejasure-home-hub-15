@@ -23,7 +23,6 @@ const usersByRole = [
 ];
 
 const revenueStreams = [
-  { source: "Tenant Unlocks", amount: "KES 2.4M", pct: 38, change: "+22%", color: "bg-primary" },
   { source: "Landlord Plans", amount: "KES 1.8M", pct: 28, change: "+15%", color: "bg-trust" },
   { source: "Agency Plans", amount: "KES 980K", pct: 15, change: "+31%", color: "bg-accent" },
   { source: "Stay Host Plans", amount: "KES 620K", pct: 10, change: "+18%", color: "bg-purple-500" },

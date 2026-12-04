@@ -27,7 +27,7 @@ const tenantCategories: Category[] = [
   { id: "listing-mismatch", label: "Home doesn't match the listing", desc: "Photos, price or amenities differ from what you saw" },
   { id: "fake-listing", label: "Home looks fake or double-listed", desc: "The home isn't real, or it's posted by several people" },
   { id: "no-response", label: "Landlord or caretaker isn't responding", desc: "Accepted, but nobody replies or picks up" },
-  { id: "money-demand", label: "Asked to pay outside KejaSure", desc: "Cash, M-Pesa or a deposit demanded before you agreed" },
+  { id: "money-demand", label: "Asked to pay outside KejaSure", desc: "Cash, mobile money or a deposit demanded before you agreed" },
   { id: "viewing-issue", label: "Viewing went wrong", desc: "Home was occupied, unavailable, or a viewing fee was demanded" },
   { id: "safety", label: "Safety concern", desc: "You felt unsafe at a viewing or with a person" },
 ];

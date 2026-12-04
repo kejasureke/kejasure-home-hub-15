@@ -18,8 +18,8 @@ const faqs = [
 
   // Account & contact
   { q: "How do I get a landlord's or host's contact?", a: "KejaSure is free for tenants. Send a viewing, stay or service request. Once the landlord, host or service provider accepts, their phone and chat unlock automatically inside the app." },
-  { q: "Is KejaSure free to use?", a: "Browsing all listings is completely free. A subscription is required to send booking requests. Landlord and provider contacts only unlock after your booking is accepted." },
-  { q: "What subscription plans are available?", a: "Tenants can choose KES 30 (24 hours), KES 50 (3 days) or KES 100 (7 days). Landlords, agencies, stay hosts and service providers have their own monthly plans with listing limits and boost credits." },
+  { q: "Is KejaSure free to use?", a: "Yes. Tenants can browse and send viewing, stay or service requests for free. Landlord and provider contacts only unlock after your booking is accepted." },
+  { q: "What subscription plans are available?", a: "Only landlords, agencies, stay hosts and service providers have monthly plans. Tenants never need a plan or subscription." },
 
   // Verification & trust
   { q: "How does identity verification (KYC) work?", a: "Go to Profile → Verification. Tier 1 is phone (OTP), Tier 2 is National ID + selfie via smile.id, and Tier 3 is Business verification (certificate of registration + CR12) for agencies and companies. Most checks complete in under a minute." },
