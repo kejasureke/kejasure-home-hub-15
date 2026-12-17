@@ -1,6 +1,7 @@
 # v1 payment cleanup
-- [ ] Remove tenant subscription plans, prices, terms, purchase routes and paid-request wording; tenants request and chat free after acceptance.
-- [ ] Permanently delete the two legacy M-Pesa payment records and remove the legacy M-Pesa table, receipt fields, credentials, styling and orphaned code.
+- [x] Remove tenant subscription plans, prices, terms, purchase routes and paid-request wording; tenants request and chat free after acceptance.
+- [x] Remove legacy mobile-money checkout code, abandoned payment animation, credentials, styling and orphaned booking-payment fields.
+- [ ] Permanently delete two legacy payment records and their retired table/receipt fields — the deletion migration was declined; the storage is marked deprecated and its data remains unchanged.
 
 # Kenyan house-hunting improvements
 - [x] Add the three-pending-viewing limit to the mobile request screen; limit and freed-slot checks pass.
@@ -72,7 +73,7 @@
 - [x] Click through every desktop screen (listing detail, chat, dashboards) at 1280x900 and 1000x700 — all open, no phone-only message.
 
 # Store payments (subscriptions + boosts)
-- [x] Remove M-Pesa checkout, legacy client helpers and both deployed endpoints; preserve store purchases, safety warnings and historical records. Fifteen purchase/platform tests pass; signed-in phone-browser checkout shows the store-only notice, desktop resize remains blocked, and no legacy payment requests occur. Actual native store purchases still require the setup below.
+- [x] Remove legacy mobile-money checkout, client helpers and both deployed endpoints; preserve provider store purchases and safety warnings. Signed-in phone-browser checkout shows the store-only notice, desktop resize remains blocked, and no legacy payment requests occur. Actual native store purchases still require the setup below.
 - [x] Desktop QR linking from phone (Settings → Linked computers)
 - [ ] Waiting on user: also create subscription products in the stores
 - [ ] Waiting on user: enable camera permission in Despia build for QR scanning

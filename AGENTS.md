@@ -11,8 +11,8 @@
 
 ## House-hunting extensions
 - Use the shared viewing-limit helper for the mobile request-screen pending count; local booking state is not server-enforced account entitlement.
-- Use the shared paid-access hook for contact and booking UI; require both a current account subscription and booking acceptance for phone reveals, because cached booking status alone is not paid entitlement.
-- Profile plan labels and paid action gates use the same subscription window check; never reveal generated phone numbers or auto-accept bookings, because local simulations are not account entitlement or provider consent.
+- Use the shared access hook for contact and booking UI; tenants are free, and phone reveals require provider booking acceptance because cached status alone is not provider consent.
+- Provider profile plan labels use the subscription window check; never reveal generated phone numbers or auto-accept bookings.
 - Keep supplemental listing disclosures and private viewing notes in the shared house-hunting module; local-only observations must never imply a provider notification or a shared listing update.
 - Low-data galleries mount images only on request; commute displays use provider estimates, never invented routes/fares.
 
@@ -21,7 +21,6 @@
 - Use shared LegalContent for signup, Settings and public policy pages to prevent conflicting disclosures.
 - Public /privacy, /terms and /delete-account pages bypass onboarding and the app shell so store reviewers and former users can access them without an account.
 - In-app deletion uses the delete-account function; public page keeps email fallback (stores require in-app deletion).
-- Store apps never mention M-Pesa for plans/boosts (anti-steering).
 
 ## Services
 - Keep the "Other Services" group and its sub-services in the shared service-categories module and store a listing's picks in its rules, so signup, listing form and client filters never drift apart.
@@ -43,7 +42,7 @@
 - Desktop mode (bridge or >768px, non-Despia) uses DesktopShell/DesktopFrame; collapsed nav keeps its own rail.
 
 ## Store payments
-- Route every purchase through StoreCheckout; guard native purchase launch to Despia only, because browsers and desktop must never start checkout. No alternate payment helpers or M-Pesa endpoints.
+- Route every provider purchase through StoreCheckout; guard native purchase launch to Despia only, because browsers and desktop must never start checkout. No alternate payment helpers or endpoints.
 
 ## Desktop linking
 - Route native desktop capabilities through desktopNative only with isDesktop=true outside Despia/phone browsers; preserve Despia paths because desktop presence must never override phone capabilities.

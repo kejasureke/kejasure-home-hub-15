@@ -11,7 +11,6 @@ import {
   Building2, Target, Clock, CheckCircle2, AlertTriangle, Edit3, Trash2
 } from "lucide-react";
 import SubscriptionPlans from "./SubscriptionPlans";
-import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import KYCVerificationFlow from "./KYCVerificationFlow";
 import ListingCRUD from "./ListingCRUD";
@@ -65,7 +64,6 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
   const [tab, setTab] = useState<Tab>("overview");
   const [showPayment, setShowPayment] = useState(false);
   const [showBoost, setShowBoost] = useState(false);
-  const [boostProcessing, setBoostProcessing] = useState<string | null>(null);
   const [showAddAgent, setShowAddAgent] = useState(false);
   const [agentRole, setAgentRole] = useState<string>("Agent");
   const [invitingAgent, setInvitingAgent] = useState(false);
@@ -215,12 +213,6 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
             </div>
           </div>
         </div>
-      )}
-      {!DESKTOP_BUILD && boostProcessing && (
-        <BoostProcessingOverlay
-          boostName={boostProcessing}
-          onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
-        />
       )}
       {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="agency" onBack={() => setShowPayment(false)} />

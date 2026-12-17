@@ -34,7 +34,6 @@ import {
   Star, Clock, CheckCircle2, Wrench, Camera, Shield, Award, User, Building2, Image, Trash2, ArrowLeftRight, Pencil, GripVertical, RotateCcw
 } from "lucide-react";
 import SubscriptionPlans from "./SubscriptionPlans";
-import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import ListingCRUD from "./ListingCRUD";
@@ -214,7 +213,6 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
   const [providerType] = useState<ProviderType>("individual");
   const [showCRUD, setShowCRUD] = useState(false);
   const [showBoost, setShowBoost] = useState(false);
-  const [boostProcessing, setBoostProcessing] = useState<string | null>(null);
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>(() => loadPortfolio(initialPortfolio));
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -339,12 +337,6 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto animate-slide-up">
       {showCRUD && <ListingCRUD type="service" onClose={() => setShowCRUD(false)} />}
       {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="serviceprovider" />}
-      {!DESKTOP_BUILD && boostProcessing && (
-        <BoostProcessingOverlay
-          boostName={boostProcessing}
-          onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
-        />
-      )}
       {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="serviceprovider" onBack={() => setShowPayment(false)} />
       )}

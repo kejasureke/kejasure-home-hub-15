@@ -24,7 +24,7 @@ const faqs = [
   // Verification & trust
   { q: "How does identity verification (KYC) work?", a: "Go to Profile → Verification. Tier 1 is phone (OTP), Tier 2 is National ID + selfie via smile.id, and Tier 3 is Business verification (certificate of registration + CR12) for agencies and companies. Most checks complete in under a minute." },
   { q: "What do the verification badges mean?", a: "Blue = Phone Verified (Tenant), Green = ID Verified (Individual landlord/host), and Gold = Business Verified (Agency or registered service provider). Always look for at least a green badge before booking." },
-  { q: "How do I spot a scam listing?", a: "Each listing shows a Scam Risk score based on verification, pricing and host activity. Avoid listings with 'Unverified' badges, prices far below market, or hosts pushing you to pay outside the app. Never send rent or deposit via M-Pesa to an individual." },
+  { q: "How do I spot a scam listing?", a: "Each listing shows a Scam Risk score based on verification, pricing and host activity. Avoid listings with 'Unverified' badges, prices far below market, or hosts pushing you to pay outside the app. Never send rent or a deposit to an individual before viewing and agreeing the terms." },
 
   // Listings & hosts
   { q: "Can I list my property on KejaSure?", a: "Yes. Choose the Landlord, Agency or Stay Host role at signup, complete verification, then use the 5-step listing wizard (Details → Location → Amenities → Media → Review) to publish." },

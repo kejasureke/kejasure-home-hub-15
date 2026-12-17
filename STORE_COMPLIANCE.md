@@ -5,9 +5,9 @@ Reviewed 30 November 2026. Not a certification or approval guarantee.
 ## Verified in this review
 - OTP verification creates a real signed-in session using the existing internal email identity; phone numbers remain on profiles, not the disabled native phone-login provider.
 - OTP_PASSWORD_SECRET is configured; its old startup failure did not reproduce.
-- M-Pesa checkout and deployed endpoints are deleted. Store purchases remain Despia-only; desktop never checks out.
+- Legacy mobile-money checkout and deployed endpoints are deleted. Store purchases remain Despia-only; desktop never checks out.
 - Account deletion checks errors, removes application messages and saved data, and removes upload bytes through Storage before deleting the account. A disposable OTP account with an avatar upload and saved search was deleted; all three read back as absent.
-- Financial records remain separately retained. This does not erase backups or processor-held copies or cancel store subscriptions.
+- Store purchase records remain separately retained. This does not erase backups or processor-held copies or cancel store subscriptions.
 - Purchase confirmation matches the selected plan/boost and requires current access. Store event failures return retryable errors instead of false success; duplicate handling distinguishes completed events from incomplete processing.
 - Listing reports use actual saved report IDs; sample reports and fake screenshot attachments no longer claim success. A real report was submitted, read back, reviewed and dismissed through the UI.
 - Moderation loading/save errors are visible rather than appearing as empty queues or successful actions. Unsupported guaranteed response times were removed from touched report/dispute surfaces.

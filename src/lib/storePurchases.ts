@@ -14,6 +14,7 @@ export function subscriptionProductId(role: string, tier: string) {
   return `ks_${storeRole(role)}_${tier.trim().toLowerCase()}_monthly`;
 }
 export function boostProductId(role: string, kind: "silver" | "gold" | "hotdeal") {
+  if (!isProviderRole(role)) throw new Error("Boosts are only available to providers.");
   return `ks_boost_${storeRole(role)}_${kind}`;
 }
 

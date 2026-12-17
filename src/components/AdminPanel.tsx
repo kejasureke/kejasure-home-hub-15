@@ -23,11 +23,11 @@ const usersByRole = [
 ];
 
 const revenueStreams = [
-  { source: "Landlord Plans", amount: "KES 1.8M", pct: 28, change: "+15%", color: "bg-trust" },
-  { source: "Agency Plans", amount: "KES 980K", pct: 15, change: "+31%", color: "bg-accent" },
-  { source: "Stay Host Plans", amount: "KES 620K", pct: 10, change: "+18%", color: "bg-purple-500" },
-  { source: "Service Subs", amount: "KES 410K", pct: 6, change: "+12%", color: "bg-blue-500" },
-  { source: "Boosts & Featured", amount: "KES 180K", pct: 3, change: "+45%", color: "bg-pink-500" },
+  { source: "Landlord Plans", amount: "KES 1.8M", pct: 45, change: "+15%", color: "bg-trust" },
+  { source: "Agency Plans", amount: "KES 980K", pct: 24, change: "+31%", color: "bg-accent" },
+  { source: "Stay Host Plans", amount: "KES 620K", pct: 16, change: "+18%", color: "bg-purple-500" },
+  { source: "Service Subs", amount: "KES 410K", pct: 10, change: "+12%", color: "bg-blue-500" },
+  { source: "Boosts & Featured", amount: "KES 180K", pct: 5, change: "+45%", color: "bg-pink-500" },
 ];
 
 const topCounties = [
@@ -111,7 +111,7 @@ const AdminPanel = ({ onBack }: AdminPanelProps) => {
             <p className="text-[10px] text-background/60">Total Users</p>
           </div>
           <div className="bg-background/10 rounded-xl p-2.5 text-center">
-            <p className="text-lg font-bold text-background">KES 6.4M</p>
+            <p className="text-lg font-bold text-background">KES 4.0M</p>
             <p className="text-[10px] text-background/60">Monthly Rev</p>
           </div>
           <div className="bg-background/10 rounded-xl p-2.5 text-center">

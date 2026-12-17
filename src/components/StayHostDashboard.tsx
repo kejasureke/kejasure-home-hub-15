@@ -12,7 +12,6 @@ import {
   Home, Star, Clock, CheckCircle2, Bed, Moon as MoonIcon, Edit3, Trash2, MessageCircle as MsgIcon
 } from "lucide-react";
 import SubscriptionPlans from "./SubscriptionPlans";
-import BoostProcessingOverlay from "./BoostProcessingOverlay";
 import BoostListingFlow from "./BoostListingFlow";
 import KYCVerificationFlow from "./KYCVerificationFlow";
 import ListingCRUD from "./ListingCRUD";
@@ -70,7 +69,6 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
   const [tab, setTab] = useState<Tab>("overview");
   const [showPayment, setShowPayment] = useState(false);
   const [showBoost, setShowBoost] = useState(false);
-  const [boostProcessing, setBoostProcessing] = useState<string | null>(null);
   const [showCRUD, setShowCRUD] = useState(false);
   const [showKYCDirect, setShowKYCDirect] = useState(false);
   const { isVerified, markVerified } = useKYCStatus("stayhost");
@@ -104,12 +102,6 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
       )}
       {showCRUD && <ListingCRUD type="shortstay" onClose={() => setShowCRUD(false)} />}
       {!DESKTOP_BUILD && showBoost && <BoostListingFlow onBack={() => setShowBoost(false)} role="stayhost" />}
-      {!DESKTOP_BUILD && boostProcessing && (
-        <BoostProcessingOverlay
-          boostName={boostProcessing}
-          onComplete={() => { setBoostProcessing(null); setShowPayment(true); }}
-        />
-      )}
       {!DESKTOP_BUILD && showPayment && (
         <SubscriptionPlans currentRole="stayhost" onBack={() => setShowPayment(false)} />
       )}
