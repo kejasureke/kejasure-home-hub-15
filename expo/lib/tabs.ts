@@ -11,6 +11,9 @@ export const tabs: {
   md: AndroidSymbol;
   web: AndroidSymbol;
 }[] = [
-  { name: "(homes)", title: "Homes", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
+  { name: "(homes)", title: "Home", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
+  { name: "(explore)", title: "Explore", sf: { default: "safari", selected: "safari.fill" }, md: "explore", web: "explore" },
   { name: "(saved)", title: "Saved", sf: { default: "heart", selected: "heart.fill" }, md: "favorite", web: "favorite" },
+  { name: "(chats)", title: "Chats", sf: { default: "bubble", selected: "bubble.fill" }, md: "chat_bubble", web: "chat_bubble" },
+  { name: "(profile)", title: "Profile", sf: { default: "person", selected: "person.fill" }, md: "person", web: "person" },
 ];

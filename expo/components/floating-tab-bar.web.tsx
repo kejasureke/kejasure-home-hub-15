@@ -131,9 +131,10 @@ export function FloatingTabBar({
                   accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                   onPress={onPress}
                   style={{
-                    minWidth: 76,
+                    // Icon-only tabs are narrower, so five still fit a small phone.
+                    minWidth: options.tabBarShowLabel === false ? 56 : 76,
                     minHeight: 44,
-                    paddingHorizontal: 14,
+                    paddingHorizontal: options.tabBarShowLabel === false ? 8 : 14,
                     borderRadius: (BAR_HEIGHT - 8) / 2,
                     alignItems: "center",
                     justifyContent: "center",

@@ -21,7 +21,14 @@ import { Route as ApiOtpSendRouteImport } from './routes/api/otp-send'
 import { Route as ApiOtpVerifyRouteImport } from './routes/api/otp-verify'
 import { Route as ApiSmileidSubmitRouteImport } from './routes/api/smileid-submit'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicLoginRouteImport } from './routes/api/public/login'
+import { Route as ApiPublicLoginCodeRouteImport } from './routes/api/public/login-code'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
+import { Route as ApiPublicConversationsIdReadRouteImport } from './routes/api/public/conversations.$id.read'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -83,11 +90,48 @@ const ListingIdRoute = ListingIdRouteImport.update({
   path: '/listing/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLoginRoute = ApiPublicLoginRouteImport.update({
+  id: '/api/public/login',
+  path: '/api/public/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLoginCodeRoute = ApiPublicLoginCodeRouteImport.update({
+  id: '/api/public/login-code',
+  path: '/api/public/login-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConversationsIdMessagesRoute =
+  ApiPublicConversationsIdMessagesRouteImport.update({
+    id: '/$id/messages',
+    path: '/$id/messages',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
+const ApiPublicConversationsIdReadRoute =
+  ApiPublicConversationsIdReadRouteImport.update({
+    id: '/$id/read',
+    path: '/$id/read',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -102,7 +146,14 @@ export interface FileRoutesByFullPath {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/login': typeof ApiPublicLoginRoute
+  '/api/public/login-code': typeof ApiPublicLoginCodeRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -117,7 +168,14 @@ export interface FileRoutesByTo {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/login': typeof ApiPublicLoginRoute
+  '/api/public/login-code': typeof ApiPublicLoginCodeRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -133,7 +191,14 @@ export interface FileRoutesById {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/login': typeof ApiPublicLoginRoute
+  '/api/public/login-code': typeof ApiPublicLoginCodeRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,7 +215,14 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/login'
+    | '/api/public/login-code'
+    | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -165,7 +237,14 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/login'
+    | '/api/public/login-code'
+    | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
   id:
     | '__root__'
     | '/'
@@ -180,7 +259,14 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/login'
+    | '/api/public/login-code'
+    | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -196,6 +282,11 @@ export interface RootRouteChildren {
   ApiOtpVerifyRoute: typeof ApiOtpVerifyRoute
   ApiSmileidSubmitRoute: typeof ApiSmileidSubmitRoute
   ListingIdRoute: typeof ListingIdRoute
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicLoginRoute: typeof ApiPublicLoginRoute
+  ApiPublicLoginCodeRoute: typeof ApiPublicLoginCodeRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -285,6 +376,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/login': {
+      id: '/api/public/login'
+      path: '/api/public/login'
+      fullPath: '/api/public/login'
+      preLoaderRoute: typeof ApiPublicLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/login-code': {
+      id: '/api/public/login-code'
+      path: '/api/public/login-code'
+      fullPath: '/api/public/login-code'
+      preLoaderRoute: typeof ApiPublicLoginCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -292,8 +418,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/conversations/$id/messages': {
+      id: '/api/public/conversations/$id/messages'
+      path: '/$id/messages'
+      fullPath: '/api/public/conversations/$id/messages'
+      preLoaderRoute: typeof ApiPublicConversationsIdMessagesRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/conversations/$id/read': {
+      id: '/api/public/conversations/$id/read'
+      path: '/$id/read'
+      fullPath: '/api/public/conversations/$id/read'
+      preLoaderRoute: typeof ApiPublicConversationsIdReadRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
   }
 }
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdMessagesRoute: typeof ApiPublicConversationsIdMessagesRoute
+  ApiPublicConversationsIdReadRoute: typeof ApiPublicConversationsIdReadRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdMessagesRoute:
+      ApiPublicConversationsIdMessagesRoute,
+    ApiPublicConversationsIdReadRoute: ApiPublicConversationsIdReadRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -308,6 +465,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOtpVerifyRoute: ApiOtpVerifyRoute,
   ApiSmileidSubmitRoute: ApiSmileidSubmitRoute,
   ListingIdRoute: ListingIdRoute,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicLoginRoute: ApiPublicLoginRoute,
+  ApiPublicLoginCodeRoute: ApiPublicLoginCodeRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport

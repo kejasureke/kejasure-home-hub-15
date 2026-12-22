@@ -93,7 +93,15 @@ export default function RootLayout() {
                         headerShown: false,
                         ...platformStackOptions,
                       }}
-                    />
+                    >
+                      <Stack.Screen name="sign-in" options={{ presentation: "modal", headerShown: true, title: "Sign in" }} />
+                      <Stack.Screen name="name" options={{ presentation: "modal", headerShown: true, title: "Your name" }} />
+                      <Stack.Screen
+                        name="delete-account"
+                        options={{ presentation: "modal", headerShown: true, title: "Delete account" }}
+                      />
+                      <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
+                    </Stack>
                   </ExpandHost>
                 </LovableApiGate>
                 <ToastHost />

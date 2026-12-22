@@ -1,9 +1,484 @@
 {
   "apiVersion": 1,
   "unknownEnumValue": "__unknown__",
-  "operations": [],
+  "operations": [
+    {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "string",
+            "const": "DELETE"
+          }
+        },
+        "required": [
+          "confirm"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAppLinks",
+      "method": "GET",
+      "path": "/api/public/links",
+      "file": "src/routes/api/public/links.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacy": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "string"
+          },
+          "deleteAccount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacy",
+          "terms",
+          "deleteAccount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyProfile",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phoneVerified": {
+            "type": "boolean"
+          },
+          "idVerified": {
+            "type": "boolean"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fullName",
+          "phone",
+          "phoneVerified",
+          "idVerified",
+          "roles"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listConversations",
+      "method": "GET",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "otherName": {
+                  "type": "string"
+                },
+                "otherVerified": {
+                  "type": "boolean"
+                },
+                "otherRole": {
+                  "type": "string"
+                },
+                "listingTitle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lastBody": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lastAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unread": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "otherName",
+                "otherVerified",
+                "otherRole",
+                "listingTitle",
+                "lastBody",
+                "lastAt",
+                "unread"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "conversations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMessages",
+      "method": "GET",
+      "path": "/api/public/conversations/$id/messages",
+      "file": "src/routes/api/public/conversations.$id.messages.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "body",
+                "mine",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "markConversationRead",
+      "method": "POST",
+      "path": "/api/public/conversations/$id/read",
+      "file": "src/routes/api/public/conversations.$id.read.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "requestLoginCode",
+      "method": "POST",
+      "path": "/api/public/login-code",
+      "file": "src/routes/api/public/login-code.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+\\d{8,15}$"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cooldownSeconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cooldownSeconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sendMessage",
+      "method": "POST",
+      "path": "/api/public/conversations/$id/messages",
+      "file": "src/routes/api/public/conversations.$id.messages.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "body": {
+            "type": "string"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "mine",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateMyName",
+      "method": "PATCH",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fullName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "verifyLoginCode",
+      "method": "POST",
+      "path": "/api/public/login",
+      "file": "src/routes/api/public/login.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+\\d{8,15}$"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^\\d{4,8}$"
+          }
+        },
+        "required": [
+          "phone",
+          "code"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/cloud-services/chat-send.server.ts": "sha256:12606cdd0404bc16719af0c28f705664d66f5324dbfc0eec6f40fa9bb91d5e1e",
+    "src/lib/cloud-services/delete-account.server.ts": "sha256:d0d508720d7b5ec0e138b8f1354cbf72aca1c594e89212fbbdff969756cd1ea4",
+    "src/lib/cloud-services/forward.server.ts": "sha256:6424a3d7c189ea00f27d61255085e4d5d8f98c193d4a7479e475c7736c3bde4b",
+    "src/lib/cloud-services/otp-send.server.ts": "sha256:cee799e0744f3adc212c19383404f611d3efee933c7218778fc10598d5b7c797",
+    "src/lib/cloud-services/otp-verify.server.ts": "sha256:6d005aeb8f78515deb4d7c199932505e151dad6251a06b30fbc8056616021281",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/conversations.$id.messages.ts": "sha256:1969de4fc21e1da7e355567b718499c24c7736f9b9275f5d1de9d655892c18dc",
+    "src/routes/api/public/conversations.$id.read.ts": "sha256:762e3980137af8a2acd6dac68508f8221757308dcf752c11ac62bfd0abc03683",
+    "src/routes/api/public/conversations.ts": "sha256:5ee8e825ca01bacce184545c7b1190d33a1736809329b029f5428156f6782863",
+    "src/routes/api/public/links.ts": "sha256:19508b624dd436e92ea5efa6458aec21e2e22b16197aceb129565ac9fcfe6b54",
+    "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
+    "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
+    "src/routes/api/public/me.ts": "sha256:7400fdbbb192a3ac547d3dcb859eab4a639c6f55bb0696fb6a334ede6b94d43f",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }
