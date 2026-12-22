@@ -94,6 +94,7 @@ export default function RootLayout() {
                         ...platformStackOptions,
                       }}
                     >
+                      <Stack.Screen name="(tabs)" options={{ title: "Home" }} />
                       <Stack.Screen name="sign-in" options={{ presentation: "modal", headerShown: true, title: "Sign in" }} />
                       <Stack.Screen name="name" options={{ presentation: "modal", headerShown: true, title: "Your name" }} />
                       <Stack.Screen
@@ -107,6 +108,10 @@ export default function RootLayout() {
                       <Stack.Screen name="ai-match" options={{ headerShown: true, title: "KejaSure AI Match" }} />
                       <Stack.Screen name="area-intel/index" options={{ headerShown: true, title: "Neighborhood Intelligence" }} />
                       <Stack.Screen name="area-intel/[estate]" options={{ headerShown: true, title: "Area" }} />
+                      <Stack.Screen name="map" options={{ headerShown: true, title: "Map" }} />
+                      <Stack.Screen name="compare-select" options={{ presentation: "modal", headerShown: true, title: "Compare Properties" }} />
+                      <Stack.Screen name="compare" options={{ headerShown: true, title: "Compare (2)" }} />
+                      <Stack.Screen name="service-request/[id]" options={{ presentation: "modal", headerShown: true, title: "Request service" }} />
                     </Stack>
                   </ExpandHost>
                 </LovableApiGate>

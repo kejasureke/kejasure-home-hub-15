@@ -1,15 +1,18 @@
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { useCallback, useMemo, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CategoryTile, Chip } from "@/components/Chip";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { HomeHeader, type HuntMode } from "@/components/home/HomeHeader";
-import { Rail, RailHome, RailService, SectionTitle, ServiceCard } from "@/components/home/Rails";
+import { Rail, RailHome, RailService, SectionTitle } from "@/components/home/Rails";
+import { ServiceCard } from "@/components/home/ServiceCard";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
+import { useToast } from "@/components/ui/Toast";
 import { useSession } from "@/lib/account";
 import { getMyProfile } from "@/lib/api.gen";
 import { businessCategories, feedListings, feedServices, OTHER_SERVICES, otherSubServices, serviceCategories, type ServiceSort } from "@/lib/home-feed";
@@ -18,6 +21,8 @@ import { readable } from "@/lib/layout";
 import { listings, type Listing } from "@/lib/listings";
 import { sampleServices, type ServiceProvider } from "@/lib/sample-services";
 import { useSavedIds } from "@/lib/saved";
+import { removeSearch, restoreSearch, saveSearch, searchLabel, useSavedSearches } from "@/lib/saved-searches";
+import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +40,10 @@ export default function HomeScreen() {
   const clearance = useTabBarClearance();
   const saved = useSavedIds();
   const home = useHome();
+  const router = useRouter();
+  const toast = useToast();
+  const savedSearches = useSavedSearches();
+  const [refreshing, setRefreshing] = useState(false);
   const { session } = useSession();
   const signedIn = session !== null;
   const [firstName, setFirstName] = useState<string | null>(null);
@@ -74,6 +83,73 @@ export default function HomeScreen() {
   const allTitle =
     segment === "Short Stays" ? "All Short Stays" : segment === "Corporate Stay" ? "All Corporate & Expat Listings" : segment === "Business Spaces" ? "All Business Spaces" : "All Rentals";
 
+  const refresh = () => {
+    setRefreshing(true);
+    const name = signedIn ? getMyProfile().then((profile) => setFirstName(profile.fullName?.trim().split(/\s+/)[0] || null)) : Promise.resolve();
+    name
+      .catch(() => undefined)
+      .finally(() => {
+        setRefreshing(false);
+        toast.show({ message: "Feed refreshed" });
+      });
+  };
+
+  const segmentSearches = savedSearches.filter((s) => s.segment === segment);
+  const canSave = !!county && !segmentSearches.some((s) => s.county === county && s.estate === estate);
+  const mySearches =
+    segmentSearches.length > 0 || canSave ? (
+      <View className="gap-inline">
+        <View className="flex-row items-center gap-inline px-margin">
+          <SymbolView {...symbolProps("bookmark")} tintColor={colors.mutedForeground} size={14} />
+          <Text accessibilityRole="header" className="text-[13px] font-semibold text-muted-foreground">
+            My Searches
+          </Text>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.margin, gap: space.stack }}>
+          {canSave ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Save search ${searchLabel(county, estate)}`}
+              onPress={() => saveSearch({ county, estate, segment })}
+              className="min-h-[44px] justify-center active:opacity-70"
+            >
+              <View className="flex-row items-center gap-inline rounded-full bg-primary/15 px-inset py-stack">
+                <SymbolView {...symbolProps("plus")} tintColor={colors.primary} size={14} />
+                <Text className="text-[15px] font-semibold text-primary">Save "{searchLabel(county, estate)}"</Text>
+              </View>
+            </Pressable>
+          ) : null}
+          {segmentSearches.slice(0, 8).map((s) => {
+            const active = s.county === county && s.estate === estate;
+            return (
+              <View key={s.id} className={cn("min-h-[44px] flex-row items-center rounded-full", active ? "bg-primary" : "bg-muted")}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Saved search ${s.label}`}
+                  accessibilityState={{ selected: active }}
+                  onPress={() => setHome(active ? { county: "", estate: "" } : { county: s.county, estate: s.estate })}
+                  className="min-h-[44px] justify-center pl-inset pr-inline active:opacity-70"
+                >
+                  <Text className={cn("text-[15px] font-semibold", active ? "text-primary-foreground" : "text-foreground")}>{s.label}</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove saved search ${s.label}`}
+                  onPress={() => {
+                    removeSearch(s.id);
+                    toast.show({ message: "Search removed", action: { label: "Undo", onPress: () => restoreSearch(s) } });
+                  }}
+                  className="min-h-[44px] min-w-[44px] items-center justify-center active:opacity-70"
+                >
+                  <SymbolView {...symbolProps("xmark")} tintColor={active ? colors.primaryForeground : colors.mutedForeground} size={14} />
+                </Pressable>
+              </View>
+            );
+          })}
+        </ScrollView>
+      </View>
+    ) : null;
+
   const clearAll = () => {
     setQuery("");
     setCommCategory("All");
@@ -112,6 +188,8 @@ export default function HomeScreen() {
           ))}
         </View>
       </View>
+
+      {mySearches}
 
       {segment === "Business Spaces" ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.margin, gap: space.stack }}>
@@ -154,9 +232,28 @@ export default function HomeScreen() {
         </View>
       ) : (
         <>
-          <Text className="px-margin text-[15px] text-muted-foreground">
-            {homes.length} {segment === "Short Stays" ? "stays" : "properties"} found
-          </Text>
+          <View className="flex-row items-center gap-stack px-margin">
+            <Text className="flex-1 text-[15px] text-muted-foreground">
+              {homes.length} {segment === "Short Stays" ? "stays" : "properties"} found
+            </Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="Map" onPress={() => router.push("/map")} className="min-h-[44px] justify-center active:opacity-70">
+              <View className="flex-row items-center gap-inline rounded-full bg-muted px-item py-stack">
+                <SymbolView {...symbolProps("mappin")} tintColor={colors.foreground} size={14} />
+                <Text className="text-[15px] font-medium">Map</Text>
+              </View>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Compare"
+              onPress={() => router.push({ pathname: "/compare-select", params: { segment } })}
+              className="min-h-[44px] justify-center active:opacity-70"
+            >
+              <View className="flex-row items-center gap-inline rounded-full bg-muted px-item py-stack">
+                <SymbolView {...symbolProps("arrow.left.arrow.right", { android: "compare_arrows" })} tintColor={colors.foreground} size={14} />
+                <Text className="text-[15px] font-medium">Compare</Text>
+              </View>
+            </Pressable>
+          </View>
           {browsing && recents.length > 0 ? (
             <Rail title="Recently Viewed">
               {recents.map((r) => (
@@ -216,10 +313,11 @@ export default function HomeScreen() {
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => (
           <View className="px-margin" style={readable}>
-            {"home" in item ? <ListingCard listing={item.home} saved={saved.includes(item.home.id)} /> : <ServiceCard provider={item.provider} />}
+            {"home" in item ? <ListingCard listing={item.home} saved={saved.includes(item.home.id)} /> : <ServiceCard provider={item.provider} signedIn={signedIn} />}
           </View>
         )}
         ItemSeparatorComponent={() => <View className={isServices ? "h-item" : "h-group"} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.boardInk} colors={[colors.primary]} />}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

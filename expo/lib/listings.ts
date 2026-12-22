@@ -1,5 +1,6 @@
 type ImageSourcePropType = number;
 
+import { homeExtras } from "./sample-extras";
 import { sampleListings } from "./sample-listings";
 
 export type ListingKind = "rental" | "shortstay" | "commercial";
@@ -37,6 +38,11 @@ export interface Listing {
   reviewCount?: number;
   /** Corporate and expat housing: listed under Corporate Stay, not Rentals or Short Stays. */
   corporate?: boolean;
+  lat?: number;
+  lng?: number;
+  floor?: string;
+  landlordResponseTime?: string;
+  moveInDate?: string;
 }
 
 const photos: Record<string, ImageSourcePropType> = {
@@ -52,18 +58,13 @@ export function photoSource(name: string | undefined): ImageSourcePropType {
   return (name ? photos[name] : undefined) ?? fallbackPhoto;
 }
 
-export const listings: Listing[] = sampleListings;
+export const listings: Listing[] = sampleListings.map((l) => ({ ...l, ...homeExtras[l.id] }));
 
 export function findListing(id: string): Listing | undefined {
   return listings.find((l) => l.id === id);
 }
 
-/** KES 85,000 — grouped the way rent is said. */
-export function formatKes(amount: number): string {
-  return `KES ${Math.round(amount)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
-}
+export { formatKes } from "./money";
 
 export function priceUnitLabel(unit: string): string {
   return unit === "/night" ? "a night" : "a month";

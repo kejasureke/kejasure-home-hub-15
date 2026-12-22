@@ -1,3 +1,5 @@
+import { serviceExtras, type PortfolioProject, type ServiceReview } from "./sample-extras";
+
 export interface ServiceProvider {
   id: string;
   name: string;
@@ -15,6 +17,11 @@ export interface ServiceProvider {
   description: string;
   price?: string;
   availability?: string;
+  lat?: number;
+  lng?: number;
+  jobCapacity?: number;
+  recentReviews?: ServiceReview[];
+  portfolio?: PortfolioProject[];
 }
 
 // The same example providers the website shows, generated from its sample set.
@@ -327,3 +334,5 @@ export const sampleServices: ServiceProvider[] = [
   "availability": "Weekly schedule"
  }
 ];
+
+for (const provider of sampleServices) Object.assign(provider, serviceExtras[provider.id]);
