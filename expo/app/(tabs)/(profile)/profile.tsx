@@ -13,7 +13,10 @@ import { formatPhone, reasonFor, signOut, useSession } from "@/lib/account";
 import { getMyProfile, listMyBookings, type GetMyProfileOutput } from "@/lib/api.gen";
 import { bookingsSubtitle } from "@/lib/bookings";
 import { readable } from "@/lib/layout";
-import { isFullyVerified, menu, ringProgress, verificationTiers } from "@/lib/profile";
+import { dashboardRow, isFullyVerified, menu, ringProgress, verificationTiers } from "@/lib/profile";
+import { dashboardTitle } from "@/lib/provider";
+import { unreadLabel } from "@/lib/notices";
+import { refreshUnread, useUnread } from "@/lib/unread";
 import { setMode, useMode } from "@/lib/role";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -38,6 +41,7 @@ export default function ProfileScreen() {
   const [failed, setFailed] = useState(false);
   const [bookingsLine, setBookingsLine] = useState<string | null>(null);
   const signedIn = session !== null;
+  const unread = useUnread();
 
   const load = useCallback(() => {
     setFailed(false);
@@ -48,6 +52,7 @@ export default function ProfileScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      refreshUnread(signedIn);
       if (!signedIn) {
         setProfile(null);
         setBookingsLine(null);
@@ -148,12 +153,15 @@ export default function ProfileScreen() {
       {signedIn ? <ModeSwitcher mode={mode} onChange={setMode} /> : null}
 
       <View className="gap-stack">
+        {signedIn && !isTenant ? (
+          <MenuRow item={dashboardRow.key} label={dashboardTitle[mode]} subtitle={dashboardRow.subtitle} onPress={() => router.push(dashboardRow.href)} />
+        ) : null}
         {menu.map((item) => (
           <MenuRow
             key={item.key}
             item={item.key}
             label={item.label}
-            subtitle={item.key === "bookings" && bookingsLine ? bookingsLine : item.subtitle}
+            subtitle={item.key === "bookings" && bookingsLine ? bookingsLine : item.key === "notifications" && unread > 0 ? unreadLabel(unread) : item.subtitle}
             onPress={() => router.push(item.href)} />
         ))}
       </View>

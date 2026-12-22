@@ -27,6 +27,13 @@ export function segmentsFor(mode: Mode): Segment[] {
   }
 }
 
+/** A kind of listing this version of the app knows; a newer server can send others. */
+export function isSegment(value: string): value is Segment {
+  return value in segmentLabel;
+}
+
+export const segmentName = (value: string): string => (isSegment(value) ? segmentLabel[value] : "Other");
+
 export const isProvider = (mode: Mode) => mode !== "tenant";
 
 export const dashboardTitle: Record<Mode, string> = {

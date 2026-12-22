@@ -10,6 +10,7 @@ import { activeFilterCount, commitQuery, removeQuery, setHome, useHome } from "@
 import { campusName } from "@/lib/rental-signals";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
+import { useUnread } from "@/lib/unread";
 import { cn } from "@/lib/utils";
 
 const trending = ["Kilimani 2BR", "Westlands furnished", "Diani short stay", "Karen villa", "CBD office"];
@@ -58,6 +59,7 @@ export function HomeHeader({
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const home = useHome();
+  const unread = useUnread();
   const [focused, setFocused] = useState(false);
   const { greeting, tagline } = greetingFor(new Date().getHours(), seed);
   const count = activeFilterCount(home, commCategory);
@@ -75,12 +77,27 @@ export function HomeHeader({
       // iPhone insets the list for the status bar itself; elsewhere the band clears it.
       style={{ backgroundColor: colors.board, paddingTop: space.inset + (Platform.OS === "ios" ? 0 : insets.top) }}
     >
-      <View className="gap-inline">
-        <Text accessibilityRole="header" className="text-[22px] font-bold text-white">
-          {greeting}
-          {firstName ? `, ${firstName}` : ""}! 👋🏿
-        </Text>
-        <Text className="text-[15px] text-white/80">{tagline}</Text>
+      <View className="flex-row items-start gap-stack">
+        <View className="flex-1 gap-inline">
+          <Text accessibilityRole="header" className="text-[22px] font-bold text-white">
+            {greeting}
+            {firstName ? `, ${firstName}` : ""}! 👋🏿
+          </Text>
+          <Text className="text-[15px] text-white/80">{tagline}</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
+          onPress={() => router.push("/notifications")}
+          className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white/15 active:opacity-70"
+        >
+          <SymbolView {...symbolProps("bell", { android: "notifications" })} tintColor={colors.boardInk} size={20} />
+          {unread > 0 ? (
+            <View className="absolute right-[2px] top-[2px] min-w-[18px] items-center rounded-full bg-destructive px-[4px]">
+              <Text className="text-[11px] font-bold text-destructive-foreground">{unread > 9 ? "9+" : unread}</Text>
+            </View>
+          ) : null}
+        </Pressable>
       </View>
 
       <View className="min-h-[48px] flex-row items-center gap-stack rounded-control bg-card pl-item">

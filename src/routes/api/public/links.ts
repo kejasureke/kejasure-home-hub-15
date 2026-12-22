@@ -10,10 +10,10 @@ export const Route = createFileRoute("/api/public/links")({
       apiGet({
         name: "getAppLinks",
         public: true,
-        output: z.object({ privacy: z.string(), terms: z.string(), deleteAccount: z.string() }),
+        output: z.object({ privacy: z.string(), terms: z.string(), deleteAccount: z.string(), site: z.string() }),
         handler: ({ request }) => {
           const site = (process.env["LOVABLE_SITE_URL"] ?? new URL(request.url).origin).replace(/\/$/, "");
-          return { privacy: `${site}/privacy`, terms: `${site}/terms`, deleteAccount: `${site}/delete-account` };
+          return { site, privacy: `${site}/privacy`, terms: `${site}/terms`, deleteAccount: `${site}/delete-account` };
         },
       }),
     ),

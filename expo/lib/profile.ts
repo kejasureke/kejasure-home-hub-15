@@ -48,13 +48,18 @@ export function hasFirstAndLast(name: string): boolean {
 
 export const menu = [
   { key: "bookings", label: "My Bookings", subtitle: "Track viewings and stays", href: "/my-bookings" },
+  { key: "notifications", label: "Notifications", subtitle: "Replies, alerts and updates", href: "/notifications" },
+  { key: "alerts", label: "New Listing Alerts", subtitle: "Get told when a home that fits is listed", href: "/listing-alerts" },
   { key: "neighborhood", label: "Neighborhood Safety", subtitle: "Area scores & insights", href: "/area-intel" },
   { key: "searches", label: "Saved Searches", subtitle: "Manage alerts & filters", href: "/saved-searches" },
   { key: "settings", label: "Settings", subtitle: "Account preferences", href: "/settings" },
   { key: "help", label: "Help & Support", subtitle: "FAQs and contact", href: "/help" },
 ] as const;
 
-export type MenuKey = (typeof menu)[number]["key"];
+/** The first card for a provider mode: their requests and listings. */
+export const dashboardRow = { key: "dashboard", label: "Dashboard", subtitle: "Requests and your listings", href: "/provider" } as const;
+
+export type MenuKey = (typeof menu)[number]["key"] | typeof dashboardRow.key;
 
 export const socials = [
   { label: "TikTok", href: "https://tiktok.com/@kejasureapp" },

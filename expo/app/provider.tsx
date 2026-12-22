@@ -29,7 +29,7 @@ import {
   listingStateLine,
   replyWithin,
   requestWhen,
-  segmentLabel,
+  segmentName,
   segmentsFor,
   sixPmOrNextHour,
 } from "@/lib/provider";
@@ -349,7 +349,7 @@ export default function ProviderScreen() {
                   {l.title}
                 </Text>
                 <Text className="text-[13px] text-muted-foreground">
-                  {segmentLabel[l.segment]} · {formatKes(l.priceKes)} · {[l.estate, l.county].filter(Boolean).join(", ")}
+                  {segmentName(l.segment)} · {formatKes(l.priceKes)} · {[l.estate, l.county].filter(Boolean).join(", ")}
                 </Text>
                 <Text className={l.status === "active" ? "text-[15px] font-semibold text-primary" : "text-[15px] text-muted-foreground"}>{listingStateLine(l)}</Text>
                 {l.status === "active" && l.segment !== "service" ? (

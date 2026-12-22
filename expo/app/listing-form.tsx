@@ -19,7 +19,7 @@ import { kenyaLocations } from "@/lib/kenya-locations";
 import { readable } from "@/lib/layout";
 import { refreshLiveHomes } from "@/lib/listings";
 import { photoPickerAvailable, pickPhotos, type PickedPhoto } from "@/lib/photo-picker";
-import { amenitiesFor, cleanPrice, draftProblem, priceLabel, segmentLabel, segmentsFor, serviceCategories, type Segment } from "@/lib/provider";
+import { amenitiesFor, cleanPrice, draftProblem, isSegment, priceLabel, segmentLabel, segmentsFor, serviceCategories, type Segment } from "@/lib/provider";
 import { CAMPUSES, campusName } from "@/lib/rental-signals";
 import { useMode } from "@/lib/role";
 import { radius, space, useThemeColors } from "@/lib/theme";
@@ -79,6 +79,11 @@ export default function ListingFormScreen() {
           setMissing(true);
           return;
         }
+        // A kind of listing this version doesn't know can't be edited here without changing it.
+        if (!isSegment(l.segment)) {
+          setMissing(true);
+          return;
+        }
         setSegment(l.segment);
         setTitle(l.title);
         setDescription(l.description);
@@ -103,7 +108,7 @@ export default function ListingFormScreen() {
 
   const counties = useMemo(() => kenyaLocations.map((c) => ({ value: c.name, label: c.name })), []);
   const subcounties = useMemo(
-    () => (kenyaLocations.find((c) => c.name === county)?.subCounties ?? []).map((s) => ({ value: s.name, label: s.name })),
+    () => (kenyaLocations.find((c) => c.name === county)?.subcounties ?? []).map((s) => ({ value: s.name, label: s.name })),
     [county],
   );
 
@@ -130,7 +135,7 @@ export default function ListingFormScreen() {
   if (missing) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.background }}>
-        <EmptyState title="This listing could not be opened" description="It may have been removed." action={{ label: "Back", onPress: () => router.back() }} />
+        <EmptyState title="This listing could not be opened" description="It may have been removed, or it needs the latest version of the app." action={{ label: "Back", onPress: () => router.back() }} />
       </View>
     );
   }

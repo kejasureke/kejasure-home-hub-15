@@ -8,6 +8,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AppLockGate } from "../components/AppLockGate";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
@@ -121,11 +122,19 @@ export default function RootLayout() {
                       <Stack.Screen name="map" options={{ headerShown: true, title: "Map" }} />
                       <Stack.Screen name="compare-select" options={{ presentation: "modal", headerShown: true, title: "Compare Properties" }} />
                       <Stack.Screen name="compare" options={{ headerShown: true, title: "Compare (2)" }} />
+                      <Stack.Screen name="notifications" options={{ headerShown: true, title: "Notifications" }} />
+                      <Stack.Screen name="provider" options={{ headerShown: true, title: "Dashboard" }} />
+                      <Stack.Screen name="listing-form" options={{ presentation: "modal", headerShown: true, title: "New listing" }} />
+                      <Stack.Screen name="report-listing" options={{ presentation: "modal", headerShown: true, title: "Report listing" }} />
+                      <Stack.Screen name="review/[id]" options={{ presentation: "modal", headerShown: true, title: "Write a review" }} />
+                      <Stack.Screen name="blocked" options={{ headerShown: true, title: "Blocked users" }} />
+                      <Stack.Screen name="listing-alerts" options={{ headerShown: true, title: "New Listing Alerts" }} />
                       <Stack.Screen name="service-request/[id]" options={{ presentation: "modal", headerShown: true, title: "Request service" }} />
                     </Stack>
                   </ExpandHost>
                 </LovableApiGate>
                 <ToastHost />
+                <AppLockGate />
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

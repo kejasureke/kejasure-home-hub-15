@@ -690,12 +690,16 @@
           },
           "deleteAccount": {
             "type": "string"
+          },
+          "site": {
+            "type": "string"
           }
         },
         "required": [
           "privacy",
           "terms",
-          "deleteAccount"
+          "deleteAccount",
+          "site"
         ],
         "additionalProperties": false
       }
@@ -2597,7 +2601,7 @@
     "src/routes/api/public/conversations.$id.ts": "sha256:4052def8c688932d2797ce664965fd218c203b51e72fb75d8d1f8fef71bff7b9",
     "src/routes/api/public/conversations.ts": "sha256:5ee8e825ca01bacce184545c7b1190d33a1736809329b029f5428156f6782863",
     "src/routes/api/public/homes.ts": "sha256:83dd1f6c0141947181c42351ee13b84e5d70fd759945a9e1cf63cf0c81e0a2d5",
-    "src/routes/api/public/links.ts": "sha256:19508b624dd436e92ea5efa6458aec21e2e22b16197aceb129565ac9fcfe6b54",
+    "src/routes/api/public/links.ts": "sha256:681bef4d75ac9523d32256e853906c891010b48fd0040f166fc1bec08a7eb84b",
     "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
     "src/routes/api/public/me.ts": "sha256:6c3720c10984850a9227fb3fa305b6e6b7337283c4bc482e195a1cfbbbc5c933",

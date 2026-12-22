@@ -1,19 +1,24 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { SymbolView } from "expo-symbols";
-import { ScrollView, useWindowDimensions, View } from "react-native";
+import { ScrollView, Share, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PricePlate, SaveButton } from "@/components/listing/ListingCard";
-import { EmptyState } from "@/components/native";
+import { Rail, RailHome } from "@/components/home/Rails";
+import { EmptyState, MenuButton } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
+import { useToast } from "@/components/ui/Toast";
+import { reasonFor, useSession } from "@/lib/account";
+import { blockListingOwner, getAppLinks, listListingReviews, type ListListingReviewsOutput } from "@/lib/api.gen";
+import { relTime } from "@/lib/notices";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { readable } from "@/lib/layout";
 import { addRecentHome } from "@/lib/home-state";
 import { homeRequestCopy, unlockLine } from "@/lib/bookings";
-import { formatKes, photoSource, placeLabel, useListing } from "@/lib/listings";
+import { formatKes, isLiveId, photoSource, placeLabel, refreshLiveHomes, useListing, useListings } from "@/lib/listings";
 import { useSavedIds } from "@/lib/saved";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
@@ -45,6 +50,35 @@ export default function ListingScreen() {
   const saved = useSavedIds();
   const router = useRouter();
   const listing = useListing(id);
+  const listings = useListings();
+  const toast = useToast();
+  const { session } = useSession();
+  const signedIn = session !== null;
+  const live = isLiveId(id);
+  const [reviews, setReviews] = useState<ListListingReviewsOutput | null>(null);
+
+  // Reviews belong to published homes and are read by signed-in people only.
+  useFocusEffect(
+    useCallback(() => {
+      if (!live || !signedIn) {
+        setReviews(null);
+        return;
+      }
+      listListingReviews({ listingId: id })
+        .then(setReviews)
+        .catch(() => setReviews(null));
+    }, [id, live, signedIn]),
+  );
+
+  const similar = useMemo(
+    () =>
+      listing
+        ? listings
+            .filter((l) => l.id !== listing.id && l.type === listing.type && l.available && (l.county === listing.county || l.estate === listing.estate))
+            .slice(0, 6)
+        : [],
+    [listing, listings],
+  );
 
   // Opening a home puts it on the Home screen's Recently Viewed rail.
   useEffect(() => {
@@ -72,6 +106,35 @@ export default function ListingScreen() {
   if (listing.petFriendly !== undefined) facts.push({ label: "Pets", value: listing.petFriendly ? "Allowed" : "Not allowed" });
 
   const copy = homeRequestCopy(listing);
+
+  const share = () => {
+    const text = `Check out this property on KejaSure: ${listing.title} - ${formatKes(listing.price)} in ${placeLabel(listing)}`;
+    getAppLinks()
+      .then((links) => Share.share({ message: `${text}\n${links.site}/listing/${listing.id}` }))
+      .catch(() => Share.share({ message: text }).catch(() => toast.show({ message: "Sharing isn't available here." })));
+  };
+  const report = () => {
+    if (!live) toast.show({ message: "Sample listings cannot be reported" });
+    else if (!signedIn) router.push("/sign-in");
+    else router.push({ pathname: "/report-listing", params: { id: listing.id, title: listing.title } });
+  };
+  const block = () => {
+    if (!live) {
+      toast.show({ message: "This sample listing can't be blocked." });
+      return;
+    }
+    if (!signedIn) {
+      router.push("/sign-in");
+      return;
+    }
+    blockListingOwner({ listingId: listing.id })
+      .then(() => {
+        toast.show({ message: "Blocked. Their listings are now hidden from you." });
+        void refreshLiveHomes();
+        router.back();
+      })
+      .catch((error: unknown) => toast.show({ message: reasonFor(error, "Couldn't block. Try again.") }));
+  };
 
   return (
     <View className="flex-1 bg-background">
@@ -105,6 +168,19 @@ export default function ListingScreen() {
           {listing.title}
         </Text>
         <Text className="pt-stack text-[17px] text-muted-foreground">{placeLabel(listing)}</Text>
+        <View className="flex-row items-center gap-inset pt-stack">
+          <Button variant="tinted" accessibilityLabel="Share listing" onPress={share}>
+            Share
+          </Button>
+          <MenuButton
+            label="More"
+            systemImage="ellipsis.circle"
+            actions={[
+              { label: "Report listing", onPress: report },
+              { label: "Block this lister", destructive: true, onPress: block },
+            ]}
+          />
+        </View>
         {listing.verified ? (
           <View className="flex-row items-center gap-inline pt-item">
             <SymbolView name={{ ios: "checkmark.seal.fill", android: "verified", web: "verified" }} tintColor={colors.primary} size={18} />
@@ -163,10 +239,48 @@ export default function ListingScreen() {
           </Section>
         ) : null}
 
+        {live && signedIn && reviews ? (
+          <Section title={reviews.average === null ? "Reviews" : `Reviews · ${reviews.average} of 5`}>
+            {reviews.reviews.length === 0 ? (
+              <Text className="text-[15px] text-muted-foreground">No reviews yet.</Text>
+            ) : (
+              <View className="gap-item">
+                {reviews.reviews.map((review) => (
+                  <View key={review.id} className="gap-inline">
+                    <Text className="text-[15px] font-semibold" style={{ color: colors.gold }} accessibilityLabel={`${review.rating} of 5 stars`}>
+                      {"★".repeat(review.rating)}
+                      {"☆".repeat(5 - review.rating)}
+                    </Text>
+                    {review.body ? <Text className="text-[17px]">{review.body}</Text> : null}
+                    <Text className="text-[13px] text-muted-foreground">
+                      {review.mine ? "You · " : ""}
+                      {relTime(review.createdAt)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )}
+            {reviews.canReview ? (
+              <Button variant="tinted" onPress={() => router.push({ pathname: "/review/[id]", params: { id: listing.id, title: listing.title } })}>
+                Write a review
+              </Button>
+            ) : null}
+          </Section>
+        ) : null}
+
         <Text className="pt-group text-[15px] leading-5 text-muted-foreground">
           KejaSure does not collect rent or deposits. Never pay before you have viewed the home.
         </Text>
       </View>
+      {similar.length > 0 ? (
+        <View className="pt-group">
+          <Rail title="Similar listings">
+            {similar.map((home) => (
+              <RailHome key={home.id} home={home} />
+            ))}
+          </Rail>
+        </View>
+      ) : null}
     </ScrollView>
       <View
         className="gap-inline bg-background px-margin pt-item"

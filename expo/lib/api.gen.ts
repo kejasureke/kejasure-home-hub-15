@@ -202,6 +202,7 @@ export interface GetAppLinksOutput {
   privacy: string;
   terms: string;
   deleteAccount: string;
+  site: string;
 }
 export function getAppLinks(): Promise<GetAppLinksOutput> {
   return api.get<GetAppLinksOutput>(`/api/public/links`);

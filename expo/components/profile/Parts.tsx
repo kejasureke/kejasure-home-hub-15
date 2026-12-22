@@ -20,7 +20,10 @@ const modeGlyphs: Record<Mode, Glyph> = {
 };
 
 const menuGlyphs: Record<MenuKey, Glyph> = {
+  dashboard: { sf: "chart.bar", android: "bar_chart" },
   bookings: { sf: "calendar", android: "calendar_today" },
+  notifications: { sf: "bell", android: "notifications" },
+  alerts: { sf: "bell.badge", android: "notification_add" },
   neighborhood: { sf: "mappin.and.ellipse", android: "location_on" },
   searches: { sf: "magnifyingglass", android: "search" },
   settings: { sf: "gearshape", android: "settings" },
