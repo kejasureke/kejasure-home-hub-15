@@ -43,7 +43,13 @@ export const Route = createFileRoute("/api/public/homes")({
         name: "listLiveHomes",
         public: true,
         output: z.object({ homes: z.array(Home) }),
-        handler: async ({ supabase }) => {
+        handler: async ({ supabase, userId }) => {
+          // Someone signed in never sees the homes of people they blocked.
+          const blocked = new Set<string>();
+          if (userId) {
+            const { data: blocks } = await supabase.from("user_blocks").select("blocked_id").eq("blocker_id", userId);
+            for (const row of blocks ?? []) blocked.add(row.blocked_id);
+          }
           const { data, error } = await supabase
             .from("listings")
             .select("*, listing_images(url, sort_order)")
@@ -54,7 +60,7 @@ export const Route = createFileRoute("/api/public/homes")({
             .limit(100);
           if (error) throw error;
           const now = Date.now();
-          const rows = data.filter((l) => l.status === "active" || (!!l.taken_at && now - new Date(l.taken_at).getTime() < TAKEN_VISIBLE_MS));
+          const rows = data.filter((l) => !blocked.has(l.owner_id)).filter((l) => l.status === "active" || (!!l.taken_at && now - new Date(l.taken_at).getTime() < TAKEN_VISIBLE_MS));
           const paths = rows.flatMap((l) => (l.listing_images ?? []).map((image) => image.url)).filter((path) => !/^https?:\/\//.test(path));
           const signed = new Map<string, string>();
           if (paths.length > 0) {

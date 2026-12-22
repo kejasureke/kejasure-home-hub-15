@@ -21,6 +21,8 @@ import { Route as ApiOtpSendRouteImport } from './routes/api/otp-send'
 import { Route as ApiOtpVerifyRouteImport } from './routes/api/otp-verify'
 import { Route as ApiSmileidSubmitRouteImport } from './routes/api/smileid-submit'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
+import { Route as ApiPublicAlertsRouteImport } from './routes/api/public/alerts'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
 import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicHomesRouteImport } from './routes/api/public/homes'
@@ -28,13 +30,24 @@ import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
 import { Route as ApiPublicLoginRouteImport } from './routes/api/public/login'
 import { Route as ApiPublicLoginCodeRouteImport } from './routes/api/public/login-code'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMyListingsRouteImport } from './routes/api/public/my-listings'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
+import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicRequestsRouteImport } from './routes/api/public/requests'
+import { Route as ApiPublicReviewsRouteImport } from './routes/api/public/reviews'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAlertsIdRouteImport } from './routes/api/public/alerts.$id'
+import { Route as ApiPublicBlocksIdRouteImport } from './routes/api/public/blocks.$id'
 import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
+import { Route as ApiPublicMyListingsIdRouteImport } from './routes/api/public/my-listings.$id'
+import { Route as ApiPublicNotificationsIdRouteImport } from './routes/api/public/notifications.$id'
+import { Route as ApiPublicRequestsIdRouteImport } from './routes/api/public/requests.$id'
 import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
 import { Route as ApiPublicConversationsIdPhoneRouteImport } from './routes/api/public/conversations.$id.phone'
 import { Route as ApiPublicConversationsIdReadRouteImport } from './routes/api/public/conversations.$id.read'
 import { Route as ApiPublicMessagesIdReportRouteImport } from './routes/api/public/messages.$id.report'
+import { Route as ApiPublicMyListingsIdPhotosRouteImport } from './routes/api/public/my-listings.$id.photos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +109,16 @@ const ListingIdRoute = ListingIdRouteImport.update({
   path: '/listing/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAlertsRoute = ApiPublicAlertsRouteImport.update({
+  id: '/api/public/alerts',
+  path: '/api/public/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBookingsRoute = ApiPublicBookingsRouteImport.update({
   id: '/api/public/bookings',
   path: '/api/public/bookings',
@@ -131,10 +154,45 @@ const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   path: '/api/public/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMyListingsRoute = ApiPublicMyListingsRouteImport.update({
+  id: '/api/public/my-listings',
+  path: '/api/public/my-listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
+  id: '/api/public/reports',
+  path: '/api/public/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRequestsRoute = ApiPublicRequestsRouteImport.update({
+  id: '/api/public/requests',
+  path: '/api/public/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReviewsRoute = ApiPublicReviewsRouteImport.update({
+  id: '/api/public/reviews',
+  path: '/api/public/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAlertsIdRoute = ApiPublicAlertsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicAlertsRoute,
+} as any)
+const ApiPublicBlocksIdRoute = ApiPublicBlocksIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicBlocksRoute,
 } as any)
 const ApiPublicBookingsIdRoute = ApiPublicBookingsIdRouteImport.update({
   id: '/$id',
@@ -147,6 +205,22 @@ const ApiPublicConversationsIdRoute =
     path: '/$id',
     getParentRoute: () => ApiPublicConversationsRoute,
   } as any)
+const ApiPublicMyListingsIdRoute = ApiPublicMyListingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicMyListingsRoute,
+} as any)
+const ApiPublicNotificationsIdRoute =
+  ApiPublicNotificationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicNotificationsRoute,
+  } as any)
+const ApiPublicRequestsIdRoute = ApiPublicRequestsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicRequestsRoute,
+} as any)
 const ApiPublicConversationsIdMessagesRoute =
   ApiPublicConversationsIdMessagesRouteImport.update({
     id: '/messages',
@@ -171,6 +245,12 @@ const ApiPublicMessagesIdReportRoute =
     path: '/api/public/messages/$id/report',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicMyListingsIdPhotosRoute =
+  ApiPublicMyListingsIdPhotosRouteImport.update({
+    id: '/photos',
+    path: '/photos',
+    getParentRoute: () => ApiPublicMyListingsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -185,6 +265,8 @@ export interface FileRoutesByFullPath {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/alerts': typeof ApiPublicAlertsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/homes': typeof ApiPublicHomesRoute
@@ -192,13 +274,24 @@ export interface FileRoutesByFullPath {
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/alerts/$id': typeof ApiPublicAlertsIdRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
+  '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
+  '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
+  '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/my-listings/$id/photos': typeof ApiPublicMyListingsIdPhotosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -213,6 +306,8 @@ export interface FileRoutesByTo {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/alerts': typeof ApiPublicAlertsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/homes': typeof ApiPublicHomesRoute
@@ -220,13 +315,24 @@ export interface FileRoutesByTo {
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/alerts/$id': typeof ApiPublicAlertsIdRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
+  '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
+  '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
+  '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/my-listings/$id/photos': typeof ApiPublicMyListingsIdPhotosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -242,6 +348,8 @@ export interface FileRoutesById {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/alerts': typeof ApiPublicAlertsRouteWithChildren
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
   '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/homes': typeof ApiPublicHomesRoute
@@ -249,13 +357,24 @@ export interface FileRoutesById {
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
+  '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/alerts/$id': typeof ApiPublicAlertsIdRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
+  '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
+  '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
+  '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/my-listings/$id/photos': typeof ApiPublicMyListingsIdPhotosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -272,6 +391,8 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/alerts'
+    | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/homes'
@@ -279,13 +400,24 @@ export interface FileRouteTypes {
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
+    | '/api/public/my-listings'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/requests'
+    | '/api/public/reviews'
     | '/api/public/version'
+    | '/api/public/alerts/$id'
+    | '/api/public/blocks/$id'
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
+    | '/api/public/my-listings/$id'
+    | '/api/public/notifications/$id'
+    | '/api/public/requests/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/my-listings/$id/photos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -300,6 +432,8 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/alerts'
+    | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/homes'
@@ -307,13 +441,24 @@ export interface FileRouteTypes {
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
+    | '/api/public/my-listings'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/requests'
+    | '/api/public/reviews'
     | '/api/public/version'
+    | '/api/public/alerts/$id'
+    | '/api/public/blocks/$id'
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
+    | '/api/public/my-listings/$id'
+    | '/api/public/notifications/$id'
+    | '/api/public/requests/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/my-listings/$id/photos'
   id:
     | '__root__'
     | '/'
@@ -328,6 +473,8 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/alerts'
+    | '/api/public/blocks'
     | '/api/public/bookings'
     | '/api/public/conversations'
     | '/api/public/homes'
@@ -335,13 +482,24 @@ export interface FileRouteTypes {
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
+    | '/api/public/my-listings'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/requests'
+    | '/api/public/reviews'
     | '/api/public/version'
+    | '/api/public/alerts/$id'
+    | '/api/public/blocks/$id'
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
+    | '/api/public/my-listings/$id'
+    | '/api/public/notifications/$id'
+    | '/api/public/requests/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/my-listings/$id/photos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -357,6 +515,8 @@ export interface RootRouteChildren {
   ApiOtpVerifyRoute: typeof ApiOtpVerifyRoute
   ApiSmileidSubmitRoute: typeof ApiSmileidSubmitRoute
   ListingIdRoute: typeof ListingIdRoute
+  ApiPublicAlertsRoute: typeof ApiPublicAlertsRouteWithChildren
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
   ApiPublicBookingsRoute: typeof ApiPublicBookingsRouteWithChildren
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicHomesRoute: typeof ApiPublicHomesRoute
@@ -364,6 +524,11 @@ export interface RootRouteChildren {
   ApiPublicLoginRoute: typeof ApiPublicLoginRoute
   ApiPublicLoginCodeRoute: typeof ApiPublicLoginCodeRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMyListingsRoute: typeof ApiPublicMyListingsRouteWithChildren
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRouteWithChildren
+  ApiPublicReportsRoute: typeof ApiPublicReportsRoute
+  ApiPublicRequestsRoute: typeof ApiPublicRequestsRouteWithChildren
+  ApiPublicReviewsRoute: typeof ApiPublicReviewsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicMessagesIdReportRoute: typeof ApiPublicMessagesIdReportRoute
 }
@@ -454,6 +619,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/alerts': {
+      id: '/api/public/alerts'
+      path: '/api/public/alerts'
+      fullPath: '/api/public/alerts'
+      preLoaderRoute: typeof ApiPublicAlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/bookings': {
       id: '/api/public/bookings'
       path: '/api/public/bookings'
@@ -503,12 +682,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/my-listings': {
+      id: '/api/public/my-listings'
+      path: '/api/public/my-listings'
+      fullPath: '/api/public/my-listings'
+      preLoaderRoute: typeof ApiPublicMyListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reports': {
+      id: '/api/public/reports'
+      path: '/api/public/reports'
+      fullPath: '/api/public/reports'
+      preLoaderRoute: typeof ApiPublicReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/requests': {
+      id: '/api/public/requests'
+      path: '/api/public/requests'
+      fullPath: '/api/public/requests'
+      preLoaderRoute: typeof ApiPublicRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reviews': {
+      id: '/api/public/reviews'
+      path: '/api/public/reviews'
+      fullPath: '/api/public/reviews'
+      preLoaderRoute: typeof ApiPublicReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/alerts/$id': {
+      id: '/api/public/alerts/$id'
+      path: '/$id'
+      fullPath: '/api/public/alerts/$id'
+      preLoaderRoute: typeof ApiPublicAlertsIdRouteImport
+      parentRoute: typeof ApiPublicAlertsRoute
+    }
+    '/api/public/blocks/$id': {
+      id: '/api/public/blocks/$id'
+      path: '/$id'
+      fullPath: '/api/public/blocks/$id'
+      preLoaderRoute: typeof ApiPublicBlocksIdRouteImport
+      parentRoute: typeof ApiPublicBlocksRoute
     }
     '/api/public/bookings/$id': {
       id: '/api/public/bookings/$id'
@@ -523,6 +751,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/conversations/$id'
       preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
       parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/my-listings/$id': {
+      id: '/api/public/my-listings/$id'
+      path: '/$id'
+      fullPath: '/api/public/my-listings/$id'
+      preLoaderRoute: typeof ApiPublicMyListingsIdRouteImport
+      parentRoute: typeof ApiPublicMyListingsRoute
+    }
+    '/api/public/notifications/$id': {
+      id: '/api/public/notifications/$id'
+      path: '/$id'
+      fullPath: '/api/public/notifications/$id'
+      preLoaderRoute: typeof ApiPublicNotificationsIdRouteImport
+      parentRoute: typeof ApiPublicNotificationsRoute
+    }
+    '/api/public/requests/$id': {
+      id: '/api/public/requests/$id'
+      path: '/$id'
+      fullPath: '/api/public/requests/$id'
+      preLoaderRoute: typeof ApiPublicRequestsIdRouteImport
+      parentRoute: typeof ApiPublicRequestsRoute
     }
     '/api/public/conversations/$id/messages': {
       id: '/api/public/conversations/$id/messages'
@@ -552,8 +801,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMessagesIdReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/my-listings/$id/photos': {
+      id: '/api/public/my-listings/$id/photos'
+      path: '/photos'
+      fullPath: '/api/public/my-listings/$id/photos'
+      preLoaderRoute: typeof ApiPublicMyListingsIdPhotosRouteImport
+      parentRoute: typeof ApiPublicMyListingsIdRoute
+    }
   }
 }
+
+interface ApiPublicAlertsRouteChildren {
+  ApiPublicAlertsIdRoute: typeof ApiPublicAlertsIdRoute
+}
+
+const ApiPublicAlertsRouteChildren: ApiPublicAlertsRouteChildren = {
+  ApiPublicAlertsIdRoute: ApiPublicAlertsIdRoute,
+}
+
+const ApiPublicAlertsRouteWithChildren = ApiPublicAlertsRoute._addFileChildren(
+  ApiPublicAlertsRouteChildren,
+)
+
+interface ApiPublicBlocksRouteChildren {
+  ApiPublicBlocksIdRoute: typeof ApiPublicBlocksIdRoute
+}
+
+const ApiPublicBlocksRouteChildren: ApiPublicBlocksRouteChildren = {
+  ApiPublicBlocksIdRoute: ApiPublicBlocksIdRoute,
+}
+
+const ApiPublicBlocksRouteWithChildren = ApiPublicBlocksRoute._addFileChildren(
+  ApiPublicBlocksRouteChildren,
+)
 
 interface ApiPublicBookingsRouteChildren {
   ApiPublicBookingsIdRoute: typeof ApiPublicBookingsIdRoute
@@ -599,6 +879,55 @@ const ApiPublicConversationsRouteWithChildren =
     ApiPublicConversationsRouteChildren,
   )
 
+interface ApiPublicMyListingsIdRouteChildren {
+  ApiPublicMyListingsIdPhotosRoute: typeof ApiPublicMyListingsIdPhotosRoute
+}
+
+const ApiPublicMyListingsIdRouteChildren: ApiPublicMyListingsIdRouteChildren = {
+  ApiPublicMyListingsIdPhotosRoute: ApiPublicMyListingsIdPhotosRoute,
+}
+
+const ApiPublicMyListingsIdRouteWithChildren =
+  ApiPublicMyListingsIdRoute._addFileChildren(
+    ApiPublicMyListingsIdRouteChildren,
+  )
+
+interface ApiPublicMyListingsRouteChildren {
+  ApiPublicMyListingsIdRoute: typeof ApiPublicMyListingsIdRouteWithChildren
+}
+
+const ApiPublicMyListingsRouteChildren: ApiPublicMyListingsRouteChildren = {
+  ApiPublicMyListingsIdRoute: ApiPublicMyListingsIdRouteWithChildren,
+}
+
+const ApiPublicMyListingsRouteWithChildren =
+  ApiPublicMyListingsRoute._addFileChildren(ApiPublicMyListingsRouteChildren)
+
+interface ApiPublicNotificationsRouteChildren {
+  ApiPublicNotificationsIdRoute: typeof ApiPublicNotificationsIdRoute
+}
+
+const ApiPublicNotificationsRouteChildren: ApiPublicNotificationsRouteChildren =
+  {
+    ApiPublicNotificationsIdRoute: ApiPublicNotificationsIdRoute,
+  }
+
+const ApiPublicNotificationsRouteWithChildren =
+  ApiPublicNotificationsRoute._addFileChildren(
+    ApiPublicNotificationsRouteChildren,
+  )
+
+interface ApiPublicRequestsRouteChildren {
+  ApiPublicRequestsIdRoute: typeof ApiPublicRequestsIdRoute
+}
+
+const ApiPublicRequestsRouteChildren: ApiPublicRequestsRouteChildren = {
+  ApiPublicRequestsIdRoute: ApiPublicRequestsIdRoute,
+}
+
+const ApiPublicRequestsRouteWithChildren =
+  ApiPublicRequestsRoute._addFileChildren(ApiPublicRequestsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DeleteAccountRoute: DeleteAccountRoute,
@@ -612,6 +941,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOtpVerifyRoute: ApiOtpVerifyRoute,
   ApiSmileidSubmitRoute: ApiSmileidSubmitRoute,
   ListingIdRoute: ListingIdRoute,
+  ApiPublicAlertsRoute: ApiPublicAlertsRouteWithChildren,
+  ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
   ApiPublicBookingsRoute: ApiPublicBookingsRouteWithChildren,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicHomesRoute: ApiPublicHomesRoute,
@@ -619,6 +950,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLoginRoute: ApiPublicLoginRoute,
   ApiPublicLoginCodeRoute: ApiPublicLoginCodeRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMyListingsRoute: ApiPublicMyListingsRouteWithChildren,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRouteWithChildren,
+  ApiPublicReportsRoute: ApiPublicReportsRoute,
+  ApiPublicRequestsRoute: ApiPublicRequestsRouteWithChildren,
+  ApiPublicReviewsRoute: ApiPublicReviewsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicMessagesIdReportRoute: ApiPublicMessagesIdReportRoute,
 }

@@ -30,7 +30,21 @@
       "expo-image",
       "expo-font",
       "expo-secure-store",
-      "expo-maps"
+      "expo-maps",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "KejaSure uses Face ID to unlock the app when you turn on app lock."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "KejaSure needs your photos so you can add pictures to your listing.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.kejasureapp.w9w642"
