@@ -103,6 +103,7 @@ export default function RootLayout() {
                       />
                       <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
                       <Stack.Screen name="filters" options={{ presentation: "modal", headerShown: true, title: "Refine" }} />
+                      <Stack.Screen name="explore-filters" options={{ presentation: "modal", headerShown: true, title: "Quick filters" }} />
                       <Stack.Screen name="location" options={{ presentation: "modal", headerShown: true, title: "Location" }} />
                       <Stack.Screen name="campus" options={{ presentation: "modal", headerShown: true, title: "Campus" }} />
                       <Stack.Screen name="ai-match" options={{ headerShown: true, title: "KejaSure AI Match" }} />
