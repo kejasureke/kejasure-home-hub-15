@@ -7,7 +7,7 @@ export function useTabBarClearance(): number {
   return 0;
 }
 
-/** The floating tab bar is Quick view only; the phones use `NativeTabs`. */
+/** iPhone keeps its native glass tab bar; Android and Quick view draw the floating capsule (see the platform files). */
 export function FloatingTabBar(
   _props: BottomTabBarProps & { action?: TabAction },
 ) {
