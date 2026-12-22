@@ -155,7 +155,10 @@ export default function ListingFormScreen() {
 
   const addPhotos = () => {
     pickPhotos(MAX_PHOTOS - photoCount)
-      .then((photos) => setAdded((list) => [...list, ...photos].slice(0, MAX_PHOTOS - existing.length)))
+      .then(({ photos, skipped }) => {
+        setAdded((list) => [...list, ...photos].slice(0, MAX_PHOTOS - existing.length));
+        if (skipped > 0) toast.show({ message: `${skipped} ${skipped === 1 ? "photo was" : "photos were"} too large to add` });
+      })
       .catch(() => toast.show({ message: "Your photos could not be opened." }));
   };
 

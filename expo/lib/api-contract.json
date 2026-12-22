@@ -20,7 +20,7 @@
           "base64": {
             "type": "string",
             "minLength": 100,
-            "maxLength": 6000000
+            "maxLength": 900000
           },
           "contentType": {
             "type": "string",
@@ -2606,7 +2606,7 @@
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
     "src/routes/api/public/me.ts": "sha256:6c3720c10984850a9227fb3fa305b6e6b7337283c4bc482e195a1cfbbbc5c933",
     "src/routes/api/public/messages.$id.report.ts": "sha256:e17e2f69681a82801f20a741fe0d4c9902bd0e9e72a7dfd13d35d5b49a470e27",
-    "src/routes/api/public/my-listings.$id.photos.ts": "sha256:0a1b571c0419679d2d16aadc5bf421d3e99b81e379f200565081c4da02aeeb5a",
+    "src/routes/api/public/my-listings.$id.photos.ts": "sha256:ba6d18091f7a0046ea4469823a4c15aedf5233470507d49c7d472e8fcf450ae0",
     "src/routes/api/public/my-listings.$id.ts": "sha256:d6d51e5aa316725707cdc6c6cd9c5a7295b220ba7c814fa98e3ca854ec0dd3f0",
     "src/routes/api/public/my-listings.ts": "sha256:35d8e915f502c14d55ef9828e2c9123e64bad8b298bd619d59c154b9211a1e30",
     "src/routes/api/public/notifications.$id.ts": "sha256:715ddd561f62cf10e464aee6504b0a06978466bd138bdd256e0937d59d4bfacc",

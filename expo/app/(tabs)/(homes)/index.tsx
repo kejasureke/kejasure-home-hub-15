@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { useSession } from "@/lib/account";
+import { refreshUnread } from "@/lib/unread";
 import { getMyProfile } from "@/lib/api.gen";
 import { businessCategories, feedListings, feedServices, OTHER_SERVICES, otherSubServices, serviceCategories, type ServiceSort } from "@/lib/home-feed";
 import { defaultFilters, relativeTime, segments, setHome, useHome } from "@/lib/home-state";
@@ -58,6 +59,7 @@ export default function HomeScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      refreshUnread(signedIn);
       if (!signedIn) {
         setFirstName(null);
         return;

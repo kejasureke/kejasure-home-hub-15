@@ -4,8 +4,8 @@ import { z } from "zod/v4";
 import { apiDelete, apiError, apiHandlers, apiPost } from "@/lib/api-route";
 
 const MAX_PHOTOS = 12;
-// About 4.5 MB of picture once decoded.
-const MAX_BASE64 = 6_000_000;
+// The phone shrinks each photo to fit: a request body is limited to 1 MB.
+const MAX_BASE64 = 900_000;
 const types: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 export const Route = createFileRoute("/api/public/my-listings/$id/photos")({

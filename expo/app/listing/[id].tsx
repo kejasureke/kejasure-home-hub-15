@@ -168,7 +168,8 @@ export default function ListingScreen() {
           {listing.title}
         </Text>
         <Text className="pt-stack text-[17px] text-muted-foreground">{placeLabel(listing)}</Text>
-        <View className="flex-row items-center gap-inset pt-stack">
+        {/* Above the text below it, so the open menu is not covered. */}
+        <View className="flex-row items-center gap-inset pt-stack" style={{ zIndex: 10 }}>
           <Button variant="tinted" accessibilityLabel="Share listing" onPress={share}>
             Share
           </Button>
