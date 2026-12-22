@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "KejaSure: Houses to Rent",
+        "subtitle": "Verified homes, area insights",
+        "description": "Pata Keja, Be Sure.\n\nKejaSure helps you find a place to live and book it with confidence. Browse homes verified by KejaSure, see what each one offers, and send a viewing or stay request in a few taps.\n\nNot sure where to start? Describe your dream home in plain language and let the AI match you with listings. Work out a realistic budget from your monthly take-home pay.\n\nKnow the neighbourhood before you move. Area reports show average rent, quality scores, internet providers, transport, nearby schools, hospitals and green spaces.\n\nCompare two homes side by side, save favourites with a heart, and get price drop alerts on the homes you saved. Set listing alerts and be notified the moment a match goes live.\n\nStay safer. Chat unlocks only after your booking request is accepted, and phone numbers are shared only after an accepted booking. You can report listings or messages, block users, and raise a dispute if something goes wrong.\n\nLandlords, hosts and service pros can list properties with real photos, manage requests and set their availability from a provider dashboard.\n\nPlan your move with typical cost ranges, keep notes from your viewings, and track every booking in one place.\n\nDownload KejaSure and find your next home.",
+        "keywords": [
+          "apartment",
+          "landlord",
+          "tenant",
+          "bedsitter",
+          "property",
+          "listings",
+          "booking",
+          "Kenya",
+          "Nairobi",
+          "compare",
+          "budget"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "KejaSure: Houses to Rent",
+        "shortDescription": "Find verified homes, check the area, compare options and book viewings safely.",
+        "fullDescription": "Pata Keja, Be Sure. KejaSure is a house hunting app that helps you find a place to rent and book it with confidence.\n\nFind homes your way\nBrowse listings by location, price range in KES, bedrooms, space type and size. Switch to the map view, sort the results, and save your searches so you can return to them quickly. If you would rather talk than filter, describe your dream home in plain language and the built-in AI matching will analyse listings, locations and amenities for you. Not sure what you can afford? Enter your monthly take-home pay and fixed costs to work out a sensible budget.\n\nKnow the neighbourhood\nEach area report covers average rent, quality scores, internet providers, transport options, nearby schools, nearby hospitals and green spaces. It answers the question many renters ask: should I live here?\n\nCompare and track\nPick two properties and compare them side by side, with better and worse points highlighted along with amenities. Save favourites with a heart and get price drop alerts. Create listing alerts and you will be notified the moment a matching home goes live.\n\nBook and chat safely\nSend a viewing or stay request with your preferred date and time and see an estimated cost. Payment goes to the host directly, and the app never collects it. Chat opens once your request is accepted, and phone numbers unlock only after an accepted booking. Listings carry a verified badge where they have been checked. You can report a listing or message, block a user, and open a dispute tied to a booking. Reminders in the app also advise you never to send money before viewing a place in person.\n\nPlan your move\nUse typical move-in cost ranges, keep notes on what you checked at each viewing, and follow all your bookings from one screen. You can also request services from local providers, who show when they are busy or free.\n\nFor landlords, hosts and service pros\nAdd listings with photos of the real place, manage incoming requests from a dashboard and set your availability so clients see free providers first.\n\nSign in with your phone number, verify your profile and start your search with KejaSure today."
+      }
+    }
+  }
+}
