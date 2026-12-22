@@ -1,7 +1,6 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -9,6 +8,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -25,7 +25,8 @@ declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
 
-const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
+// KejaSure is dark by the owner's rule and never follows the system; app.json pins the phones, this pins Quick view.
+const userInterfaceStyle: "light" | "dark" | "automatic" = "dark";
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -85,14 +86,16 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <LovableApiGate>
+                  <ExpandHost>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                      }}
+                    />
+                  </ExpandHost>
+                </LovableApiGate>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

@@ -174,12 +174,14 @@ export function FloatingTabBar({
                       </View>
                     ) : null}
                   </View>
-                  <Text
-                    numberOfLines={1}
-                    style={{ fontSize: 11, fontWeight: "600", color: tint }}
-                  >
-                    {label}
-                  </Text>
+                  {options.tabBarShowLabel === false ? null : (
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: 11, fontWeight: "600", color: tint }}
+                    >
+                      {label}
+                    </Text>
+                  )}
                 </Pressable>
               );
             })}

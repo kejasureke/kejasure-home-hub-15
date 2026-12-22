@@ -1,7 +1,10 @@
 # Native mobile transition
 - [x] Clean up migrated-version rollback deployments and unused Deno helpers after verifying the published TanStack app; retain desktop linking, photo verification and external callbacks. Remove the obsolete SPA desktop exporter and superseded test-setup backup; preserve migration audit artifacts.
 - [x] Upgrade the web app to TanStack Start; 116 tests, strict types, page serve checks and phone/desktop runtime checks passed. External Cloud callers retain their addresses; authenticated SMS/identity/purchase tests on real devices remain required.
-- [ ] Add the native mobile app and replace/remove Despia dependencies — follows the completed upgrade on the next user message.
+- [x] Add the native phone app (expo/) in KejaSure's dark green look: Homes (search, Rentals/Short stays/Business), home page and Saved homes kept on the phone; Quick view browse/search/open/save/reopen checks pass. Not checked on an iPhone or Android phone.
+- [ ] Native phone app sign-in (phone number, SMS code, PIN) on the existing accounts, then live listings, viewing requests, chats, profile and provider tools through the phone-app operations; the listings table is empty, so the app shows the website's example homes.
+- [ ] Native store purchases for provider plans and boosts — needs the store products and RevenueCat setup from the owner.
+- [ ] Remove Despia packages and code from the website — only after the native app covers sign-in, requests, chats and purchases, because today's phone app still runs through Despia.
 - [ ] Replace the installed desktop screen export pipeline for the upgraded web app; the old SPA export script cannot package these pages.
 
 # v1 payment cleanup
