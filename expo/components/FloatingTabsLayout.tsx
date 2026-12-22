@@ -5,7 +5,7 @@ import { RoundBubble } from "@/components/chat/RoundBubble";
 import { FloatingTabBar } from "@/components/floating-tab-bar";
 import { accent, tabs } from "@/lib/tabs";
 
-// Quick view and Android share this floating capsule bar by the owner's choice; iPhone uses its native glass bar.
+// iPhone, Android and Quick view share this floating capsule bar by the owner's choice.
 export function FloatingTabsLayout() {
   return (
     <Tabs
@@ -20,7 +20,7 @@ export function FloatingTabsLayout() {
             title: tab.title,
             tabBarAccessibilityLabel: tab.title,
             tabBarIcon: ({ color, size, focused }) =>
-              tab.image ? <RoundBubble color={color} size={size} filled={focused} /> : <SymbolView name={{ android: tab.md, web: tab.web }} tintColor={color} size={size} />,
+              tab.image ? <RoundBubble color={color} size={size} filled={focused} /> : <SymbolView name={{ ios: focused ? tab.sf.selected : tab.sf.default, android: tab.md, web: tab.web }} tintColor={color} size={size} />,
           }}
         />
       ))}
