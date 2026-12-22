@@ -29,6 +29,14 @@ export interface Listing {
   sharedRoom?: boolean;
   stayRules?: string[];
   commercialType?: string;
+  sizeSqft?: string;
+  boostKind?: "silver" | "gold" | "hotdeal";
+  takenAt?: string;
+  campus?: string;
+  rating?: number;
+  reviewCount?: number;
+  /** Corporate and expat housing: listed under Corporate Stay, not Rentals or Short Stays. */
+  corporate?: boolean;
 }
 
 const photos: Record<string, ImageSourcePropType> = {
@@ -70,6 +78,12 @@ export function searchListings(kind: ListingKind, query: string): Listing[] {
   return listings.filter(
     (l) =>
       l.type === kind &&
+      !l.corporate &&
       (q === "" || [l.title, l.estate, l.subcounty, l.county].some((field) => field.toLowerCase().includes(q))),
   );
+}
+
+/** KES 65K — the short form the small rail cards use. */
+export function formatKesShort(amount: number): string {
+  return `KES ${(amount / 1000).toFixed(0)}K`;
 }

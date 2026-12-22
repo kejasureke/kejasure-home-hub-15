@@ -64,7 +64,7 @@ const budgets: Record<ListingKind, ExploreFilter[]> = {
 
 function areas(kind: ListingKind): ExploreFilter[] {
   const counts = new Map<string, number>();
-  for (const l of listings) if (l.type === kind && l.estate) counts.set(l.estate, (counts.get(l.estate) ?? 0) + 1);
+  for (const l of listings) if (l.type === kind && !l.corporate && l.estate) counts.set(l.estate, (counts.get(l.estate) ?? 0) + 1);
   return [...counts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 8)
@@ -77,7 +77,7 @@ export interface ExploreGroup {
 }
 
 export function exploreGroups(kind: ListingKind): ExploreGroup[] {
-  const ofKind = listings.filter((l) => l.type === kind);
+  const ofKind = listings.filter((l) => l.type === kind && !l.corporate);
   const counted = (filters: ExploreFilter[]) =>
     filters.map((f) => ({ ...f, count: ofKind.filter(f.test).length })).filter((f) => f.count > 0);
   return [
@@ -90,5 +90,5 @@ export function exploreGroups(kind: ListingKind): ExploreGroup[] {
 export function exploreResults(kind: ListingKind, filterId: string): { label: string; homes: Listing[] } {
   const filter = [...types[kind], ...budgets[kind], ...areas(kind)].find((f) => f.id === filterId);
   if (!filter) return { label: "Homes", homes: [] };
-  return { label: filter.label, homes: listings.filter((l) => l.type === kind && filter.test(l)) };
+  return { label: filter.label, homes: listings.filter((l) => l.type === kind && !l.corporate && filter.test(l)) };
 }

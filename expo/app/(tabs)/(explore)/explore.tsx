@@ -47,7 +47,7 @@ export default function ExploreScreen() {
               label={filter.label}
               value={String(filter.count)}
               last={index === group.filters.length - 1}
-              onPress={() => router.push({ pathname: "/results", params: { kind, filter: filter.id } })}
+              onPress={() => router.push({ pathname: "/explore-results", params: { kind, filter: filter.id } })}
             />
           ))}
         </View>

@@ -17,7 +17,7 @@ export default function Layout() {
         contentStyle: { backgroundColor: colors.background },
       }}
     >
-      <Stack.Screen name="index" options={{ title: "Find a home" }} />
+      <Stack.Screen name="index" options={{ title: "Home", headerShown: false }} />
     </Stack>
   );
 }

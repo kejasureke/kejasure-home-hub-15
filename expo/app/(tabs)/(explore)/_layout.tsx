@@ -5,8 +5,8 @@ import { TabStack } from "@/components/TabStack";
 export default function Layout() {
   return (
     <TabStack>
-      <Stack.Screen name="index" options={{ title: "Explore" }} />
-      <Stack.Screen name="results" options={{ headerLargeTitleEnabled: false }} />
+      <Stack.Screen name="explore" options={{ title: "Explore" }} />
+      <Stack.Screen name="explore-results" options={{ headerLargeTitleEnabled: false }} />
     </TabStack>
   );
 }

@@ -101,6 +101,12 @@ export default function RootLayout() {
                         options={{ presentation: "modal", headerShown: true, title: "Delete account" }}
                       />
                       <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
+                      <Stack.Screen name="filters" options={{ presentation: "modal", headerShown: true, title: "Refine" }} />
+                      <Stack.Screen name="location" options={{ presentation: "modal", headerShown: true, title: "Location" }} />
+                      <Stack.Screen name="campus" options={{ presentation: "modal", headerShown: true, title: "Campus" }} />
+                      <Stack.Screen name="ai-match" options={{ headerShown: true, title: "KejaSure AI Match" }} />
+                      <Stack.Screen name="area-intel/index" options={{ headerShown: true, title: "Neighborhood Intelligence" }} />
+                      <Stack.Screen name="area-intel/[estate]" options={{ headerShown: true, title: "Area" }} />
                     </Stack>
                   </ExpandHost>
                 </LovableApiGate>

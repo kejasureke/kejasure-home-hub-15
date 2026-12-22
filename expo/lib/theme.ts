@@ -11,6 +11,7 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Idea: every home is a signboard you can trust: photo, price plate, estate, verified.
+// `board` is the green signboard band behind the Home greeting, the same in both appearances.
 // `gold` marks featured homes only; `plate` is the white price plate on every photo.
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
@@ -32,6 +33,8 @@ export const palette = {
     gold: "#8a5a00",
     plate: "#ffffff",
     plateInk: "#0d1a13",
+    board: "#1a6b3c",
+    boardInk: "#ffffff",
   },
   dark: {
     background: "#0c1410",
@@ -51,6 +54,8 @@ export const palette = {
     gold: "#f5a623",
     plate: "#ffffff",
     plateInk: "#0d1a13",
+    board: "#1a6b3c",
+    boardInk: "#ffffff",
   },
 } as const;
 

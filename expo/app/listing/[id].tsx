@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import { SymbolView } from "expo-symbols";
 import { ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,6 +10,7 @@ import { EmptyState } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { readable } from "@/lib/layout";
+import { addRecentHome } from "@/lib/home-state";
 import { findListing, formatKes, photoSource, placeLabel } from "@/lib/listings";
 import { useSavedIds } from "@/lib/saved";
 import { hairline, space, useThemeColors } from "@/lib/theme";
@@ -40,6 +42,11 @@ export default function ListingScreen() {
   const { width } = useWindowDimensions();
   const saved = useSavedIds();
   const listing = findListing(id);
+
+  // Opening a home puts it on the Home screen's Recently Viewed rail.
+  useEffect(() => {
+    if (listing) addRecentHome(listing.id);
+  }, [listing]);
 
   if (!listing) {
     return (
