@@ -4,7 +4,7 @@ import { neighborhoodProfiles, type NeighborhoodProfile } from "@/data/neighborh
 
 interface Props {
   onBack: () => void;
-  initialEstate?: string;
+  initialEstate?: (string) | undefined;
 }
 
 const formatPrice = (n: number) => `KES ${new Intl.NumberFormat("en-KE").format(n)}`;
@@ -54,7 +54,7 @@ const NeighborhoodIntelligence = ({ onBack, initialEstate }: Props) => {
 
   if (selected) {
     const rentTrendDir = selected.rentTrend.length >= 2
-      ? selected.rentTrend[selected.rentTrend.length - 1].avg - selected.rentTrend[0].avg
+      ? (selected.rentTrend.at(-1)?.avg ?? 0) - (selected.rentTrend[0]?.avg ?? 0)
       : 0;
 
     return (

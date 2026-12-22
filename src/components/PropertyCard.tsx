@@ -15,11 +15,11 @@ import { whatsappMessage, campusFor, campusName, confirmState, daysSinceConfirme
 interface PropertyCardProps {
   property: Property;
   onPress: (id: string) => void;
-  liked?: boolean;
-  onToggleLike?: (id: string) => void;
-  compareMode?: boolean;
-  isComparing?: boolean;
-  onToggleCompare?: (id: string) => void;
+  liked?: (boolean) | undefined;
+  onToggleLike?: ((id: string) => void) | undefined;
+  compareMode?: (boolean) | undefined;
+  isComparing?: (boolean) | undefined;
+  onToggleCompare?: ((id: string) => void) | undefined;
 }
 
 const PropertyCard = ({ property, onPress, liked = false, onToggleLike, compareMode, isComparing, onToggleCompare }: PropertyCardProps) => {

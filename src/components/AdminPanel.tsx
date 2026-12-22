@@ -147,7 +147,7 @@ const AdminPanel = ({ onBack }: AdminPanelProps) => {
               <input
                 type="text"
                 placeholder="Search users by name, phone, email..."
-                className="w-full pl-9 pr-4 py-3 rounded-xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full pl-9 pr-4 py-3 rounded-xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
               />
             </div>
 

@@ -27,14 +27,14 @@ const parseQuery = (query: string) => {
   const q = query.toLowerCase();
 
   const bedroomMatch = q.match(/(\d)\s*(?:bed|br|bedroom)/);
-  const bedrooms = bedroomMatch ? parseInt(bedroomMatch[1]) : null;
+  const bedrooms = bedroomMatch?.[1] ? parseInt(bedroomMatch[1]) : null;
 
   const priceMatch = q.match(/(?:under|below|less than|max|budget)\s*(?:kes\s*)?(\d+)k?/i);
-  let maxPrice = priceMatch ? parseInt(priceMatch[1]) : null;
+  let maxPrice = priceMatch?.[1] ? parseInt(priceMatch[1]) : null;
   if (maxPrice && maxPrice < 1000) maxPrice *= 1000;
 
   const minPriceMatch = q.match(/(?:above|over|more than|min|from)\s*(?:kes\s*)?(\d+)k?/i);
-  let minPrice = minPriceMatch ? parseInt(minPriceMatch[1]) : null;
+  let minPrice = minPriceMatch?.[1] ? parseInt(minPriceMatch[1]) : null;
   if (minPrice && minPrice < 1000) minPrice *= 1000;
 
   const locationWords = ["kilimani", "westlands", "karen", "south b", "nyali", "roysambu", "gigiri", "upper hill", "diani", "mombasa", "nairobi"];
@@ -124,10 +124,11 @@ const matchProperties = (query: string, properties: typeof sampleProperties): { 
 
   // Recommendations
   const recommendations: Recommendation[] = [];
-  if (scored.length > 0) {
-    const topEstate = scored[0].property.estate;
-    const nearby = properties.filter(p => p.estate !== topEstate && p.county === scored[0].property.county && !scored.find(s => s.property.id === p.id));
-    if (nearby.length > 0) {
+  if (scored[0]) {
+    const top = scored[0];
+    const topEstate = top.property.estate;
+    const nearby = properties.filter(p => p.estate !== topEstate && p.county === top.property.county && !scored.find(s => s.property.id === p.id));
+    if (nearby[0]) {
       recommendations.push({
         type: "estate",
         title: `Also consider ${nearby[0].estate}`,
@@ -224,7 +225,7 @@ const AIPropertyMatch = ({ onBack, onSelectProperty }: Props) => {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSearch(); } }}
             placeholder='Try: "Need a 2BR in Westlands with parking under 60k"'
-            className="w-full p-4 pr-12 rounded-2xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none min-h-[60px]"
+            className="w-full p-4 pr-12 rounded-2xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30 resize-none min-h-[60px]"
             rows={2}
           />
           <button
@@ -246,9 +247,9 @@ const AIPropertyMatch = ({ onBack, onSelectProperty }: Props) => {
             {showBudget && (
               <div className="mt-3 space-y-2">
                 <label htmlFor="ai-pay" className="text-[11px] font-semibold text-muted-foreground block">Monthly take-home pay (KES)</label>
-                <input id="ai-pay" inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value.replace(/\D/g, ""))} placeholder="e.g. 45000" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-none focus:ring-2 focus:ring-primary/30" />
+                <input id="ai-pay" inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value.replace(/\D/g, ""))} placeholder="e.g. 45000" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-hidden focus:ring-2 focus:ring-primary/30" />
                 <label htmlFor="ai-other" className="text-[11px] font-semibold text-muted-foreground block">Other fixed monthly costs (KES, optional)</label>
-                <input id="ai-other" inputMode="numeric" value={otherCosts} onChange={(e) => setOtherCosts(e.target.value.replace(/\D/g, ""))} placeholder="e.g. loans, school fees" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-none focus:ring-2 focus:ring-primary/30" />
+                <input id="ai-other" inputMode="numeric" value={otherCosts} onChange={(e) => setOtherCosts(e.target.value.replace(/\D/g, ""))} placeholder="e.g. loans, school fees" className="w-full px-3 py-2.5 rounded-xl bg-card text-sm outline-hidden focus:ring-2 focus:ring-primary/30" />
                 {budget.max > 0 && (
                   <div className="pt-1" data-testid="ai-budget-result">
                     <p className="text-sm font-bold text-trust">Suggested rent: KES {formatPrice(budget.min)} – {formatPrice(budget.max)}</p>

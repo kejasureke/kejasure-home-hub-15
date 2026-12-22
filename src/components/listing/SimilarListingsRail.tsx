@@ -43,7 +43,7 @@ const SimilarListingsRail = ({ current, onSelect }: SimilarListingsRailProps) =>
           >
             <div className="relative aspect-[4/3] bg-muted">
               <BlurImage
-                src={p.images[0]}
+                src={p.images[0] ?? "/placeholder.svg"}
                 alt={p.title}
                 wrapperClassName="absolute inset-0"
                 className="w-full h-full object-cover"

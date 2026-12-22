@@ -5,7 +5,7 @@ interface VideoTourPlayerProps {
   videoUrl: string;
   title: string;
   onBack: () => void;
-  rooms?: { label: string; timestamp: number }[];
+  rooms?: ({ label: string; timestamp: number }[]) | undefined;
 }
 
 const VideoTourPlayer = ({ videoUrl, title, onBack, rooms }: VideoTourPlayerProps) => {
@@ -33,7 +33,7 @@ const VideoTourPlayer = ({ videoUrl, title, onBack, rooms }: VideoTourPlayerProp
       if (rooms) {
         const cur = videoRef.current.currentTime;
         for (let i = rooms.length - 1; i >= 0; i--) {
-          if (cur >= rooms[i].timestamp) { setCurrentRoom(i); break; }
+          if (cur >= (rooms[i]?.timestamp ?? Infinity)) { setCurrentRoom(i); break; }
         }
       }
     }
@@ -62,11 +62,15 @@ const VideoTourPlayer = ({ videoUrl, title, onBack, rooms }: VideoTourPlayerProp
   }, []);
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     setDragging(true);
     seekFromEvent(e.touches[0].clientX);
   }, [seekFromEvent]);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     if (dragging) seekFromEvent(e.touches[0].clientX);
   }, [dragging, seekFromEvent]);
 

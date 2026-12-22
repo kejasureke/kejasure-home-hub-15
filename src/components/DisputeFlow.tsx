@@ -450,7 +450,7 @@ const DisputeFlow = ({ onClose, role }: DisputeFlowProps) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={translate("Tell us what went wrong. Include dates, names, and any details that help us investigate...")}
-              className="w-full h-28 p-3 rounded-xl bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+              className="w-full h-28 p-3 rounded-xl bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-none"
               maxLength={1000}
             />
             <p className="text-[10px] text-muted-foreground mt-1 text-right">{description.length}/1000</p>

@@ -35,13 +35,15 @@ describe("Installed desktop portfolio", () => {
     expect(JSON.parse(json).photos).toEqual([photo]);
   });
   it("fails without overwriting an existing copy if listing text alone exceeds the limit", async () => {
-    const snapshot = fixture(); snapshot.listings[0].description = "🏠".repeat(3000000);
+    const snapshot = fixture(); if (!snapshot.listings[0]) throw new Error("Expected fixture listing"); snapshot.listings[0].description = "🏠".repeat(3000000);
     await expect(savePortfolioCopy("account-a", "agency", snapshot, [])).rejects.toThrow("portfolio_too_large");
     expect(bridge.savePortfolio).not.toHaveBeenCalled();
   });
   it("round-trips through native methods with the account id and savedAt", async () => {
     const savedAt = await savePortfolioCopy("account-a", "agency", fixture(), [photo]);
-    const [id, json] = bridge.savePortfolio.mock.calls[0];
+    const call = bridge.savePortfolio.mock.calls[0];
+    if (!call) throw new Error("Expected portfolio save");
+    const [id, json] = call;
     expect(id).toBe("account-a");
     bridge.loadPortfolio.mockResolvedValue(json);
     const saved = await loadPortfolioCopy("account-a", "agency");

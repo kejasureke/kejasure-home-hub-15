@@ -8,7 +8,7 @@ import DesktopShell from "@/components/desktop/DesktopShell";
 import { useDesktopMode } from "@/lib/desktopMode";
 import HomeFeed from "@/components/HomeFeed";
 import ChatList, { fetchConversations } from "@/components/ChatList";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import type { ChatContact } from "@/components/ChatList";
 import NotificationToast from "@/components/NotificationToast";
 import { PropertyCardSkeleton } from "@/components/Skeleton";
@@ -169,7 +169,7 @@ const Index = () => {
   // Prefetch heavy screens once the phone is idle so taps feel instant.
   useEffect(() => {
     const run = () => Object.values(loaders).forEach((l) => l().catch(() => {}));
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    const w = window as Window & { requestIdleCallback?: ((cb: () => void) => number) | undefined };
     if (w.requestIdleCallback) w.requestIdleCallback(run);
     else setTimeout(run, 1500);
   }, []);

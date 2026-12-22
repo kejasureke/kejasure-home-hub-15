@@ -14,15 +14,15 @@ type PhotoState = {
   name: string;
   previewUrl: string;
   phase: "queued" | "hashing" | "scanning" | "done" | "error";
-  result?: VerificationResult;
-  error?: string;
+  result?: (VerificationResult) | undefined;
+  error?: (string) | undefined;
   localChecks: IntegrityCheck[];
 };
 
 interface Props {
   files: { file: File; previewUrl: string }[];
-  listingId?: string | null;
-  onComplete?: (allPassed: boolean, averageScore: number) => void;
+  listingId?: (string | null) | undefined;
+  onComplete?: ((allPassed: boolean, averageScore: number) => void) | undefined;
 }
 
 const statusIcon = (s: IntegrityCheck["status"] | "checking" | "pending") => {
@@ -67,7 +67,9 @@ const ListingPhotoIntegrity = ({ files, listingId, onComplete }: Props) => {
     setPhotos(initial);
 
     for (let i = 0; i < files.length; i += 1) {
-      const { file } = files[i];
+      const item = files[i];
+      if (!item) continue;
+      const { file } = item;
       try {
         patch(i, { phase: "hashing" });
 
@@ -110,10 +112,10 @@ const ListingPhotoIntegrity = ({ files, listingId, onComplete }: Props) => {
           },
         });
 
-        if (error || (data as { error?: string })?.error) {
+        if (error || (data as { error?: (string) | undefined })?.error) {
           patch(i, {
             phase: "error",
-            error: (data as { error?: string })?.error || error?.message || "Verification failed",
+            error: (data as { error?: (string) | undefined })?.error || error?.message || "Verification failed",
           });
           continue;
         }

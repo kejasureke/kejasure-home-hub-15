@@ -1,3 +1,4 @@
+import { invokeAppService, type AppService } from "@/lib/appServices";
 /**
  * Typed backend helpers — thin wrappers over the Supabase client so
  * components don't need to know about SQL details. Import as:
@@ -19,15 +20,15 @@ function attHeaders(): Record<string, string> {
   return attestationToken ? { "x-attestation-token": attestationToken } : {};
 }
 
-async function invokeGuarded<T>(fn: string, body?: unknown): Promise<{ data: T | null; error: (Error & { retryAfter?: number }) | null }> {
-  const { data, error } = await supabase.functions.invoke(fn, {
+async function invokeGuarded<T>(fn: AppService, body?: unknown): Promise<{ data: T | null; error: (Error & { retryAfter?: (number) | undefined }) | null }> {
+  const { data, error } = await invokeAppService(fn, {
     body: body ?? {},
     headers: attHeaders(),
   });
   if (error) return { data: null, error: error as Error };
-  const payload = data as { data?: T; error?: string; retryAfter?: number } | null;
+  const payload = data as { data?: (T) | undefined; error?: (string) | undefined; retryAfter?: (number) | undefined } | null;
   if (payload?.error) {
-    const err = new Error(payload.error) as Error & { retryAfter?: number };
+    const err = new Error(payload.error) as Error & { retryAfter?: (number) | undefined };
     if (payload.retryAfter) err.retryAfter = payload.retryAfter;
     return { data: null, error: err };
   }
@@ -68,11 +69,11 @@ export const rolesApi = {
 export const listingsApi = {
   // Routed through edge function for per-user/IP rate limiting.
   async list(filters?: {
-    segment?: Database["public"]["Enums"]["listing_segment"];
-    county?: string;
-    minPrice?: number;
-    maxPrice?: number;
-    limit?: number;
+    segment?: (Database["public"]["Enums"]["listing_segment"]) | undefined;
+    county?: (string) | undefined;
+    minPrice?: (number) | undefined;
+    maxPrice?: (number) | undefined;
+    limit?: (number) | undefined;
   }) {
     return invokeGuarded<unknown[]>("listings-list", filters ?? {});
   },
@@ -155,11 +156,11 @@ export const bookingsApi = {
   create: async (row: {
     listing_id: string;
     type: Database["public"]["Enums"]["booking_type"];
-    check_in?: string | null;
-    check_out?: string | null;
-    guests?: number | null;
-    message?: string | null;
-    total_kes?: number | null;
+    check_in?: (string | null) | undefined;
+    check_out?: (string | null) | undefined;
+    guests?: (number | null) | undefined;
+    message?: (string | null) | undefined;
+    total_kes?: (number | null) | undefined;
   }) => {
     return invokeGuarded<Tables["bookings"]["Row"]>("booking-create", {
       listingId: row.listing_id,
@@ -172,7 +173,7 @@ export const bookingsApi = {
     });
   },
 
-  updateStatus: (id: string, status: Tables["bookings"]["Update"]["status"]) =>
+  updateStatus: (id: string, status: NonNullable<Tables["bookings"]["Update"]["status"]>) =>
     supabase.from("bookings").update({ status }).eq("id", id).select().single(),
   events: (bookingId: string) =>
     supabase.from("booking_events").select("*").eq("booking_id", bookingId).order("created_at"),
@@ -189,6 +190,7 @@ export const chatApi = {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("Not signed in");
     const [a, b] = [user.id, otherUserId].sort();
+    if (!a || !b) throw new Error("Invalid participants");
     const { data: existing } = await supabase
       .from("conversations")
       .select("*")

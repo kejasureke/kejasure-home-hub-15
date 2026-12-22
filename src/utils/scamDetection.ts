@@ -56,7 +56,7 @@ export function getScamRiskScore(property: Property): ScamRiskResult {
   // Old activity
   if (property.lastActive.includes("hour") || property.lastActive.includes("day")) {
     const match = property.lastActive.match(/(\d+)/);
-    if (match && parseInt(match[1]) > 24) {
+    if (match?.[1] && parseInt(match[1]) > 24) {
       score += 5;
       flags.push("Landlord inactive for extended period");
     }

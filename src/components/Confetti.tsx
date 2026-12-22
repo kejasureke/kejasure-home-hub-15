@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 interface ConfettiProps {
   active: boolean;
-  duration?: number;
-  onDone?: () => void;
+  duration?: (number) | undefined;
+  onDone?: (() => void) | undefined;
 }
 
 const COLORS = ["#1A6B3C", "#F5A623", "#F87171", "#60A5FA", "#A78BFA"];
@@ -17,7 +17,7 @@ const Confetti = ({ active, duration = 1600, onDone }: ConfettiProps) => {
       id: i,
       left: Math.random() * 100,
       delay: Math.random() * 200,
-      color: COLORS[i % COLORS.length],
+      color: COLORS[i % COLORS.length] ?? "#1A6B3C",
       rotate: Math.random() * 360,
     }));
     setPieces(next);
@@ -35,7 +35,7 @@ const Confetti = ({ active, duration = 1600, onDone }: ConfettiProps) => {
       {pieces.map((p) => (
         <span
           key={p.id}
-          className="absolute top-0 w-2 h-3 rounded-sm"
+          className="absolute top-0 w-2 h-3 rounded-xs"
           style={{
             left: `${p.left}%`,
             background: p.color,

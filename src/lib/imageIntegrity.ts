@@ -35,7 +35,7 @@ export function fileToBase64(file: Blob): Promise<string> {
     reader.onerror = () => reject(new Error("Could not read file"));
     reader.onload = () => {
       const result = String(reader.result || "");
-      resolve(result.includes(",") ? result.split(",")[1] : result);
+      resolve(result.includes(",") ? result.split(",")[1] ?? "" : result);
     };
     reader.readAsDataURL(file);
   });

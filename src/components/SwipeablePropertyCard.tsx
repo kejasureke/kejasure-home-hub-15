@@ -19,6 +19,8 @@ const SwipeablePropertyCard = ({ property, onPress, onRemove, onToggleLike }: Sw
   const THRESHOLD = 80;
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     startX.current = e.touches[0].clientX;
     startY.current = e.touches[0].clientY;
     locked.current = false;
@@ -26,6 +28,8 @@ const SwipeablePropertyCard = ({ property, onPress, onRemove, onToggleLike }: Sw
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     const dx = e.touches[0].clientX - startX.current;
     const dy = e.touches[0].clientY - startY.current;
 

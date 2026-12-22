@@ -6,12 +6,12 @@ import property3 from "@/assets/furnished-studio-hd.jpg";
 import property4 from "@/assets/rooftop-terrace-hd.jpg";
 
 export interface Property {
-  homeDetails?: import("@/lib/houseHunting").HomeDetails;
+  homeDetails?: (import("@/lib/houseHunting").HomeDetails) | undefined;
   id: string;
   title: string;
   type: "rental" | "shortstay" | "commercial";
-  commercialType?: "shop" | "office" | "godown" | "warehouse" | "showroom" | "clinic" | "hotel" | "restaurant" | "salon" | "pharmacy" | "gym" | "school" | "church" | "petrol_station" | "bar" | "club" | "supermarket" | "hardware" | "garage" | "studio" | "coworking";
-  sizeSqft?: string;
+  commercialType?: ("shop" | "office" | "godown" | "warehouse" | "showroom" | "clinic" | "hotel" | "restaurant" | "salon" | "pharmacy" | "gym" | "school" | "church" | "petrol_station" | "bar" | "club" | "supermarket" | "hardware" | "garage" | "studio" | "coworking") | undefined;
+  sizeSqft?: (string) | undefined;
   county: string;
   subcounty: string;
   ward: string;
@@ -24,20 +24,20 @@ export interface Property {
   verified: boolean;
   featured: boolean;
   /** Active paid boost type, if any */
-  boostKind?: "silver" | "gold" | "hotdeal";
+  boostKind?: ("silver" | "gold" | "hotdeal") | undefined;
   available: boolean;
   /** Set when the provider marked the home as taken (shown with a "Taken" badge for 3 days). */
-  takenAt?: string;
+  takenAt?: (string) | undefined;
   /** Owner account of a published listing. */
-  ownerId?: string;
+  ownerId?: (string) | undefined;
   /** When the owner last tapped "Still available" (published listings only). */
-  confirmedAt?: string;
+  confirmedAt?: (string) | undefined;
   /** Room in a shared house / roommates wanted. */
-  sharedRoom?: boolean;
+  sharedRoom?: (boolean) | undefined;
   /** Campus id the provider tagged (see CAMPUSES). */
-  campus?: string;
+  campus?: (string) | undefined;
   /** Real reply badge text, set only from answered requests. */
-  replyBadge?: string;
+  replyBadge?: (string) | undefined;
   amenities: string[];
   landlordResponseTime: string;
   landlordResponseSpeed: "fast" | "moderate" | "slow";
@@ -45,23 +45,23 @@ export interface Property {
   nearbyLandmarks: string[];
   description: string;
   images: string[];
-  stayRules?: string[];
-  hostTrustBadge?: boolean;
-  deposit?: number;
-  moveInDate?: string;
-  furnished?: boolean;
-  petFriendly?: boolean;
-  floor?: string;
-  size?: string;
-  yearBuilt?: number;
-  rating?: number;
-  reviewCount?: number;
+  stayRules?: (string[]) | undefined;
+  hostTrustBadge?: (boolean) | undefined;
+  deposit?: (number) | undefined;
+  moveInDate?: (string) | undefined;
+  furnished?: (boolean) | undefined;
+  petFriendly?: (boolean) | undefined;
+  floor?: (string) | undefined;
+  size?: (string) | undefined;
+  yearBuilt?: (number) | undefined;
+  rating?: (number) | undefined;
+  reviewCount?: (number) | undefined;
   lat: number;
   lng: number;
-  corporate?: boolean;
-  priceHistory?: { price: number; date: string }[];
-  videoTour?: string;
-  videoTourRooms?: { label: string; timestamp: number }[];
+  corporate?: (boolean) | undefined;
+  priceHistory?: { price: number; date: string }[] | undefined;
+  videoTour?: (string) | undefined;
+  videoTourRooms?: { label: string; timestamp: number }[] | undefined;
 }
 
 export interface ServiceReview {
@@ -81,22 +81,22 @@ export interface ServiceProvider {
   areaServed: string;
   tier: "Basic" | "Pro" | "Premium";
   boosted: boolean;
-  boostKind?: "silver" | "gold" | "hotdeal";
+  boostKind?: ("silver" | "gold" | "hotdeal") | undefined;
   /** For "Other Services" providers: the deliveries they offer (gas, water, food…). */
-  subServices?: string[];
+  subServices?: (string[]) | undefined;
   /** Live availability: busy providers show below available ones (paid boosts stay on top). */
-  busyNow?: boolean;
-  busyUntil?: string;
-  openRequests?: number;
-  jobCapacity?: number;
+  busyNow?: (boolean) | undefined;
+  busyUntil?: (string) | undefined;
+  openRequests?: (number) | undefined;
+  jobCapacity?: (number) | undefined;
   avatar: string;
   description: string;
-  price?: string;
-  availability?: string;
+  price?: (string) | undefined;
+  availability?: (string) | undefined;
   lat: number;
   lng: number;
-  recentReviews?: ServiceReview[];
-  portfolio?: { title: string; photos: string[]; beforeAfter?: { before: string; after: string } }[];
+  recentReviews?: (ServiceReview[]) | undefined;
+  portfolio?: { title: string; photos: string[]; beforeAfter?: { before: string; after: string } | undefined }[] | undefined;
 }
 
 export const properties: Property[] = [

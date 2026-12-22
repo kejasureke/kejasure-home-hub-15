@@ -26,6 +26,7 @@ const OfflineBanner = () => {
       }, 1800);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [online, wasOffline]);
 
   if (online && !showBackOnline) return null;

@@ -5,7 +5,7 @@ import { translate, useLanguage } from "@/lib/language";
 import { toast } from "@/hooks/use-toast";
 
 interface Row { id: string; target_type: string; target_id: string; reason: string; notes: string | null; status: string; created_at: string }
-interface Group { key: string; type: string; targetId: string; reports: Row[]; title: string; listingStatus?: string; oldest: number }
+interface Group { key: string; type: string; targetId: string; reports: Row[]; title: string; listingStatus?: (string) | undefined; oldest: number }
 
 const SLA_MS = 24 * 3600 * 1000;
 const ago = (t: number) => { const h = Math.floor((Date.now() - t) / 3600000); return h < 1 ? "just now" : h < 24 ? `${h}h ago` : `${Math.floor(h / 24)}d ago`; };
@@ -98,10 +98,10 @@ const ReportsQueue = () => {
             <p className="text-[11px] text-muted-foreground">Reasons: <span className="text-foreground">{reasons}</span></p>
             {g.reports.filter((r) => r.notes).slice(0, 2).map((r) => <p key={r.id} className="text-[11px] text-muted-foreground italic mt-1">“{r.notes}”</p>)}
             <p className="text-[10px] text-muted-foreground mt-1">
-              First reported {ago(g.oldest)}{overdue ? " · OVERDUE" : ""}{g.listingStatus === "archived" ? " · hidden pending review" : ""}{g.reports[0].status === "reviewing" ? " · in review" : ""}
+              First reported {ago(g.oldest)}{overdue ? " · OVERDUE" : ""}{g.listingStatus === "archived" ? " · hidden pending review" : ""}{g.reports[0]?.status === "reviewing" ? " · in review" : ""}
             </p>
             <div className="flex gap-2 mt-3">
-              {g.reports[0].status === "open" && <Button onClick={() => startReview(g)} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Start review</Button>}
+              {g.reports[0]?.status === "open" && <Button onClick={() => startReview(g)} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-[10px] font-semibold">Start review</Button>}
               <Button onClick={() => takeDown(g)} className="flex-1 py-2 rounded-lg bg-destructive/10 text-destructive text-[10px] font-semibold">{g.type === "user" ? "Take down all listings" : g.type === "message" ? "Remove message" : "Take down"}</Button>
               <Button onClick={() => dismiss(g)} className="flex-1 py-2 rounded-lg bg-secondary text-foreground text-[10px] font-semibold">Dismiss{g.listingStatus === "archived" ? " & restore" : ""}</Button>
             </div>

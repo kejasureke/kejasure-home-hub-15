@@ -263,7 +263,7 @@ const ServiceBookingModal = ({ provider, onClose, onChat }: ServiceBookingModalP
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Or type a specific address..."
-                  className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                   maxLength={200}
                 />
                 <p className="text-[10px] text-muted-foreground mt-1">Tap an area or type your full address</p>
@@ -610,7 +610,7 @@ const ServiceBookingModal = ({ provider, onClose, onChat }: ServiceBookingModalP
                 value={reviewText}
                 onChange={(e) => setReviewText(e.target.value)}
                 placeholder="Tell others about your experience..."
-                className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none h-28"
+                className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-none h-28"
                 maxLength={500}
               />
               <p className="text-[10px] text-muted-foreground text-right -mt-3">{reviewText.length}/500</p>

@@ -12,24 +12,24 @@ import { toast } from "@/hooks/use-toast";
 
 interface ChatScreenProps {
   onBack: () => void;
-  contactName?: string;
-  contactRole?: string;
-  contactOnline?: boolean;
-  contactVerified?: boolean;
-  propertyContext?: string;
-  conversationId?: string;
+  contactName?: (string) | undefined;
+  contactRole?: (string) | undefined;
+  contactOnline?: (boolean) | undefined;
+  contactVerified?: (boolean) | undefined;
+  propertyContext?: (string) | undefined;
+  conversationId?: (string) | undefined;
 }
 
 interface Message {
   id: string;
-  text?: string;
-  image?: string;
+  text?: (string) | undefined;
+  image?: (string) | undefined;
   sender: "me" | "other";
   time: string;
-  status?: "sending" | "sent" | "delivered" | "seen";
-  replyTo?: string;
-  flagged?: boolean;
-  hidden?: boolean;
+  status?: ("sending" | "sent" | "delivered" | "seen") | undefined;
+  replyTo?: (string) | undefined;
+  flagged?: (boolean) | undefined;
+  hidden?: (boolean) | undefined;
 }
 
 const isUuid = (v?: string) => !!v && /^[0-9a-f-]{36}$/i.test(v);
@@ -457,7 +457,7 @@ const ChatScreen = ({ onBack, contactName = "KejaSure member", contactRole, cont
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-            className="flex-1 py-2.5 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="flex-1 py-2.5 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden"
           />
           {message.trim() ? (
             <button onClick={sendMessage} className="p-2 rounded-xl gradient-trust active:scale-95 transition-transform">

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface UseMapPanOptions {
-  minZoom?: number;
-  maxZoom?: number;
-  zoomStep?: number;
-  initialZoom?: number;
+  minZoom?: (number) | undefined;
+  maxZoom?: (number) | undefined;
+  zoomStep?: (number) | undefined;
+  initialZoom?: (number) | undefined;
 }
 
 export interface LatLng {
@@ -96,8 +96,10 @@ export const useMapPan = (
 
   const onTouchStart = useCallback(
     (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
       mapElRef.current = e.currentTarget as HTMLElement;
-      if (e.touches.length === 2) {
+      if (e.touches.length === 2 && e.touches[1]) {
         // Begin pinch — capture midpoint in map-local coords.
         const rect = mapElRef.current.getBoundingClientRect();
         const midClientX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
@@ -122,7 +124,9 @@ export const useMapPan = (
 
   const onTouchMove = useCallback(
     (e: React.TouchEvent) => {
-      if (e.touches.length === 2 && pinchRef.current) {
+    if (!e.touches[0]) return;
+
+      if (e.touches.length === 2 && e.touches[1] && pinchRef.current) {
         const p = pinchRef.current;
         const dist = distance(e.touches[0], e.touches[1]);
         const ratio = dist / p.startDist;

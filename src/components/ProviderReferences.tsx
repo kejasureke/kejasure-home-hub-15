@@ -113,16 +113,16 @@ const ProviderReferences = () => {
             </div>
             <div className="space-y-3">
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Client name"
-                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-hidden focus:border-primary" />
               <input value={role} onChange={(e) => setRole(e.target.value)} placeholder="How they know you (e.g. Kitchen plumbing, Kilimani)"
-                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-hidden focus:border-primary" />
               <div className="relative">
                 <Phone className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, ""))} inputMode="tel" placeholder="07XX XXX XXX"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-hidden focus:border-primary" />
               </div>
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="What did you do for them? (optional)"
-                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
+                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-hidden focus:border-primary resize-none" />
               <p className="text-[10px] text-muted-foreground">
                 We only send them a short confirmation message. Their number is never shown on your profile.
               </p>

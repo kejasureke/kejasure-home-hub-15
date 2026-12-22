@@ -8,13 +8,13 @@ import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 
 interface NotificationsScreenProps {
   onBack: () => void;
-  liveAlerts?: InAppAlert[];
-  onMarkAlertRead?: (id: string) => void;
-  onMarkAllAlertsRead?: () => void;
-  onDismissAlert?: (id: string) => void;
-  onRestoreAlert?: (alert: InAppAlert) => void;
-  soundEnabled?: boolean;
-  onToggleSound?: () => void;
+  liveAlerts?: (InAppAlert[]) | undefined;
+  onMarkAlertRead?: ((id: string) => void) | undefined;
+  onMarkAllAlertsRead?: (() => void) | undefined;
+  onDismissAlert?: ((id: string) => void) | undefined;
+  onRestoreAlert?: ((alert: InAppAlert) => void) | undefined;
+  soundEnabled?: (boolean) | undefined;
+  onToggleSound?: (() => void) | undefined;
 }
 
 const categoryFilters = ["All", "Messages", "Bookings", "Listings", "Price", "Verified"] as const;
@@ -211,7 +211,7 @@ const NotificationsScreen = ({
     const groups: Record<string, InAppAlert[]> = {};
     filteredAlerts.forEach((a) => {
       if (!groups[a.type]) groups[a.type] = [];
-      groups[a.type].push(a);
+      (groups[a.type] ??= []).push(a);
     });
     // Sort groups: most recent first
     return Object.entries(groups).sort(
@@ -407,7 +407,7 @@ const NotificationsScreen = ({
       {/* Detail sheet */}
       {detailItem && (() => {
         const Icon = alertIconMap[detailItem.type] || Bell;
-        const colorClass = alertColorMap[detailItem.type] || alertColorMap.system;
+        const colorClass = alertColorMap[detailItem.type] || alertColorMap["system"];
         return (
           <div className="fixed inset-0 z-[60] flex items-end justify-center">
             {/* Backdrop */}

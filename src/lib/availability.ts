@@ -14,7 +14,7 @@ export const isRecentlyTaken = (takenAt?: string | null, now = Date.now()) =>
 export function requestErrorMessage(raw?: string | null): { code: string; message: string } {
   const text = raw || "";
   const m = text.match(/^([A-Z_]+):\s*(.+)$/s);
-  if (m) return { code: m[1], message: m[2] };
+  if (m?.[1] && m[2]) return { code: m[1], message: m[2] };
   if (/3 pending requests/.test(text)) return { code: "PENDING_LIMIT", message: text };
   return { code: "OTHER", message: text || "Couldn't send your request. Please try again." };
 }
@@ -34,7 +34,7 @@ export const closeReasonLabel = (reason?: string | null) => {
 export function slotMs(dateISO: string, time: string): number {
   const m = time.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   const [y, mo, d] = dateISO.split("-").map(Number);
-  if (!m || !y) return NaN;
+  if (!m?.[3] || !y || !mo || !d) return NaN;
   let h = Number(m[1]) % 12;
   if (m[3].toUpperCase() === "PM") h += 12;
   return Date.UTC(y, mo - 1, d, h - 3, Number(m[2]));
@@ -58,7 +58,7 @@ export async function fetchListingAvailability(listingId: string): Promise<{ sta
   return { stays, fullSlots };
 }
 
-export type ServiceStatus = { busyUntil?: string; busyNow: boolean; openRequests: number; jobCapacity: number };
+export type ServiceStatus = { busyUntil?: (string) | undefined; busyNow: boolean; openRequests: number; jobCapacity: number };
 export async function fetchServiceStatus(ids: string[]): Promise<Record<string, ServiceStatus>> {
   if (!ids.length) return {};
   const { data } = await supabase.rpc("service_status", { _ids: ids });

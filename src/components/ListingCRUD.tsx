@@ -28,11 +28,11 @@ type ListingType = "rental" | "shortstay" | "service" | "commercial" | "corporat
 interface ListingCRUDProps {
   type: ListingType;
   onClose: () => void;
-  editData?: Partial<ListingFormData>;
+  editData?: (Partial<ListingFormData>) | undefined;
 }
 
 interface ListingFormData {
-  id?: string;
+  id?: (string) | undefined;
   title: string;
   description: string;
   type: "rental" | "shortstay" | "commercial" | "service" | "corporate";
@@ -52,8 +52,8 @@ interface ListingFormData {
   videoUrl: string;
   furnished: boolean;
   petFriendly: boolean;
-  shared?: boolean;
-  campus?: string;
+  shared?: (boolean) | undefined;
+  campus?: (string) | undefined;
   deposit: string;
   moveInDate: string;
   size: string;
@@ -199,13 +199,13 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
   const noPaidOffers = useDesktopMode();
   const steps = noPaidOffers ? [...STEPS.slice(0, 4), "Review"] : STEPS;
   const [extraDetails, setExtraDetails] = useState<HomeDetails>(() => {
-    const id = (editData as { id?: string } | undefined)?.id;
+    const id = (editData as { id?: (string) | undefined } | undefined)?.id;
     return id ? homeDetails({ id } as import("@/data/mockData").Property) : {};
   });
   const [step, setStep] = useState(0);
   const [caretakerName, setCaretakerName] = useState("");
   const [caretakerPhone, setCaretakerPhone] = useState("");
-  const [gpsPin, setGpsPin] = useState<{ lat: number; lng: number; accuracy?: number } | null>(null);
+  const [gpsPin, setGpsPin] = useState<{ lat: number; lng: number; accuracy?: (number) | undefined } | null>(null);
   const [gpsState, setGpsState] = useState<"idle" | "locating" | "error">("idle");
   const [gpsError, setGpsError] = useState("");
 
@@ -460,10 +460,10 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
         return;
       }
       const idx = i;
-      const pool = captionPoolFor(form.photos[idx]);
+      const pool = captionPoolFor(form.photos[idx] ?? "");
       const caption = idx === 0
         ? `Cover photo — ${pool[0]}`
-        : pool[idx % pool.length];
+        : pool[idx % pool.length] ?? "";
       setPhotoCaptions((prev) => ({ ...prev, [idx]: caption }));
       i += 1;
       setTimeout(tick, 220);
@@ -501,7 +501,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
 
   const suggestionsFor = (idx: number): string[] => {
     if (!form.photos[idx]) return [];
-    const pool = captionPoolFor(form.photos[idx]);
+    const pool = captionPoolFor(form.photos[idx] ?? "");
     const extras = ["Newly renovated and freshly cleaned", "Bright space with great natural light"];
     const base = idx === 0 ? [`Cover photo — ${pool[0]}`, ...pool.slice(1)] : pool;
     // De-duplicate while preserving order
@@ -510,14 +510,14 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
 
   const goToNextUncaptioned = (fromIdx: number) => {
     for (let j = fromIdx + 1; j < form.photos.length; j += 1) {
-      if (!photoCaptions[j] || !photoCaptions[j].trim()) {
+      if (!photoCaptions[j]?.trim()) {
         setActiveSuggestPhoto(j);
         return;
       }
     }
     // Wrap to earlier photos still missing a caption
     for (let j = 0; j < fromIdx; j += 1) {
-      if (!photoCaptions[j] || !photoCaptions[j].trim()) {
+      if (!photoCaptions[j]?.trim()) {
         setActiveSuggestPhoto(j);
         return;
       }
@@ -537,7 +537,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
     t = t.replace(/\b(?:KES|Ksh|KSh|Sh)\.?\s?\d[\d,]*\b/gi, "");
     t = t.replace(/\s{2,}/g, " ").trim();
 
-    const emoji = form.photos[idx];
+    const emoji = form.photos[idx] ?? "";
     const isCover = idx === 0;
     const lower = t.toLowerCase();
     const hasFlavor = /(bright|cosy|cozy|spacious|modern|fresh|airy|natural light|well-?lit|inviting|stylish|generous)/i.test(lower);
@@ -867,7 +867,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                 value={form.title}
                 onChange={(e) => update({ title: e.target.value })}
                 placeholder={type === "service" ? "e.g. Professional House Cleaning" : "e.g. Spacious 2BR in Kilimani"}
-                className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
               />
             </div>
 
@@ -878,7 +878,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                 onChange={(e) => update({ description: e.target.value })}
                 rows={3}
                 placeholder="Describe your listing..."
-                className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary/30 resize-none"
               />
             </div>
 
@@ -890,7 +890,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                   value={form.price}
                   onChange={(e) => update({ price: e.target.value })}
                   placeholder="e.g. 45000"
-                  className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                 />
               </div>
               {type !== "service" && (
@@ -901,7 +901,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                     value={form.deposit}
                     onChange={(e) => update({ deposit: e.target.value })}
                     placeholder="e.g. 45000"
-                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                   />
                 </div>
               )}
@@ -935,7 +935,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                       value={form.size}
                       onChange={(e) => update({ size: e.target.value })}
                       placeholder="e.g. 85"
-                      className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                     />
                   </div>
                   <div>
@@ -944,7 +944,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                       value={form.floor}
                       onChange={(e) => update({ floor: e.target.value })}
                       placeholder="e.g. 3rd"
-                      className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                     />
                   </div>
                 </div>
@@ -982,7 +982,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                         id="listing-campus"
                         value={form.campus ?? ""}
                         onChange={(e) => update({ campus: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                       >
                         <option value="">{t("Not specific to a campus")}</option>
                         {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -1001,7 +1001,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                     value={form.sizeSqft}
                     onChange={(e) => update({ sizeSqft: e.target.value })}
                     placeholder="e.g. 1,200"
-                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                   />
                 </div>
                 <div>
@@ -1010,7 +1010,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                     value={form.floor}
                     onChange={(e) => update({ floor: e.target.value })}
                     placeholder="e.g. Ground"
-                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                   />
                 </div>
               </div>
@@ -1023,7 +1023,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                   value={form.availability}
                   onChange={(e) => update({ availability: e.target.value })}
                   placeholder="e.g. Same day, Next day"
-                  className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                 />
               </div>
             )}
@@ -1177,7 +1177,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                 <input
                   id="custom-amenity"
                   placeholder="e.g. Wine Cellar"
-                  className="flex-1 px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                  className="flex-1 px-3 py-2.5 rounded-xl bg-card card-shadow text-sm text-foreground outline-hidden focus:ring-2 focus:ring-primary/30"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       const input = e.currentTarget;
@@ -1236,12 +1236,12 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                         <span className="text-3xl">{p}</span>
                       )}
                       {i === 0 && (
-                        <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-primary text-primary-foreground text-[8px] font-bold">
+                        <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded-sm bg-primary text-primary-foreground text-[8px] font-bold">
                           COVER
                         </div>
                       )}
                       {photoCaptions[i] && !isSaved && (
-                        <div className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-primary/90 text-primary-foreground text-[8px] font-bold flex items-center gap-0.5">
+                        <div className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-sm bg-primary/90 text-primary-foreground text-[8px] font-bold flex items-center gap-0.5">
                           <Sparkles className="w-2 h-2" /> AI
                         </div>
                       )}
@@ -1277,7 +1277,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                               }}
                               aria-invalid={!!captionErrors[i]}
                               aria-describedby={captionErrors[i] ? `caption-err-${i}` : undefined}
-                              className={`w-full min-w-0 px-1.5 py-1 rounded-md bg-card border text-[9px] text-foreground outline-none ${
+                              className={`w-full min-w-0 px-1.5 py-1 rounded-md bg-card border text-[9px] text-foreground outline-hidden ${
                                 captionErrors[i] ? "border-destructive" : "border-primary/40"
                               }`}
                             />
@@ -1375,7 +1375,7 @@ const ListingCRUD = ({ type, onClose, editData }: ListingCRUDProps) => {
                     onClick={() => setPolishEnabled((v) => !v)}
                     className={`relative w-8 h-4 rounded-full transition-colors ${polishEnabled ? "bg-accent" : "bg-muted-foreground/30"}`}
                   >
-                    <span className={`absolute top-0.5 w-3 h-3 rounded-full bg-card shadow transition-transform ${polishEnabled ? "translate-x-4" : "translate-x-0.5"}`} />
+                    <span className={`absolute top-0.5 w-3 h-3 rounded-full bg-card shadow-sm transition-transform ${polishEnabled ? "translate-x-4" : "translate-x-0.5"}`} />
                   </button>
                 </label>
 

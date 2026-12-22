@@ -31,10 +31,10 @@ import { useDesktopMode } from "@/lib/desktopMode";
 interface ListingDetailProps {
   property: Property;
   onBack: () => void;
-  liked?: boolean;
-  onToggleLike?: () => void;
-  onCompareWith?: (property: Property) => void;
-  onSelectProperty?: (property: Property) => void;
+  liked?: (boolean) | undefined;
+  onToggleLike?: (() => void) | undefined;
+  onCompareWith?: ((property: Property) => void) | undefined;
+  onSelectProperty?: ((property: Property) => void) | undefined;
 }
 
 const ListingDetail = ({ property, onBack, liked = false, onToggleLike, onCompareWith, onSelectProperty }: ListingDetailProps) => {

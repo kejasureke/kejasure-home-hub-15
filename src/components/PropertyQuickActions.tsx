@@ -10,8 +10,8 @@ interface PropertyQuickActionsProps {
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onShare: () => void;
-  onCompare?: () => void;
-  onHide?: () => void;
+  onCompare?: (() => void) | undefined;
+  onHide?: (() => void) | undefined;
 }
 
 const PropertyQuickActions = ({

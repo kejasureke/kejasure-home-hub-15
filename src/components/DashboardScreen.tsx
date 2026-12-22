@@ -18,8 +18,8 @@ import { pushGlobalAlert } from "@/hooks/useInAppNotifications";
 
 interface DashboardScreenProps {
   onBack: () => void;
-  autoOpenKYC?: boolean;
-  onKYCOpened?: () => void;
+  autoOpenKYC?: (boolean) | undefined;
+  onKYCOpened?: (() => void) | undefined;
 }
 
 const stats = [
@@ -54,6 +54,7 @@ const DashboardScreen = ({ onBack, autoOpenKYC, onKYCOpened }: DashboardScreenPr
   const handleDeleteConfirm = () => {
     if (deletingIdx === null) return;
     const removed = myListings[deletingIdx];
+    if (!removed) return;
     setMyListings((prev) => prev.filter((_, i) => i !== deletingIdx));
     setDeletingIdx(null);
     toast.success("Listing deleted", {

@@ -184,7 +184,7 @@ const ReportListingModal = ({ listingTitle, listingId, onClose, kind = "listing"
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Describe what happened..."
-                className="w-full h-24 p-3 rounded-xl bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-destructive/20 resize-none"
+                className="w-full h-24 p-3 rounded-xl bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-destructive/20 resize-none"
                 maxLength={500}
               />
               <p className="text-[10px] text-muted-foreground mt-1 text-right">{details.length}/500</p>

@@ -27,7 +27,7 @@ export const STORE_ONLY_NOTICE = "Plans and boosts can only be purchased in the 
 export const canBuyInStore = () => isDespia() && !isDesktopWindow();
 
 declare global {
-  interface Window { onRevenueCatPurchase?: () => void }
+  interface Window { onRevenueCatPurchase?: (() => void) | undefined }
 }
 
 /** Opens the native Apple/Google purchase sheet. Resolves when the store reports success. */

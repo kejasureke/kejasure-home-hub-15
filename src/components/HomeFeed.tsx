@@ -338,7 +338,7 @@ const HomeFeed = () => {
         {(() => {
           const hour = new Date().getHours();
           const greeting = hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
-          const pick = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
+          const pick = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)] ?? "";
           const tagline = hour < 6
             ? pick(["Up early? Catch the best deals 🌅", "Early bird gets the best keja 🐦", "Fresh listings just for you 🌄"])
             : hour < 12
@@ -368,7 +368,7 @@ const HomeFeed = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setSearchFocused(true)}
               onKeyDown={(e) => { if (e.key === "Enter") { commitQuery(searchQuery); setSearchFocused(false); (e.target as HTMLInputElement).blur(); } }}
-              className="w-full pl-10 pr-11 py-3 rounded-xl bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 card-shadow"
+              className="w-full pl-10 pr-11 py-3 rounded-xl bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/30 card-shadow"
             />
             {(() => {
               const count = [
@@ -535,7 +535,7 @@ const HomeFeed = () => {
             </div>
             {huntMode === "students" && (
               <select aria-label={translate("Campus")} value={campus} onChange={(e) => setCampus(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-card text-sm text-foreground outline-none">
+                className="w-full px-3 py-2.5 rounded-xl bg-card text-sm text-foreground outline-hidden">
                 <option value="">{translate("Near any campus")}</option>
                 {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>

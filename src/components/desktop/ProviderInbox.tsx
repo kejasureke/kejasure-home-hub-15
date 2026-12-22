@@ -31,7 +31,7 @@ export default function ProviderInbox() {
     <section className="min-w-0 border-r border-border flex flex-col bg-card">
       <div className="p-3 border-b border-border space-y-3">
         <div className="flex items-center justify-between"><h2 className="font-semibold">{translate("Conversations")}</h2><Button variant="ghost" size="icon" title={translate("Refresh")} aria-label={translate("Refresh inbox")} onClick={() => void load()}><RefreshCw /></Button></div>
-        <label className="flex items-center gap-2 bg-secondary rounded-md px-3"><Search className="w-4 h-4 shrink-0 text-muted-foreground" /><input aria-label={translate("Search conversations")} className="py-2 w-full min-w-0 bg-transparent text-sm outline-none" placeholder={translate("Search conversations")} value={search} onChange={e => setSearch(e.target.value)} /></label>
+        <label className="flex items-center gap-2 bg-secondary rounded-md px-3"><Search className="w-4 h-4 shrink-0 text-muted-foreground" /><input aria-label={translate("Search conversations")} className="py-2 w-full min-w-0 bg-transparent text-sm outline-hidden" placeholder={translate("Search conversations")} value={search} onChange={e => setSearch(e.target.value)} /></label>
         <Button size="sm" variant={unread ? "default" : "outline"} aria-pressed={unread} onClick={() => setUnread(!unread)}>{translate("Unread")}</Button>
       </div>
       <div className="overflow-y-auto flex-1">

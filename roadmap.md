@@ -1,3 +1,8 @@
+# Native mobile transition
+- [x] Upgrade the web app to TanStack Start; 116 tests, strict types, page serve checks and phone/desktop runtime checks passed. External Cloud callers retain their addresses; authenticated SMS/identity/purchase tests on real devices remain required.
+- [ ] Add the native mobile app and replace/remove Despia dependencies — follows the completed upgrade on the next user message.
+- [ ] Replace the installed desktop screen export pipeline for the upgraded web app; the old SPA export script cannot package these pages.
+
 # v1 payment cleanup
 - [x] Remove tenant subscription plans, prices, terms, purchase routes and paid-request wording; tenants request and chat free after acceptance.
 - [x] Remove legacy mobile-money checkout code, abandoned payment animation, credentials, styling and orphaned booking-payment fields.

@@ -221,7 +221,7 @@ const HelpSupportScreen = ({ onBack }: HelpSupportScreenProps) => {
                     value={feedbackText}
                     onChange={(e) => setFeedbackText(e.target.value)}
                     placeholder="What do you love? What could be better?"
-                    className="w-full h-28 p-3 rounded-xl bg-secondary text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+                    className="w-full h-28 p-3 rounded-xl bg-secondary text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-none"
                   />
                 </div>
 

@@ -54,7 +54,7 @@ const MapDiscovery = ({ onBack, onSelectProperty }: MapDiscoveryProps) => {
   // iOS/Despia when available, otherwise falls back to `alpha`.
   useEffect(() => {
     if (!locationEnabled) return;
-    const onOrient = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
+    const onOrient = (e: DeviceOrientationEvent & { webkitCompassHeading?: (number) | undefined }) => {
       const h = typeof e.webkitCompassHeading === "number"
         ? e.webkitCompassHeading
         : e.alpha != null ? 360 - e.alpha : null;
@@ -92,7 +92,7 @@ const MapDiscovery = ({ onBack, onSelectProperty }: MapDiscoveryProps) => {
     touchHandlers,
   } = useMapPan(CENTER, MAP_W, MAP_H);
 
-  const fetchFix = useCallback(async (opts: { silent?: boolean } = {}) => {
+  const fetchFix = useCallback(async (opts: { silent?: (boolean) | undefined } = {}) => {
     if (!locationEnabled) {
       setLocError("off");
       return null;
@@ -447,10 +447,12 @@ const MapDiscovery = ({ onBack, onSelectProperty }: MapDiscoveryProps) => {
           <div className="px-4 pt-1 pb-3 animate-fade-in">
             <div
               onClick={() => { haptic("light"); setMapSnap(mapSnap === "peek" ? "expanded" : "peek"); }}
-              onTouchStart={(e) => { (e.currentTarget as any)._startY = e.touches[0].clientY; }}
+              onTouchStart={(e) => {
+    if (!e.touches[0]) return;
+ (e.currentTarget as any)._startY = e.touches[0].clientY; }}
               onTouchEnd={(e) => {
                 const startY = (e.currentTarget as any)._startY;
-                if (startY == null) return;
+                if (startY == null || !e.changedTouches[0]) return;
                 const dy = e.changedTouches[0].clientY - startY;
                 if (dy < -40) { haptic("light"); setMapSnap("expanded"); }
                 else if (dy > 40) { haptic("light"); setMapSnap("peek"); }

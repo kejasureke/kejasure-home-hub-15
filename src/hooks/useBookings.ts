@@ -21,21 +21,21 @@ export interface Booking {
   status: BookingStatus;
   // Viewings: single date+time. Short stays: range + guests + nightly total
   date: string; // ISO date for viewings; check-in for stays
-  time?: string;
-  checkOut?: string; // stays only
-  nights?: number;
-  guests?: number;
-  nightlyPrice?: number; // KES
-  totalPrice?: number; // KES (nights × nightly + cleaning)
-  cleaningFee?: number;
-  note?: string;
+  time?: (string) | undefined;
+  checkOut?: (string) | undefined; // stays only
+  nights?: (number) | undefined;
+  guests?: (number) | undefined;
+  nightlyPrice?: (number) | undefined; // KES
+  totalPrice?: (number) | undefined; // KES (nights × nightly + cleaning)
+  cleaningFee?: (number) | undefined;
+  note?: (string) | undefined;
   landlordName: string;
-  landlordPhone?: string;
-  responseTime?: string;
+  landlordPhone?: (string) | undefined;
+  responseTime?: (string) | undefined;
   /** Id of the real request on the server, when it was sent to a live listing. */
-  remoteId?: string;
+  remoteId?: (string) | undefined;
   /** Why the request closed on its own: expired, taken, dates_taken, slot_full, unavailable. */
-  closeReason?: string;
+  closeReason?: (string) | undefined;
   createdAt: number;
   updatedAt: number;
 }

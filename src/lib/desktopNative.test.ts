@@ -61,7 +61,7 @@ describe("Optional KejaSure desktop bridge", () => {
     testBridge.pickFiles.mockResolvedValue([{ name: "photo.png", mime: "image/png", base64: "AAH/" }, { name: "document.pdf", mime: "application/pdf", base64: "UERG" }]);
     const files = await pickDesktopFiles();
     expect(files.map(f => [f.name, f.type, f.size])).toEqual([["photo.png", "image/png", 3], ["document.pdf", "application/pdf", 3]]);
-    const bytes = await new Promise<Uint8Array>(resolve => { const r = new FileReader(); r.onload = () => resolve(new Uint8Array(r.result as ArrayBuffer)); r.readAsArrayBuffer(files[0]); });
+    const bytes = await new Promise<Uint8Array>(resolve => { const r = new FileReader(); r.onload = () => resolve(new Uint8Array(r.result as ArrayBuffer)); if (!files[0]) throw new Error("Expected picked file"); r.readAsArrayBuffer(files[0]); });
     expect([...bytes]).toEqual([0, 1, 255]);
   });
   it("treats an empty selection as cancellation without advancing camera state", async () => {

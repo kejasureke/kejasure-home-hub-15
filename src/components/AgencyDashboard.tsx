@@ -20,8 +20,8 @@ import MyLiveListings from "./provider/MyLiveListings";
 
 interface AgencyDashboardProps {
   onBack: () => void;
-  autoOpenKYC?: boolean;
-  onKYCOpened?: () => void;
+  autoOpenKYC?: (boolean) | undefined;
+  onKYCOpened?: (() => void) | undefined;
 }
 
 const plans = [
@@ -98,6 +98,7 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
       return () => clearTimeout(t);
     }
     prevCooldownRef.current = inviteCooldown;
+    return undefined;
   }, [inviteCooldown, showAddAgent]);
 
   const currentPlan = plans.find((p) => p.current)!;
@@ -133,11 +134,11 @@ const AgencyDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: AgencyDashboardPr
             <div className="space-y-4">
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Agent Name</label>
-                <input placeholder="e.g., Jane Wanjiku" className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input placeholder="e.g., Jane Wanjiku" className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20" />
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Phone Number</label>
-                <input placeholder="0712 345 678" className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input placeholder="0712 345 678" className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20" />
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Role</label>

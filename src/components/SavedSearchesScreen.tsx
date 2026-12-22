@@ -24,6 +24,8 @@ const SavedSearchRow = ({ search: s, alertOn, onToggleAlert, onEdit, onDelete, o
   const locked = useRef<"h" | "v" | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     startX.current = e.touches[0].clientX;
     startY.current = e.touches[0].clientY;
     swiping.current = false;
@@ -31,6 +33,8 @@ const SavedSearchRow = ({ search: s, alertOn, onToggleAlert, onEdit, onDelete, o
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     const dx = e.touches[0].clientX - startX.current;
     const dy = e.touches[0].clientY - startY.current;
     if (!locked.current) {
@@ -137,7 +141,7 @@ const SavedSearchRow = ({ search: s, alertOn, onToggleAlert, onEdit, onDelete, o
 
 interface SavedSearchesScreenProps {
   onBack: () => void;
-  onRunSearch?: (search: SavedSearch) => void;
+  onRunSearch?: ((search: SavedSearch) => void) | undefined;
 }
 
 
@@ -254,11 +258,11 @@ const SavedSearchesScreen = ({ onBack, onRunSearch }: SavedSearchesScreenProps) 
             <div className="space-y-3">
               <div>
                 <label className="text-xs font-semibold mb-1 block">Search Name</label>
-                <input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="e.g. 2BR in Kilimani" className="w-full p-3 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="e.g. 2BR in Kilimani" className="w-full p-3 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20" />
               </div>
               <div>
                 <label className="text-xs font-semibold mb-1 block">County</label>
-                <input value={newCounty} onChange={(e) => setNewCounty(e.target.value)} placeholder="e.g. Nairobi" className="w-full p-3 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input value={newCounty} onChange={(e) => setNewCounty(e.target.value)} placeholder="e.g. Nairobi" className="w-full p-3 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20" />
               </div>
               <div>
                 <label className="text-xs font-semibold mb-1 block">Segment</label>

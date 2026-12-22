@@ -30,9 +30,9 @@ function timeAgo(ts: number) {
 
 interface Props {
   alert: InAppAlert;
-  onTap?: (id: string) => void;
-  onDismiss?: (id: string) => void;
-  indented?: boolean;
+  onTap?: ((id: string) => void) | undefined;
+  onDismiss?: ((id: string) => void) | undefined;
+  indented?: (boolean) | undefined;
 }
 
 const THRESHOLD = -80;
@@ -44,11 +44,15 @@ const SwipeableAlertItem = ({ alert, onTap, onDismiss, indented }: Props) => {
   const swiping = useRef(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     startX.current = e.touches[0].clientX;
     swiping.current = false;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     const dx = e.touches[0].clientX - startX.current;
     if (dx < -10) swiping.current = true;
     setOffsetX(Math.max(Math.min(dx, 0), -120));

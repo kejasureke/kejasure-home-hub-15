@@ -43,7 +43,7 @@ const TenantSetup = ({ onComplete, onBack }: { onComplete: () => void; onBack: (
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="e.g. John"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors"
             />
           </div>
           <div>
@@ -53,7 +53,7 @@ const TenantSetup = ({ onComplete, onBack }: { onComplete: () => void; onBack: (
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="e.g. Kamau"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors"
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors"
             />
           </div>
           <div className="p-3 rounded-xl bg-primary/5 border border-primary/15">
@@ -197,12 +197,12 @@ const LandlordSetup = ({ onComplete, onBack }: { onComplete: () => void; onBack:
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">First Name</label>
             <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. John"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Last Name</label>
             <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="e.g. Kamau"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div className="p-3 rounded-xl bg-primary/5 border border-primary/15">
             <p className="text-[11px] text-muted-foreground">Use your real first and last name, exactly as on your National ID — this makes your verification smooth and fast. Your name cannot be changed after registration.</p>
@@ -271,12 +271,12 @@ const AgencySetup = ({ onComplete, onBack }: { onComplete: () => void; onBack: (
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">First Name</label>
             <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. John"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Last Name</label>
             <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="e.g. Kamau"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div className="p-3 rounded-xl bg-primary/5 border border-primary/15">
             <p className="text-[11px] text-muted-foreground">Use your real first and last name, exactly as on your National ID — this makes your verification smooth and fast. Your name cannot be changed after registration.</p>
@@ -292,7 +292,7 @@ const AgencySetup = ({ onComplete, onBack }: { onComplete: () => void; onBack: (
       content: (
         <div className="space-y-3">
           <input type="text" value={agencyName} onChange={(e) => setAgencyName(e.target.value)} placeholder="e.g. KejaPrime Realtors"
-            className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+            className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
         </div>
       ),
       valid: agencyName.trim().length > 0,
@@ -340,12 +340,12 @@ const StayHostSetup = ({ onComplete, onBack }: { onComplete: () => void; onBack:
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">First Name</label>
             <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. John"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Last Name</label>
             <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="e.g. Kamau"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div className="p-3 rounded-xl bg-primary/5 border border-primary/15">
             <p className="text-[11px] text-muted-foreground">Use your real first and last name, exactly as on your National ID — this makes your verification smooth and fast. Your name cannot be changed after registration.</p>
@@ -421,12 +421,12 @@ const ServiceProviderSetup = ({ onComplete, onBack }: { onComplete: () => void; 
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">First Name</label>
             <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. John"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div>
             <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Last Name</label>
             <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="e.g. Kamau"
-              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-none focus:border-primary transition-colors" />
+              className="w-full px-4 py-3.5 rounded-xl bg-card border-2 border-border text-sm font-medium focus:outline-hidden focus:border-primary transition-colors" />
           </div>
           <div className="p-3 rounded-xl bg-primary/5 border border-primary/15">
             <p className="text-[11px] text-muted-foreground">Use your real first and last name, exactly as on your National ID — this makes your verification smooth and fast. Your name cannot be changed after registration.</p>
@@ -610,7 +610,8 @@ const StepRenderer = ({
   onComplete: () => void;
   onBack: () => void;
 }) => {
-  const current = steps[step];
+  const current = steps[step] ?? steps[0];
+  if (!current) return null;
   const isLast = step === steps.length - 1;
   const progress = ((step + 1) / steps.length) * 100;
   const Icon = current.icon;

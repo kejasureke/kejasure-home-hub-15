@@ -156,7 +156,7 @@ export const CAMPUSES: { id: string; name: string; estates: string[] }[] = [
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 /** Every campus this home suits: the provider's tag, plus campuses whose student areas include its estate. */
-export function campusesFor(p: Pick<Property, "estate" | "nearbyLandmarks"> & { campus?: string; subcounty?: string }): string[] {
+export function campusesFor(p: Pick<Property, "estate" | "nearbyLandmarks"> & { campus?: string | undefined; subcounty?: string | undefined }): string[] {
   const estate = (p.estate || "").toLowerCase();
   const sub = (p.subcounty || "").toLowerCase();
   const marks = (p.nearbyLandmarks || []).join(" ").toLowerCase();
@@ -189,7 +189,7 @@ export function moveInEstimate(rent: number, depositMonths = 1) {
 const kes = (n: number) => `KES ${new Intl.NumberFormat("en-KE").format(n)}`;
 
 /** Short, emoji-led message that reads well in a WhatsApp chat bubble. */
-export function whatsappMessage(p: Property & { sharedRoom?: boolean }, url: string) {
+export function whatsappMessage(p: Property & { sharedRoom?: boolean | undefined }, url: string) {
   const unit = p.priceUnit === "/night" ? "night" : p.type === "commercial" ? "month" : "month";
   const rooms = p.type === "commercial" ? (p.sizeSqft ? `${p.sizeSqft} sq ft` : "Business space")
     : p.bedrooms === 0 ? "Bedsitter / studio" : `${p.bedrooms} bedroom${p.bedrooms === 1 ? "" : "s"}`;

@@ -1,3 +1,4 @@
+import { invokeAppService, type AppService } from "@/lib/appServices";
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, Phone, ShieldCheck, Lock, Fingerprint, ChevronRight, Smartphone, Check, X } from "lucide-react";
 import { isKenyanMobileNational } from "../../../supabase/functions/_shared/phoneGate";
@@ -26,8 +27,8 @@ const computeRemaining = (expiresAt: number | null): number => {
   return Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
 };
 
-const FN_BASE = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
-const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+const FN_BASE = "/api";
+const ANON_KEY = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string;
 
 /**
  * Calls an edge function. Uses supabase-js first; if the request itself never
@@ -35,15 +36,15 @@ const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
  * Returns { data, error, payload } where payload is the parsed error body.
  */
 const callFunction = async (
-  name: string,
+  name: AppService,
   body: Record<string, unknown>,
 ): Promise<{ data: any; error: any; payload: any }> => {
   try {
-    const { data, error } = await supabase.functions.invoke(name, { body });
+    const { data, error } = await invokeAppService(name, { body });
     if (!error) return { data, error: null, payload: null };
     let payload: any = null;
     try {
-      payload = await (error as any).context?.response?.json?.();
+      payload = await error.context?.clone().json();
     } catch {
       /* non-JSON error body */
     }
@@ -102,7 +103,7 @@ interface AuthFlowProps {
   onComplete: () => void;
   onBack: () => void;
   /** "login" returning users unlock with their PIN — no SMS is sent. */
-  mode?: "signup" | "login";
+  mode?: ("signup" | "login") | undefined;
 }
 
 const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
@@ -207,7 +208,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
     if (digits.length > 1) {
       const fill = digits.slice(-length).length === length ? digits.slice(-length) : digits;
       const start = fill.length === length ? 0 : index;
-      for (let k = 0; k < fill.length && start + k < length; k++) next[start + k] = fill[k];
+      for (let k = 0; k < fill.length && start + k < length; k++) next[start + k] = fill[k] ?? "";
       setArr(next);
       const last = Math.min(start + fill.length, length) - 1;
       refs.current[last]?.focus();
@@ -257,7 +258,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
   const parseRetryAfter = (msg?: string): number | null => {
     if (!msg) return null;
     const m = msg.match(/(\d+)\s*second/i);
-    return m ? parseInt(m[1], 10) : null;
+    return m?.[1] ? parseInt(m[1], 10) : null;
   };
 
   const sendOtp = async (isResend = false) => {
@@ -402,7 +403,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
       try {
         const text = await navigator.clipboard?.readText?.();
         const m = text?.match(/\b(\d{6})\b/);
-        if (m) applyDetectedCode(m[1]);
+        if (m?.[1]) applyDetectedCode(m[1]);
       } catch {
         // clipboard permission denied — user can still type or paste
       }
@@ -445,6 +446,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
       const t = setTimeout(() => handlePinSubmit(), 180);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [step, isPinFilled]);
 
   // Auto-advance: confirm PIN entered → validate immediately
@@ -454,6 +456,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
       const t = setTimeout(() => handleConfirmPinSubmit(), 60);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [step, isConfirmFilled]);
 
   const handleUnlockSubmit = async (code: string) => {
@@ -476,6 +479,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
       const t = setTimeout(() => handleUnlockSubmit(unlockPin.join("")), 80);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [step, unlockPin]);
 
   // Returning users who enabled biometrics: prompt fingerprint/Face ID
@@ -509,7 +513,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
     const steps: AuthStep[] = ["phone", "otp", "pin", "confirm-pin", "biometric"];
     const idx = steps.indexOf(step);
     if (idx === 0) onBack();
-    else setStep(steps[idx - 1]);
+    else setStep(steps[idx - 1] ?? "phone");
   };
 
   return (
@@ -543,7 +547,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
               {unlockPin.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => (unlockRefs.current[i] = el)}
+                  ref={(el) => { (unlockRefs.current[i] = el); }}
                   type="password"
                   inputMode="numeric"
                   maxLength={1}
@@ -553,7 +557,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                     handleCodeInput(e.target.value, i, unlockPin, setUnlockPin, unlockRefs, 4);
                   }}
                   onKeyDown={(e) => handleKeyDown(e, i, unlockPin, setUnlockPin, unlockRefs)}
-                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors outline-none ${
+                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors outline-hidden ${
                     unlockError
                       ? "border-destructive bg-destructive/5 text-destructive"
                       : digit
@@ -622,7 +626,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                 placeholder="712 345 678"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="flex-1 text-lg font-semibold bg-transparent outline-none text-foreground placeholder:text-muted-foreground/50"
+                className="flex-1 text-lg font-semibold bg-transparent outline-hidden text-foreground placeholder:text-muted-foreground/50"
                 autoFocus
               />
             </div>
@@ -720,7 +724,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
               {otp.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => (otpRefs.current[i] = el)}
+                  ref={(el) => { (otpRefs.current[i] = el); }}
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]*"
@@ -734,7 +738,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                   value={digit}
                   onChange={(e) => handleCodeInput(e.target.value, i, otp, setOtp, otpRefs, 6)}
                   onKeyDown={(e) => handleKeyDown(e, i, otp, setOtp, otpRefs)}
-                  className={`w-12 h-14 rounded-xl text-center text-xl font-bold border-2 transition-colors bg-card outline-none ${
+                  className={`w-12 h-14 rounded-xl text-center text-xl font-bold border-2 transition-colors bg-card outline-hidden ${
                     digit ? "border-primary text-foreground" : "border-border text-muted-foreground"
                   }`}
                   autoFocus={i === 0}
@@ -798,14 +802,14 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
               {pin.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => (pinRefs.current[i] = el)}
+                  ref={(el) => { (pinRefs.current[i] = el); }}
                   type="password"
                   inputMode="numeric"
                   maxLength={1}
                   value={digit}
                   onChange={(e) => handleCodeInput(e.target.value, i, pin, setPin, pinRefs, 4)}
                   onKeyDown={(e) => handleKeyDown(e, i, pin, setPin, pinRefs)}
-                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors bg-card outline-none ${
+                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors bg-card outline-hidden ${
                     digit ? "border-primary" : "border-border"
                   }`}
                   autoFocus={i === 0}
@@ -832,7 +836,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
               {confirmPin.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => (confirmPinRefs.current[i] = el)}
+                  ref={(el) => { (confirmPinRefs.current[i] = el); }}
                   type="password"
                   inputMode="numeric"
                   maxLength={1}
@@ -842,7 +846,7 @@ const AuthFlow = ({ onComplete, onBack, mode = "signup" }: AuthFlowProps) => {
                     handleCodeInput(e.target.value, i, confirmPin, setConfirmPin, confirmPinRefs, 4);
                   }}
                   onKeyDown={(e) => handleKeyDown(e, i, confirmPin, setConfirmPin, confirmPinRefs)}
-                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors outline-none ${
+                  className={`w-14 h-16 rounded-xl text-center text-2xl font-bold border-2 transition-colors outline-hidden ${
                     pinError
                       ? "border-destructive bg-destructive/5 text-destructive"
                       : digit

@@ -34,9 +34,9 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
 
   if (!list || list.length === 0) return null;
 
-  const update = async (ids: string[], patch: { status?: "active" | "rented"; busy_until?: string | null; job_capacity?: number; availability_confirmed_at?: string }, ok: string) => {
+  const update = async (ids: string[], patch: { status?: ("active" | "rented") | undefined; busy_until?: (string | null) | undefined; job_capacity?: (number) | undefined; availability_confirmed_at?: (string) | undefined }, ok: string) => {
     setSaving(true);
-    const { error } = await supabase.from("listings").update(patch).in("id", ids);
+    const { error } = await supabase.from("listings").update({ ...(patch.status !== undefined ? {status: patch.status} : {}), ...(patch.busy_until !== undefined ? {busy_until: patch.busy_until} : {}), ...(patch.job_capacity !== undefined ? {job_capacity: patch.job_capacity} : {}), ...(patch.availability_confirmed_at !== undefined ? {availability_confirmed_at: patch.availability_confirmed_at} : {}) }).in("id", ids);
     setSaving(false);
     if (error) {
       toast.error(error.message.startsWith("LISTING_LIMIT") ? translate(isDesktopWindow() ? DESKTOP_PLAN_NOTICE : "Your plan's active-listing limit is reached. Upgrade or mark another listing taken first.") : error.message);
@@ -50,7 +50,7 @@ const MyLiveListings = ({ kind }: { kind: "homes" | "services" }) => {
     const ids = list.filter((l) => l.status === "active").map((l) => l.id);
     if (!ids.length) return null;
     const busyUntil = list.map((l) => l.busy_until).filter((b): b is string => !!b && new Date(b).getTime() > Date.now()).sort().pop();
-    const cap = list[0].job_capacity ?? 1;
+    const cap = list[0]?.job_capacity ?? 1;
     const setBusy = (until: Date | null) => update(ids, { busy_until: until ? until.toISOString() : null }, until ? "You're shown as busy. Clients see free providers first." : "You're shown as available");
     return (
       <section className="bg-card rounded-2xl card-shadow p-4 mb-5">

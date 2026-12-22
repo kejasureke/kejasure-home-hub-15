@@ -81,7 +81,7 @@ const BlurImage = ({
           {/* Corner logo badge */}
           <div
             aria-hidden
-            className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/85 backdrop-blur-[2px] shadow-sm"
+            className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/85 backdrop-blur-[2px] shadow-xs"
           >
             <img src={logoIconGreen} alt="" className="w-3 h-3" draggable={false} />
             <span className="text-[8px] font-bold tracking-wide">

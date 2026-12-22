@@ -9,7 +9,7 @@ import StoreCheckout from "./StoreCheckout";
 
 interface BoostListingFlowProps {
   onBack: () => void;
-  role?: string;
+  role?: (string) | undefined;
 }
 
 type BoostKind = "silver" | "gold" | "hotdeal";
@@ -31,8 +31,8 @@ const roleCopy: Record<string, { item: string; badge: string; hot: string; hotDe
 
 const getBoostPlans = (role: string) => {
   const r = BOOST_PRICES[role] ? role : "landlord";
-  const [silver, gold, hot] = BOOST_PRICES[r];
-  const c = roleCopy[r];
+  const [silver, gold, hot] = (BOOST_PRICES[r] ?? BOOST_PRICES["landlord"]!);
+  const c = roleCopy[r] ?? roleCopy["landlord"]!;
   return [
     {
       kind: "silver" as BoostKind,
@@ -63,7 +63,7 @@ interface MyListing { id: string; title: string; views: number; status: string }
 
 const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) => {
   const boostPlans = getBoostPlans(role);
-  const itemWord = (roleCopy[role] ?? roleCopy.landlord).item;
+  const itemWord = (roleCopy[role] ?? roleCopy["landlord"]!).item;
   const { closing, triggerClose } = useOverlayClose(onBack);
   const [selectedListing, setSelectedListing] = useState<string | null>(null);
   const [selectedBoost, setSelectedBoost] = useState(1);
@@ -93,6 +93,7 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
 
   if (showPayment && selectedListing) {
     const b = boostPlans[selectedBoost];
+    if (!b) return null;
     return <StoreCheckout kind="boost" role={role} boostKind={b.kind} planName={b.name} listingId={selectedListing} onClose={() => setShowPayment(false)} />;
   }
 
@@ -246,7 +247,7 @@ const BoostListingFlow = ({ onBack, role = "landlord" }: BoostListingFlowProps) 
               className="w-full py-4 rounded-xl gradient-premium text-sm font-bold text-accent-foreground active:scale-[0.98] transition-transform flex items-center justify-center gap-2 mb-3"
             >
               <Zap className="w-4 h-4" />
-              Boost for KES {boostPlans[selectedBoost].price}
+              Boost for KES {boostPlans[selectedBoost]?.price}
             </button>
             <p className="text-center text-[10px] text-muted-foreground">
               One-time purchase · Starts immediately

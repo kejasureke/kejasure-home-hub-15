@@ -6,9 +6,9 @@ import { isDesktopWindow, useDesktopMode } from "@/lib/desktopMode";
 interface PullToRefreshProps {
   onRefresh: () => void | Promise<void>;
   children: ReactNode;
-  className?: string;
+  className?: (string) | undefined;
   /** Pixel distance the user must pull to trigger a refresh. */
-  threshold?: number;
+  threshold?: (number) | undefined;
 }
 
 /**
@@ -44,6 +44,8 @@ const PullToRefresh = ({
   };
 
   const onTouchStart = useCallback((e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     if (isDesktopWindow()) return;
     if (refreshing) return;
     if (!atTop(e.target)) return;
@@ -53,6 +55,8 @@ const PullToRefresh = ({
   }, [refreshing]);
 
   const onTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     if (!armed.current || startY.current === null) return;
     const dy = e.touches[0].clientY - startY.current;
     if (dy <= 0) {

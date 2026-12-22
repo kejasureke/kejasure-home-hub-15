@@ -5,8 +5,8 @@ import logoIcon from "@/assets/logo-icon-green.png";
 
 interface WelcomeScreensProps {
   onComplete: () => void;
-  onSkip?: () => void;
-  onLogin?: () => void;
+  onSkip?: (() => void) | undefined;
+  onLogin?: (() => void) | undefined;
 }
 
 const slides = [
@@ -45,6 +45,7 @@ const slides = [
 const SWIPE_THRESHOLD = 50;
 
 const WelcomeScreens = ({ onComplete, onSkip, onLogin }: WelcomeScreensProps) => {
+
   useLanguage();
   const [current, setCurrent] = useState(0);
   const [swiped, setSwiped] = useState(false);
@@ -55,7 +56,7 @@ const WelcomeScreens = ({ onComplete, onSkip, onLogin }: WelcomeScreensProps) =>
 
   const isLast = current === slides.length - 1;
   const isFirst = current === 0;
-  const slide = slides[current];
+  const slide = slides[current] ?? slides[0]!;
 
   useEffect(() => {
     const t = setTimeout(() => setHintTimedOut(true), 6000);
@@ -73,11 +74,15 @@ const WelcomeScreens = ({ onComplete, onSkip, onLogin }: WelcomeScreensProps) =>
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
     swipeHandled.current = false;
   };
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     if (touchStartX.current === null || touchStartY.current === null || swipeHandled.current) return;
     const dx = e.touches[0].clientX - touchStartX.current;
     const dy = e.touches[0].clientY - touchStartY.current;

@@ -3,9 +3,9 @@ import { useState, useRef, useCallback } from "react";
 interface BeforeAfterSliderProps {
   beforeImage: string;
   afterImage: string;
-  beforeLabel?: string;
-  afterLabel?: string;
-  height?: string;
+  beforeLabel?: (string) | undefined;
+  afterLabel?: (string) | undefined;
+  height?: (string) | undefined;
 }
 
 const BeforeAfterSlider = ({
@@ -49,8 +49,12 @@ const BeforeAfterSlider = ({
       onMouseMove={(e) => handleMove(e.clientX)}
       onMouseUp={handleEnd}
       onMouseLeave={handleEnd}
-      onTouchStart={(e) => handleStart(e.touches[0].clientX)}
-      onTouchMove={(e) => handleMove(e.touches[0].clientX)}
+      onTouchStart={(e) => {
+    if (!e.touches[0]) return;
+ if(e.touches[0]) handleStart(e.touches[0].clientX); }}
+      onTouchMove={(e) => {
+    if (!e.touches[0]) return;
+ if(e.touches[0]) handleMove(e.touches[0].clientX); }}
       onTouchEnd={handleEnd}
     >
       {/* After (full background) */}

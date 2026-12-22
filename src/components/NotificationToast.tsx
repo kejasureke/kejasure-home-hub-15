@@ -23,7 +23,7 @@ const colorMap: Record<InAppAlert["type"], string> = {
 interface Props {
   alert: InAppAlert;
   onDismiss: () => void;
-  onTap?: () => void;
+  onTap?: (() => void) | undefined;
 }
 
 const SWIPE_THRESHOLD = 80;
@@ -40,6 +40,8 @@ const NotificationToast = ({ alert, onDismiss, onTap }: Props) => {
   const axis = useRef<"x" | "y" | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     startX.current = e.touches[0].clientX;
     startY.current = e.touches[0].clientY;
     swiping.current = false;
@@ -47,6 +49,8 @@ const NotificationToast = ({ alert, onDismiss, onTap }: Props) => {
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     const dx = e.touches[0].clientX - startX.current;
     const dy = e.touches[0].clientY - startY.current;
 

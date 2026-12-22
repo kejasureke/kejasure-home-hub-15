@@ -13,7 +13,7 @@ type PortfolioItem = {
   rating: number;
   reviews: number;
   photos: string[];
-  beforeAfter?: { before: string; after: string };
+  beforeAfter?: ({ before: string; after: string }) | undefined;
 };
 
 const loadPortfolio = (fallback: PortfolioItem[]): PortfolioItem[] => {
@@ -267,7 +267,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
       if (fromIdx === -1 || toIdx === -1) return prev;
       const next = [...prev];
       const [moved] = next.splice(fromIdx, 1);
-      next.splice(toIdx, 0, moved);
+      if (moved) next.splice(toIdx, 0, moved);
       return next;
     });
     toast.success("Portfolio reordered");
@@ -584,7 +584,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                       onClick={() => setCategoryFilter(cat)}
                       className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 ${
                         active
-                          ? "bg-primary text-primary-foreground shadow-sm"
+                          ? "bg-primary text-primary-foreground shadow-xs"
                           : "bg-card text-foreground border border-border hover:bg-secondary"
                       }`}
                     >
@@ -673,7 +673,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                           <span className="text-xs font-semibold">{p.rating}</span>
                         </div>
                         <button
-                          onClick={() => idx > 0 && reorderPortfolio(p.id, filteredPortfolio[idx - 1].id)}
+                          onClick={() => idx > 0 && reorderPortfolio(p.id, filteredPortfolio[idx - 1]?.id ?? p.id)}
                           disabled={idx === 0}
                           className="p-1 rounded-lg bg-secondary active:scale-90 transition-transform disabled:opacity-30"
                           aria-label="Move up"
@@ -681,7 +681,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                           <ChevronLeft className="w-3 h-3 rotate-90" />
                         </button>
                         <button
-                          onClick={() => idx < filteredPortfolio.length - 1 && reorderPortfolio(p.id, filteredPortfolio[idx + 1].id)}
+                          onClick={() => idx < filteredPortfolio.length - 1 && reorderPortfolio(p.id, filteredPortfolio[idx + 1]?.id ?? p.id)}
                           disabled={idx === filteredPortfolio.length - 1}
                           className="p-1 rounded-lg bg-secondary active:scale-90 transition-transform disabled:opacity-30"
                           aria-label="Move down"
@@ -867,7 +867,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                   value={newProjectTitle}
                   onChange={(e) => setNewProjectTitle(e.target.value)}
                   placeholder="e.g., Living Room Painting"
-                  className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                   maxLength={100}
                 />
               </div>
@@ -913,7 +913,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                       ];
                       const available = mockPhotos.filter((p) => !newProjectPhotos.includes(p));
                       if (available.length > 0) {
-                        setNewProjectPhotos((prev) => [...prev, available[Math.floor(Math.random() * available.length)]]);
+                        setNewProjectPhotos((prev) => [...prev, available[Math.floor(Math.random() * available.length)]!]);
                         toast.success("Photo added!");
                       }
                     }}
@@ -945,7 +945,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                     aria-label="Toggle before/after"
                   >
                     <span
-                      className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                      className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
                         includeBeforeAfter ? "translate-x-[18px]" : "translate-x-0.5"
                       }`}
                     />
@@ -983,7 +983,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                             <button
                               onClick={() => {
                                 const pick = slot.mocks[Math.floor(Math.random() * slot.mocks.length)];
-                                slot.setter(pick);
+                                if (pick) slot.setter(pick);
                                 toast.success(`${slot.label} photo added!`);
                               }}
                               className="w-full h-24 rounded-xl border-2 border-dashed border-muted-foreground/30 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform"
@@ -1106,7 +1106,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                   e.stopPropagation();
                   const newIdx = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
                   setLightboxIndex(newIdx);
-                  setLightboxPhoto(lightboxPhotos[newIdx]);
+                  setLightboxPhoto(lightboxPhotos[newIdx] ?? null);
                 }}
                 className="absolute left-3 z-10 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"
               >
@@ -1117,7 +1117,7 @@ const ServiceProviderDashboard = ({ onBack }: ServiceProviderDashboardProps) => 
                   e.stopPropagation();
                   const newIdx = (lightboxIndex + 1) % lightboxPhotos.length;
                   setLightboxIndex(newIdx);
-                  setLightboxPhoto(lightboxPhotos[newIdx]);
+                  setLightboxPhoto(lightboxPhotos[newIdx] ?? null);
                 }}
                 className="absolute right-3 z-10 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"
               >

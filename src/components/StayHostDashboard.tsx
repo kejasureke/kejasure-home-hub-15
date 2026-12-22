@@ -236,7 +236,7 @@ const StayHostDashboard = ({ onBack, autoOpenKYC, onKYCOpened }: StayHostDashboa
                 { label: "Blocked", color: "bg-muted-foreground/30" },
               ].map((l) => (
                 <div key={l.label} className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
-                  <div className={`w-3 h-3 rounded ${l.color}`} /> {l.label}
+                  <div className={`w-3 h-3 rounded-sm ${l.color}`} /> {l.label}
                 </div>
               ))}
             </div>

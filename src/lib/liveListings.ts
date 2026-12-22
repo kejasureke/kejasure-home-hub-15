@@ -107,14 +107,14 @@ const dataUrlToBlob = async (u: string) => (await fetch(u)).blob();
 
 /** Publish (or update) a provider's listing to their account so every renter can see and request it. */
 export async function publishListing(input: {
-  existingId?: string;
+  existingId?: (string) | undefined;
   segment: "rental" | "short_stay" | "commercial" | "corporate" | "service";
-  subcategory?: string;
+  subcategory?: (string) | undefined;
   title: string; description: string; price: number; priceUnit: "month" | "night" | "job";
   bedrooms: number; bathrooms: number; county: string; subcounty: string; estate: string;
-  lat?: number; lng?: number; amenities: string[]; rules: Record<string, unknown>;
+  lat?: (number) | undefined; lng?: (number) | undefined; amenities: string[]; rules: Record<string, unknown>;
   photos: string[];
-}): Promise<{ id?: string; error?: string; limit?: { tier: string; cap: number } }> {
+}): Promise<{ id?: (string) | undefined; error?: (string) | undefined; limit?: ({ tier: string; cap: number }) | undefined }> {
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
   if (!uid) return { error: "Sign in to publish your listing." };
@@ -133,7 +133,7 @@ export async function publishListing(input: {
   if (limitMatch) {
     const cap = Number(limitMatch[2]);
     return {
-      limit: { tier: limitMatch[1], cap },
+      limit: { tier: limitMatch[1] ?? "", cap },
       error: `Your ${limitMatch[1]} plan allows ${cap} active listing${cap === 1 ? "" : "s"}. Upgrade to add more.`,
     };
   }
@@ -145,7 +145,7 @@ export async function publishListing(input: {
     const rows: { listing_id: string; url: string; sort_order: number; is_cover: boolean }[] = [];
     for (let i = 0; i < newPhotos.length; i++) {
       try {
-        const blob = await dataUrlToBlob(newPhotos[i]);
+        const blob = await dataUrlToBlob(newPhotos[i] ?? "");
         const path = `${uid}/${id}/${Date.now()}_${i}.${blob.type.split("/")[1] || "jpg"}`;
         const up = await supabase.storage.from("listing-media").upload(path, blob, { contentType: blob.type });
         if (!up.error) rows.push({ listing_id: id, url: path, sort_order: i, is_cover: i === 0 && !isUpdate });

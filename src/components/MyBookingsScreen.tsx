@@ -16,7 +16,7 @@ import { propertyRequestCopy } from "@/lib/requestCopy";
 
 interface MyBookingsScreenProps {
   onBack: () => void;
-  onOpenChat?: (propertyId: string) => void;
+  onOpenChat?: ((propertyId: string) => void) | undefined;
 }
 
 const TABS: { id: BookingStatus | "all"; label: string }[] = [
@@ -189,7 +189,7 @@ const MyBookingsScreen = ({ onBack, onOpenChat }: MyBookingsScreenProps) => {
                                 <div className={`w-2.5 h-2.5 rounded-full transition-colors ${s.done ? "bg-trust" : "bg-border"} ${s.done && idx === steps.findIndex((x) => !x.done) - 1 ? "ring-2 ring-trust/30" : ""}`} />
                                 <span className={`text-[9px] font-semibold ${s.done ? "text-foreground" : "text-muted-foreground"}`}>{translate(s.label)}</span>
                                 {idx < steps.length - 1 && (
-                                  <div className={`flex-1 h-0.5 rounded-full ${steps[idx + 1].done ? "bg-trust" : "bg-border"}`} />
+                                  <div className={`flex-1 h-0.5 rounded-full ${steps[idx + 1]?.done ? "bg-trust" : "bg-border"}`} />
                                 )}
                               </div>
                             ))}

@@ -7,7 +7,7 @@ import { haptic } from "@/lib/despia";
 interface FullscreenImageViewerProps {
   images: string[];
   alt: string;
-  initialIndex?: number;
+  initialIndex?: (number) | undefined;
   onClose: () => void;
 }
 
@@ -54,7 +54,9 @@ const FullscreenImageViewer = ({ images, alt, initialIndex = 0, onClose }: Fulls
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length === 2) {
+    if (!e.touches[0]) return;
+
+    if (e.touches.length === 2 && e.touches[1]) {
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       pinchStart.current = Math.hypot(dx, dy);
@@ -63,7 +65,9 @@ const FullscreenImageViewer = ({ images, alt, initialIndex = 0, onClose }: Fulls
   };
 
   const onTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length === 2 && pinchStart.current != null) {
+    if (!e.touches[0]) return;
+
+    if (e.touches.length === 2 && e.touches[1] && pinchStart.current != null) {
       e.preventDefault();
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;

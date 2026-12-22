@@ -19,7 +19,7 @@ import { closeReasonLabel, fetchListingAvailability, isNightBooked, rangeHitsBoo
 interface BookingRequestModalProps {
   property: Property;
   onClose: () => void;
-  initialNote?: string;
+  initialNote?: (string) | undefined;
 }
 
 type BookingStep = "select" | "confirm" | "pending" | "accepted" | "declined";
@@ -71,7 +71,7 @@ const BookingRequestModal = ({ property, onClose, initialNote = "" }: BookingReq
     return {
       label: i === 0 ? "Today" : i === 1 ? "Tomorrow" : d.toLocaleDateString("en-KE", { weekday: "short" }),
       date: d.toLocaleDateString("en-KE", { month: "short", day: "numeric" }),
-      value: d.toISOString().split("T")[0],
+      value: d.toISOString().slice(0, 10),
     };
   });
 
@@ -158,7 +158,7 @@ const BookingRequestModal = ({ property, onClose, initialNote = "" }: BookingReq
       nightlyPrice: isShortStay ? property.price : undefined,
       cleaningFee: undefined,
       totalPrice: isShortStay ? total : undefined,
-      landlordName: host.name,
+      landlordName: host.name ?? "Provider",
       responseTime: property.landlordResponseTime,
       remoteId: data.id,
     });

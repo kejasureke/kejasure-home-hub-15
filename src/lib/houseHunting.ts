@@ -2,25 +2,25 @@ import { useSyncExternalStore } from "react";
 import type { Property } from "@/data/mockData";
 
 export interface HomeDetails {
-  availability?: "available" | "viewing" | "taken";
-  confirmedAt?: string;
-  deposit?: number;
-  agencyFee?: number;
-  agreementFee?: number;
-  otherUpfront?: number;
-  waterMonthly?: number;
-  serviceMonthly?: number;
-  parkingMonthly?: number;
-  pets?: "yes" | "no" | "ask";
-  accessible?: "yes" | "no" | "ask";
-  maxOccupants?: number;
-  moveInDate?: string;
-  stage?: string;
-  route?: string;
-  destination?: string;
-  walkMinutes?: number;
-  rideMinutes?: number;
-  fare?: number;
+  availability?: ("available" | "viewing" | "taken") | undefined;
+  confirmedAt?: (string) | undefined;
+  deposit?: (number) | undefined;
+  agencyFee?: (number) | undefined;
+  agreementFee?: (number) | undefined;
+  otherUpfront?: (number) | undefined;
+  waterMonthly?: (number) | undefined;
+  serviceMonthly?: (number) | undefined;
+  parkingMonthly?: (number) | undefined;
+  pets?: ("yes" | "no" | "ask") | undefined;
+  accessible?: ("yes" | "no" | "ask") | undefined;
+  maxOccupants?: (number) | undefined;
+  moveInDate?: (string) | undefined;
+  stage?: (string) | undefined;
+  route?: (string) | undefined;
+  destination?: (string) | undefined;
+  walkMinutes?: (number) | undefined;
+  rideMinutes?: (number) | undefined;
+  fare?: (number) | undefined;
 }
 export interface ViewingNote {
   id: string;
@@ -31,8 +31,8 @@ export interface ViewingNote {
   checks: Record<string, "good" | "concern" | "unchecked">;
   notes: string;
   photos: string[];
-  destination?: string;
-  commute?: string;
+  destination?: (string) | undefined;
+  commute?: (string) | undefined;
 }
 const EVENT = "house-hunting-updated";
 const DETAILS = "kejasure_home_details";

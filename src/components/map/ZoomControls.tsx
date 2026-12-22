@@ -49,7 +49,7 @@ const ZoomControls = ({
       )}
     </div>
 
-    <div className="absolute top-3 right-3 z-40 px-2 py-1 rounded-lg bg-card/80 shadow-sm">
+    <div className="absolute top-3 right-3 z-40 px-2 py-1 rounded-lg bg-card/80 shadow-xs">
       <span className="text-[10px] font-medium text-muted-foreground">{zoom.toFixed(1)}x</span>
     </div>
   </>

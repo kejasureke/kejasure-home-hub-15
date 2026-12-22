@@ -9,12 +9,12 @@ type VerificationStatus = "idle" | "scanning" | "complete";
 interface VerificationCheck {
   label: string;
   status: "pending" | "checking" | "pass" | "warn" | "fail";
-  detail?: string;
+  detail?: (string) | undefined;
 }
 
 interface AIPhotoVerificationProps {
   mode: VerificationMode;
-  onComplete?: (passed: boolean, score: number) => void;
+  onComplete?: ((passed: boolean, score: number) => void) | undefined;
 }
 
 const listingChecks: Omit<VerificationCheck, "status">[] = [
@@ -270,19 +270,19 @@ const AIPhotoVerification = ({ mode, onComplete }: AIPhotoVerificationProps) => 
 function getPassDetail(mode: VerificationMode, idx: number): string {
   const listing = ["Original photo confirmed", "No AI generation signatures", "No matches in image databases", "Valid EXIF & GPS data present", "No duplicate listings found", "High resolution — meets standards"];
   const identity = ["Face detected & aligned", "Live person confirmed", "98.7% biometric match", "Document OCR validated", "No spoofing artifacts", "Biometric template stored"];
-  return mode === "listing" ? listing[idx] : identity[idx];
+  return (mode === "listing" ? listing[idx] : identity[idx]) ?? "Check unavailable";
 }
 
 function getWarnDetail(mode: VerificationMode, idx: number): string {
   const listing = ["Possible filter or enhancement", "Minor AI artifacts detected", "Similar image found (65% match)", "Partial metadata available", "Similar listing in this area", "Moderate quality — acceptable"];
   const identity = ["Face partially obscured", "Low confidence — retry recommended", "82% match — manual review needed", "Minor document wear detected", "Glare detected on document", "Low quality — re-enroll suggested"];
-  return mode === "listing" ? listing[idx] : identity[idx];
+  return (mode === "listing" ? listing[idx] : identity[idx]) ?? "Check unavailable";
 }
 
 function getFailDetail(mode: VerificationMode, idx: number): string {
   const listing = ["Suspected stock photo", "AI-generated image flagged", "Exact match found in stock DB", "No metadata — likely screenshot", "Duplicate listing confirmed", "Below minimum quality threshold"];
   const identity = ["No face detected in frame", "Liveness check failed", "Biometric mismatch", "Document appears altered", "Spoofing attempt detected", "Enrollment rejected"];
-  return mode === "listing" ? listing[idx] : identity[idx];
+  return (mode === "listing" ? listing[idx] : identity[idx]) ?? "Check unavailable";
 }
 
 export default AIPhotoVerification;

@@ -3,8 +3,8 @@ import { haptic } from "@/lib/despia";
 import { isDesktopWindow } from "@/lib/desktopMode";
 
 interface Options {
-  delay?: number;
-  moveTolerance?: number;
+  delay?: (number) | undefined;
+  moveTolerance?: (number) | undefined;
 }
 
 /**
@@ -52,10 +52,14 @@ export function useLongPress(onLongPress: () => void, { delay = 450, moveToleran
   return {
     handlers: {
       onTouchStart: (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
         const t = e.touches[0];
         start(t.clientX, t.clientY);
       },
       onTouchMove: (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
         const t = e.touches[0];
         move(t.clientX, t.clientY);
       },

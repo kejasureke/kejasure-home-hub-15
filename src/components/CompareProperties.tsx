@@ -16,6 +16,7 @@ const CompareProperties = ({ properties, onClose, onRemove }: ComparePropertiesP
   if (properties.length === 0) return null;
 
   const [a, b] = properties;
+  if (!a || !b) return null;
 
   // Helper: returns "better" | "worse" | "equal" for numeric comparisons (lower is better by default)
   const compareNumeric = (
@@ -42,7 +43,7 @@ const CompareProperties = ({ properties, onClose, onRemove }: ComparePropertiesP
   type CompareRow = {
     label: string;
     render: (p: Property) => string;
-    compare?: (p: Property, other: Property) => "better" | "worse" | "equal";
+    compare?: ((p: Property, other: Property) => "better" | "worse" | "equal") | undefined;
   };
 
   const rows: CompareRow[] = [
@@ -178,11 +179,11 @@ const CompareProperties = ({ properties, onClose, onRemove }: ComparePropertiesP
               {/* Legend */}
               <div className="flex items-center gap-4 mt-3 mb-2 justify-center">
                 <div className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-sm bg-primary/20 ring-1 ring-primary/30" />
+                  <div className="w-3 h-3 rounded-xs bg-primary/20 ring-1 ring-primary/30" />
                   <span className="text-[10px] text-muted-foreground">Better</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-sm bg-destructive/20 ring-1 ring-destructive/30" />
+                  <div className="w-3 h-3 rounded-xs bg-destructive/20 ring-1 ring-destructive/30" />
                   <span className="text-[10px] text-muted-foreground">Worse</span>
                 </div>
               </div>

@@ -56,7 +56,7 @@ const AppTour = ({ onFinish }: AppTourProps) => {
   useLanguage();
   const [index, setIndex] = useState(0);
   const isLast = index === STEPS.length - 1;
-  const step = STEPS[index];
+  const step = STEPS[index] ?? STEPS[0]!;
   const Icon = step.icon;
   const progress = ((index + 1) / STEPS.length) * 100;
 

@@ -231,7 +231,7 @@ const ReviewRatingFlow = ({ onClose, targetName = "John Kamau", targetType = "la
                     value={reviewText}
                     onChange={(e) => setReviewText(e.target.value)}
                     placeholder="Share your experience... Was the listing accurate? How was the landlord's communication?"
-                    className="w-full h-32 p-3 rounded-xl bg-secondary text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+                    className="w-full h-32 p-3 rounded-xl bg-secondary text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-none"
                     maxLength={500}
                   />
                   <p className="text-[10px] text-muted-foreground text-right mt-1">{reviewText.length}/500</p>

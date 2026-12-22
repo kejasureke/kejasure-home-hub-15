@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "name": "booking-create",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "chat-send",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "listings-list",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "delete-account",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "otp-send",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "otp-verify",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "smileid-submit",
+      "classification": "internal-only, custom response",
+      "signal": "Only web-app call sites; JSON validation and non-default error status responses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "device-link",
+      "classification": "external caller",
+      "signal": "Installed desktop screens call the existing fixed Cloud URL",
+      "outcome": "left"
+    },
+    {
+      "name": "listing-image-verify",
+      "classification": "Deno-only dependency",
+      "signal": "deno.land imagescript decoder without direct npm equivalence",
+      "outcome": "left"
+    },
+    {
+      "name": "smileid-callback",
+      "classification": "webhook receiver",
+      "signal": "Smile ID signed callback",
+      "outcome": "left"
+    },
+    {
+      "name": "sms-delivery-report",
+      "classification": "webhook receiver",
+      "signal": "SMS service delivery callback with shared token",
+      "outcome": "left"
+    },
+    {
+      "name": "store-webhook",
+      "classification": "webhook receiver",
+      "signal": "RevenueCat signature/shared-secret events",
+      "outcome": "left"
+    }
+  ]
+}

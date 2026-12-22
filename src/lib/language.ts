@@ -11,7 +11,8 @@ export function readLanguage(): AppLanguage {
   catch { return "en"; }
 }
 
-let currentLanguage = readLanguage();
+// SSR and the first hydrated render share English; RootComponent restores the saved choice after hydration.
+let currentLanguage: AppLanguage = "en";
 
 export function setAppLanguage(language: AppLanguage) {
   currentLanguage = language;
@@ -36,7 +37,6 @@ export function useLanguage() {
 }
 
 if (typeof window !== "undefined") {
-  document.documentElement.lang = currentLanguage;
   window.addEventListener("storage", (event) => {
     if (event.key !== LANGUAGE_KEY && event.key !== null) return;
     currentLanguage = readLanguage();

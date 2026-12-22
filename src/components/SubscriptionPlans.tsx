@@ -13,7 +13,7 @@ import { canBuyInStore, isProviderRole, openRestorePurchases } from "@/lib/store
 
 interface SubscriptionPlansProps {
   onBack: () => void;
-  currentRole?: string;
+  currentRole?: (string) | undefined;
 }
 
 const landlordPlans = [
@@ -151,8 +151,10 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
 
   if (!planConfig) return null;
 
+  const selected = plans[selectedPlan];
+  if (!selected) return null;
   if (showPayment) {
-    return <StoreCheckout kind="subscription" role={role} planName={plans[selectedPlan].name} onClose={() => setShowPayment(false)} />;
+    return <StoreCheckout kind="subscription" role={role} planName={selected.name} onClose={() => setShowPayment(false)} />;
   }
 
 
@@ -257,10 +259,10 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
         </div>
 
         {/* CTA */}
-        {plans[selectedPlan]?.price > 0 && (
+        {selected.price > 0 && (
           <section className="mb-4 space-y-2 text-xs text-muted-foreground" aria-label={translate("Subscription terms")}>
             <h3 className="font-semibold text-foreground">
-              {translate(plans[selectedPlan].name)} · KES {plans[selectedPlan].price.toLocaleString()} / {translate("1 month")}
+              {translate(selected.name)} · KES {selected.price.toLocaleString()} / {translate("1 month")}
             </h3>
             {canBuyInStore() ? (
               <>
@@ -279,7 +281,7 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
         )}
         <Button
           onClick={() => {
-            if (plans[selectedPlan].price === 0) {
+            if (selected.price === 0) {
               toast({ title: translate("You're on the Free plan"), description: translate("Free forever — upgrade anytime for more listings and boosts.") });
               return;
             }
@@ -288,9 +290,9 @@ const SubscriptionPlans = ({ onBack, currentRole }: SubscriptionPlansProps) => {
           className="w-full h-auto min-h-12 py-4 whitespace-normal gradient-trust text-sm font-bold text-primary-foreground active:scale-[0.98] transition-transform gap-2 mb-3"
         >
           <Zap className="w-4 h-4" />
-          {plans[selectedPlan].price === 0
+          {selected.price === 0
             ? translate("Continue on Free")
-            : `${translate("Subscribe")} — KES ${plans[selectedPlan].price.toLocaleString()}${translate(plans[selectedPlan].duration)}`}
+            : `${translate("Subscribe")} — KES ${selected.price.toLocaleString()}${translate(selected.duration)}`}
         </Button>
 
         <p className="text-center text-[10px] text-muted-foreground">

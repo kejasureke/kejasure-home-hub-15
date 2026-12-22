@@ -2,8 +2,8 @@
 
 ## Safe areas / status bar
 - Paid-access plan pickers must open in a body-level modal portal with their own scroll area and sticky back bar, so transformed listing containers cannot clip them or lose the reading position.
-- Every full-screen overlay, sticky top header, and back-button bar must include safe-area top padding: use `pt-safe` (1.5rem base) or `pt-safe-compact` (0.75rem base) from `src/index.css` — never bare `pt-4`/`py-3` on an element that sits at the viewport top, or it hides under the phone's status bar in the Despia webview.
-- `index.html` viewport meta must keep `viewport-fit=cover` (needed for `env(safe-area-inset-*)` to report real values).
+- Every full-screen overlay, sticky top header, and back-button bar must include safe-area top padding: use `pt-safe` (1.5rem base) or `pt-safe-compact` (0.75rem base) from `src/styles.css` — never bare `pt-4`/`py-3` on an element that sits at the viewport top, or it hides under the phone's status bar in the Despia webview.
+- Root head viewport meta must keep `viewport-fit=cover` (needed for `env(safe-area-inset-*)` to report real values).
 - Despia editor status bar settings: Fullscreen Mode ON + Auto-Inject Safe Area OFF. The app applies `var(--safe-area-top)` itself; Despia injects the variables in every webview (leaving Auto-Inject on with Fullscreen on causes double padding).
 
 ## Despia wrapper
@@ -75,3 +75,6 @@
 ## Rental trust signals
 - Availability confirmations (listings.availability_confirmed_at, 7-day freshness) and reply badges (provider_response_stats, min 3 real answers) are server-backed; never invent response times.
 - Despia sets html[data-in-app] to drop website-only behaviour.
+
+## Framework
+- Use TanStack file routes and router-compat; preserve AppShell access gates to keep existing navigation.

@@ -19,9 +19,9 @@ export interface ChatContact {
   online: boolean;
   verified: boolean;
   role: "landlord" | "tenant" | "agent" | "service" | "host";
-  pinned?: boolean;
-  muted?: boolean;
-  property?: string;
+  pinned?: (boolean) | undefined;
+  muted?: (boolean) | undefined;
+  property?: (string) | undefined;
 }
 
 interface ChatListProps {
@@ -293,7 +293,7 @@ const ChatList = ({ onOpenChat }: ChatListProps) => {
             placeholder={translate("Search chats, people, properties...")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 rounded-xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full pl-10 pr-4 py-3 rounded-xl bg-card card-shadow text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
           />
         </div>
 
@@ -433,7 +433,7 @@ const ChatList = ({ onOpenChat }: ChatListProps) => {
                   value={newChatSearch}
                   onChange={(e) => setNewChatSearch(e.target.value)}
                   autoFocus
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-secondary text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>
@@ -530,8 +530,8 @@ const SwipeableChatRow = ({ children, onArchive }: { children: React.ReactNode; 
       </div>
       <div
         style={{ transform: `translateX(${dx}px)`, transition: startX.current == null ? "transform 0.2s ease-out" : "none" }}
-        onTouchStart={(e) => onStart(e.touches[0].clientX)}
-        onTouchMove={(e) => onMove(e.touches[0].clientX)}
+        onTouchStart={(e) => { if(e.touches[0]) onStart(e.touches[0].clientX); }}
+        onTouchMove={(e) => { if(e.touches[0]) onMove(e.touches[0].clientX); }}
         onTouchEnd={onEnd}
       >
         {children}

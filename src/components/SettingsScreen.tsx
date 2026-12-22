@@ -1,3 +1,4 @@
+import { invokeAppService } from "@/lib/appServices";
 import { translate, useLanguage } from "@/lib/language";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Bell, Lock, Globe, Trash2, Moon, Sun, Eye, Shield, ChevronRight, ToggleLeft, ToggleRight, Smartphone, MapPin, Volume2, Share2 } from "lucide-react";
@@ -35,7 +36,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
   const deleteMyAccount = async () => {
     setDeleting(true);
     if (!await confirmDesktopAction("Confirm account deletion")) { setDeleting(false); return; }
-    const { error } = await supabase.functions.invoke("delete-account", { body: { confirm: "DELETE" } });
+    const { error } = await invokeAppService("delete-account", { body: { confirm: "DELETE" } });
     if (error) { setDeleting(false); toast({ title: "Couldn't delete account", description: "Please try again." }); return; }
     await supabase.auth.signOut();
     localStorage.clear();
@@ -265,7 +266,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value === "sw" ? "sw" : "en")}
-                className="text-xs font-semibold bg-secondary rounded-lg px-3 py-1.5 text-foreground border-none focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="text-xs font-semibold bg-secondary rounded-lg px-3 py-1.5 text-foreground border-none focus:outline-hidden focus:ring-2 focus:ring-primary/20"
               >
                 <option value="en">English</option>
                 <option value="sw">Kiswahili</option>
@@ -452,7 +453,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
                     setOtpInput(e.target.value.replace(/\D/g, "").slice(0, 6));
                     setPinError("");
                   }}
-                  className="w-full text-center text-2xl tracking-[0.4em] font-bold bg-secondary rounded-xl py-4 mb-2 border-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full text-center text-2xl tracking-[0.4em] font-bold bg-secondary rounded-xl py-4 mb-2 border-none focus:outline-hidden focus:ring-2 focus:ring-primary/30"
                   placeholder="••••••"
                 />
                 {pinError && <p className="text-xs text-destructive text-center mb-2">{translate(pinError)}</p>}
@@ -494,7 +495,7 @@ const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
                     else if (pinStep === "new") setNewPin(v);
                     else setConfirmPin(v);
                   }}
-                  className="w-full text-center text-3xl tracking-[0.6em] font-bold bg-secondary rounded-xl py-4 mb-2 border-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full text-center text-3xl tracking-[0.6em] font-bold bg-secondary rounded-xl py-4 mb-2 border-none focus:outline-hidden focus:ring-2 focus:ring-primary/30"
                   placeholder="••••"
                 />
                 {pinError && <p className="text-xs text-destructive text-center mb-2">{translate(pinError)}</p>}

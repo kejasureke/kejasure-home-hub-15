@@ -299,7 +299,7 @@ const ExploreScreen = ({ initialSearch = "" }: ExploreScreenProps) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={isServices ? translate("Search providers, category, area...") : translate("Search by name, estate, or landmark...")}
-            className={`w-full pl-10 pr-4 rounded-xl bg-card card-shadow placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 ${showingResults || searchQuery ? "py-3.5 text-sm" : "py-2 text-xs"}`}
+            className={`w-full pl-10 pr-4 rounded-xl bg-card card-shadow placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 ${showingResults || searchQuery ? "py-3.5 text-sm" : "py-2 text-xs"}`}
           />
         </div>
       </div>

@@ -32,12 +32,16 @@ const SwipeableNotification = ({ notification, onDismiss, onTap }: Props) => {
   const swiping = useRef(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     startX.current = e.touches[0].clientX;
     currentX.current = startX.current;
     swiping.current = false;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
+    if (!e.touches[0]) return;
+
     const dx = e.touches[0].clientX - startX.current;
     if (dx < -10) swiping.current = true;
     const clamped = Math.max(Math.min(dx, 0), -120);

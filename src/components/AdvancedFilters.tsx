@@ -222,7 +222,7 @@ const AdvancedFilters = ({
                   value={local.minSqft || ""}
                   onChange={(e) => setLocal((f) => ({ ...f, minSqft: Number(e.target.value) || 0 }))}
                   placeholder="0"
-                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <div className="flex items-end pb-2.5 text-muted-foreground">–</div>
@@ -233,7 +233,7 @@ const AdvancedFilters = ({
                   value={local.maxSqft || ""}
                   onChange={(e) => setLocal((f) => ({ ...f, maxSqft: Number(e.target.value) || 0 }))}
                   placeholder={translate("No limit")}
-                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>
@@ -274,7 +274,7 @@ const AdvancedFilters = ({
                   value={local.minPrice || ""}
                   onChange={(e) => setLocal((f) => ({ ...f, minPrice: Number(e.target.value) || 0 }))}
                   placeholder="0"
-                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <div className="flex items-end pb-2.5 text-muted-foreground">–</div>
@@ -285,7 +285,7 @@ const AdvancedFilters = ({
                   value={local.maxPrice >= 500000 ? "" : local.maxPrice}
                   onChange={(e) => setLocal((f) => ({ ...f, maxPrice: Number(e.target.value) || 500000 }))}
                   placeholder={translate("No limit")}
-                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full px-3 py-2.5 rounded-xl bg-secondary text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>
@@ -339,7 +339,7 @@ const AdvancedFilters = ({
                   }`}
                 >
                   <div
-                    className={`absolute top-0.5 w-5 h-5 rounded-full bg-card shadow transition-transform ${
+                    className={`absolute top-0.5 w-5 h-5 rounded-full bg-card shadow-sm transition-transform ${
                       local[toggle.key] ? "translate-x-[22px]" : "translate-x-0.5"
                     }`}
                   />

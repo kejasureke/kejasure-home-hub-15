@@ -11,7 +11,7 @@ import { translate, useLanguage } from "@/lib/language";
 
 interface KYCVerificationFlowProps {
   onClose: (completed?: boolean) => void;
-  activeRole?: string;
+  activeRole?: (string) | undefined;
 }
 
 type VerificationCategory = "tenant" | "individual" | "business";
@@ -378,7 +378,7 @@ const KYCVerificationFlow = ({ onClose, activeRole = "tenant" }: KYCVerification
                   inputMode={docType === "passport" ? "text" : "numeric"}
                   placeholder={docType === "passport" ? "AK1234567" : "12345678"}
                   maxLength={20}
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm font-medium tracking-wide outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm font-medium tracking-wide outline-hidden focus:border-primary"
                 />
                 <p className="text-[10px] text-muted-foreground mt-1.5">
                   Must match the number printed on your document — smile.id checks it against the national register.

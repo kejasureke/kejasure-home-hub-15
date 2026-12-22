@@ -25,7 +25,7 @@ const normalisePhone = (s: string) => {
 
 type Result =
   | { kind: "listing"; title: string; level: "low" | "medium" | "high"; label: string; flags: string[] }
-  | { kind: "phone"; flagged: boolean; reports?: number; reason?: string; phone: string }
+  | { kind: "phone"; flagged: boolean; reports?: (number) | undefined; reason?: (string) | undefined; phone: string }
   | { kind: "unknown" };
 
 const ScamCheckScreen = ({ onBack }: { onBack: () => void }) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { removeAccountData } from "../../supabase/functions/delete-account/cleanup";
+import { removeAccountData } from "./cloud-services/cleanup";
 
 function fixture(failTable?: string) {
   const calls: { table: string; operation: string; column?: string; value?: unknown }[] = [];

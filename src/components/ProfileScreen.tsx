@@ -233,7 +233,7 @@ const ProfileScreen = () => {
                 </div>
               )}
               {!isTenant && (
-                <div className="absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full bg-card text-[9px] font-bold text-primary shadow-sm border border-border">
+                <div className="absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full bg-card text-[9px] font-bold text-primary shadow-xs border border-border">
                   {completed}/{tiers.length}
                 </div>
               )}
@@ -250,7 +250,7 @@ const ProfileScreen = () => {
                 onKeyDown={(e) => e.key === "Enter" && submitName()}
                 placeholder={translate("First and last name")}
                 maxLength={60}
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-secondary text-sm font-semibold outline-none focus:ring-2 focus:ring-primary/30"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-secondary text-sm font-semibold outline-hidden focus:ring-2 focus:ring-primary/30"
               />
               <button
                 onClick={submitName}
