@@ -70,6 +70,7 @@ export interface GetMyProfileOutput {
   phone: string | null;
   phoneVerified: boolean;
   idVerified: boolean;
+  businessVerified: boolean;
   roles: string[];
 }
 export function getMyProfile(): Promise<GetMyProfileOutput> {

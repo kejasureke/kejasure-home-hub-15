@@ -101,6 +101,9 @@ export default function RootLayout() {
                         name="delete-account"
                         options={{ presentation: "modal", headerShown: true, title: "Delete account" }}
                       />
+                      <Stack.Screen name="saved-searches" options={{ headerShown: true, title: "Saved Searches" }} />
+                      <Stack.Screen name="settings" options={{ headerShown: true, title: "Settings" }} />
+                      <Stack.Screen name="help" options={{ headerShown: true, title: "Help & Support" }} />
                       <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
                       <Stack.Screen name="new-message" options={{ presentation: "modal", headerShown: true, title: "New Message" }} />
                       <Stack.Screen name="chat-actions" options={{ presentation: "modal", headerShown: true, title: "Chat" }} />

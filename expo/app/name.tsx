@@ -9,6 +9,7 @@ import { Text } from "@/components/ui/Text";
 import { reasonFor } from "@/lib/account";
 import { getMyProfile, updateMyName } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
+import { hasFirstAndLast } from "@/lib/profile";
 import { space, useThemeColors } from "@/lib/theme";
 
 export default function NameScreen() {
@@ -27,8 +28,8 @@ export default function NameScreen() {
 
   const save = () => {
     const clean = name.trim();
-    if (clean.length < 2) {
-      setProblem("Enter the name providers should see.");
+    if (!hasFirstAndLast(clean)) {
+      setProblem("Enter your first and last name.");
       return;
     }
     setBusy(true);
@@ -49,12 +50,13 @@ export default function NameScreen() {
         contentContainerStyle={{ ...readable, padding: space.margin, paddingBottom: space.group + insets.bottom, gap: space.item }}
       >
         <Text className="text-[17px] text-muted-foreground">
-          Landlords, hosts and service providers see your first name when you send a request.
+          Use your real first and last name — it can't be changed later. Landlords, hosts and service providers see your first
+          name when you send a request.
         </Text>
         <Input
           value={name}
           onChangeText={setName}
-          placeholder="Full name"
+          placeholder="First and last name"
           accessibilityLabel="Full name"
           textContentType="name"
           autoComplete="name"

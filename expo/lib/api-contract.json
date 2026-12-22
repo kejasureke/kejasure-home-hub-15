@@ -136,6 +136,9 @@
           "idVerified": {
             "type": "boolean"
           },
+          "businessVerified": {
+            "type": "boolean"
+          },
           "roles": {
             "type": "array",
             "items": {
@@ -148,6 +151,7 @@
           "phone",
           "phoneVerified",
           "idVerified",
+          "businessVerified",
           "roles"
         ],
         "additionalProperties": false
@@ -620,7 +624,7 @@
     "src/routes/api/public/links.ts": "sha256:19508b624dd436e92ea5efa6458aec21e2e22b16197aceb129565ac9fcfe6b54",
     "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
-    "src/routes/api/public/me.ts": "sha256:7400fdbbb192a3ac547d3dcb859eab4a639c6f55bb0696fb6a334ede6b94d43f",
+    "src/routes/api/public/me.ts": "sha256:6c3720c10984850a9227fb3fa305b6e6b7337283c4bc482e195a1cfbbbc5c933",
     "src/routes/api/public/messages.$id.report.ts": "sha256:e17e2f69681a82801f20a741fe0d4c9902bd0e9e72a7dfd13d35d5b49a470e27",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }

@@ -9,6 +9,7 @@ const Profile = z.object({
   phone: z.string().nullable(),
   phoneVerified: z.boolean(),
   idVerified: z.boolean(),
+  businessVerified: z.boolean(),
   roles: z.array(z.string()),
 });
 
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/api/public/me")({
         output: Profile,
         handler: async ({ supabase, userId }) => {
           const [profile, roles] = await Promise.all([
-            supabase.from("profiles").select("full_name, phone, phone_verified, id_verified").eq("id", userId).maybeSingle(),
+            supabase.from("profiles").select("full_name, phone, phone_verified, id_verified, business_verified").eq("id", userId).maybeSingle(),
             supabase.from("user_roles").select("role").eq("user_id", userId),
           ]);
           if (profile.error) throw profile.error;
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/api/public/me")({
             phone: profile.data?.phone ?? null,
             phoneVerified: profile.data?.phone_verified ?? false,
             idVerified: profile.data?.id_verified ?? false,
+            businessVerified: profile.data?.business_verified ?? false,
             roles: (roles.data ?? []).map((row) => String(row.role)),
           };
         },

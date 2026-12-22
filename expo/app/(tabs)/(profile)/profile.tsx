@@ -1,36 +1,48 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
+import { SymbolView } from "expo-symbols";
 import { useCallback, useState } from "react";
-import { Platform, ScrollView, View } from "react-native";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { Row } from "@/components/Row";
+import { MenuRow, ModeSwitcher, Socials, VerificationRing } from "@/components/profile/Parts";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { formatPhone, initials, reasonFor, signOut, useSession } from "@/lib/account";
-import { getAppLinks, getMyProfile, type GetMyProfileOutput } from "@/lib/api.gen";
+import { formatPhone, reasonFor, signOut, useSession } from "@/lib/account";
+import { getMyProfile, type GetMyProfileOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
-import { space } from "@/lib/theme";
+import { isFullyVerified, menu, ringProgress, verificationTiers } from "@/lib/profile";
+import { setMode, useMode } from "@/lib/role";
+import { symbolProps } from "@/lib/symbols";
+import { space, useThemeColors } from "@/lib/theme";
 
-const roleNames: Record<string, string> = {
-  tenant: "Tenant",
-  landlord: "Landlord",
-  agency: "Agency",
-  host: "Short-stay host",
-  service_provider: "Service provider",
-  admin: "Admin",
-};
+const firstTwoInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const toast = useToast();
+  const mode = useMode();
   const { session, loading } = useSession();
   const [profile, setProfile] = useState<GetMyProfileOutput | null>(null);
+  const [failed, setFailed] = useState(false);
   const signedIn = session !== null;
+
+  const load = useCallback(() => {
+    setFailed(false);
+    getMyProfile()
+      .then(setProfile)
+      .catch(() => setFailed(true));
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -38,20 +50,16 @@ export default function ProfileScreen() {
         setProfile(null);
         return;
       }
-      getMyProfile()
-        .then(setProfile)
-        .catch((error: unknown) => toast.show({ message: reasonFor(error, "Your profile could not be loaded.") }));
-    }, [signedIn, toast]),
+      load();
+    }, [signedIn, load]),
   );
 
-  const open = (page: "privacy" | "terms") => {
-    getAppLinks()
-      .then((links) => WebBrowser.openBrowserAsync(links[page]))
-      .catch((error: unknown) => toast.show({ message: reasonFor(error, "That page could not be opened.") }));
-  };
-
-  const name = profile?.fullName?.trim() || "Add your name";
-  const role = profile?.roles.map((r) => roleNames[r] ?? "Member").join(" · ");
+  const name = profile?.fullName?.trim() ?? "";
+  const isTenant = mode === "tenant";
+  // Anyone signed in got here through an SMS code.
+  const verified = { phone: true, id: profile?.idVerified ?? false, business: profile?.businessVerified ?? false };
+  const tiers = verificationTiers(mode, verified);
+  const ring = ringProgress(tiers);
 
   return (
     <ScrollView
@@ -61,19 +69,61 @@ export default function ProfileScreen() {
         paddingHorizontal: space.margin,
         paddingTop: space.stack,
         paddingBottom: space.group + clearance + (Platform.OS === "web" ? insets.bottom : 0),
+        gap: space.inset,
       }}
     >
-      {loading ? (
-        <View className="h-[72px] rounded-control bg-muted" accessibilityLabel="Loading" />
+      {loading || (signedIn && !profile && !failed) ? (
+        <View className="flex-row items-center gap-inset" accessibilityLabel="Loading">
+          <View className="h-[64px] w-[64px] rounded-control bg-muted" />
+          <View className="flex-1 gap-stack">
+            <View className="h-[18px] w-1/2 rounded-control bg-muted" />
+            <View className="h-[14px] w-2/3 rounded-control bg-muted" />
+          </View>
+        </View>
+      ) : signedIn && failed ? (
+        <View className="gap-stack">
+          <Text className="text-[17px]">Your profile could not be loaded.</Text>
+          <Button variant="tinted" onPress={load}>
+            Retry
+          </Button>
+        </View>
       ) : signedIn ? (
         <View className="flex-row items-center gap-inset">
-          <View className="h-[64px] w-[64px] items-center justify-center rounded-full bg-primary">
-            <Text className="text-[22px] font-bold text-primary-foreground">{initials(profile?.fullName ?? "")}</Text>
+          <View
+            accessible
+            accessibilityLabel={`Verification: ${ring.completed} of ${ring.total} complete`}
+          >
+            <VerificationRing
+              initials={firstTwoInitials(name)}
+              share={ring.share}
+              verified={isFullyVerified(mode, verified)}
+              count={isTenant ? undefined : `${ring.completed}/${ring.total}`}
+            />
           </View>
           <View className="flex-1 gap-inline">
-            <Text className="text-[22px] font-bold">{profile ? name : " "}</Text>
+            {name ? (
+              <Text className="text-[20px] font-bold">{name}</Text>
+            ) : (
+              <View>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push("/name")}
+                  className="min-h-[44px] justify-center active:opacity-70"
+                >
+                  <Text className="text-[20px] font-bold text-primary underline">Add your name</Text>
+                </Pressable>
+                <Text className="text-[13px] text-muted-foreground">
+                  Use your real first and last name — it can't be changed later.
+                </Text>
+              </View>
+            )}
             {profile?.phone ? <Text className="text-[15px] text-muted-foreground">{formatPhone(profile.phone)}</Text> : null}
-            {role ? <Text className="text-[15px] text-muted-foreground">{role}</Text> : null}
+            <View className="flex-row">
+              <View className="flex-row items-center gap-inline rounded-full bg-primary/15 px-stack py-[3px]">
+                <SymbolView {...symbolProps("checkmark.shield", { android: "verified_user" })} tintColor={colors.primary} size={13} />
+                <Text className="text-[13px] font-semibold text-primary">Phone verified</Text>
+              </View>
+            </View>
           </View>
         </View>
       ) : (
@@ -88,30 +138,30 @@ export default function ProfileScreen() {
         </View>
       )}
 
-      {signedIn ? (
-        <View className="pt-group">
-          <Text accessibilityRole="header" className="pb-stack text-[22px] font-bold">
-            Account
-          </Text>
-          <Row label="Your name" value={profile?.fullName ?? undefined} onPress={() => router.push("/name")} />
-          <Row
-            label="Sign out"
-            last
-            onPress={() => {
-              signOut().then(() => toast.show({ message: "Signed out" }));
-            }}
-          />
-        </View>
-      ) : null}
+      {signedIn ? <ModeSwitcher mode={mode} onChange={setMode} /> : null}
 
-      <View className="pt-group">
-        <Text accessibilityRole="header" className="pb-stack text-[22px] font-bold">
-          About
-        </Text>
-        <Row label="Privacy policy" onPress={() => open("privacy")} />
-        <Row label="Terms of use" last={!signedIn} onPress={() => open("terms")} />
-        {signedIn ? <Row label="Delete account" destructive last onPress={() => router.push("/delete-account")} /> : null}
+      <View className="gap-stack">
+        {menu.map((item) => (
+          <MenuRow key={item.key} item={item.key} label={item.label} subtitle={item.subtitle} onPress={() => router.push(item.href)} />
+        ))}
       </View>
+
+      <Socials title="Follow us" onFail={() => toast.show({ message: "That page could not be opened." })} />
+
+      {signedIn ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            signOut()
+              .then(() => toast.show({ message: "Signed out" }))
+              .catch((error: unknown) => toast.show({ message: reasonFor(error, "You could not be signed out. Try again.") }));
+          }}
+          className="min-h-[52px] flex-row items-center gap-item px-inset active:opacity-70"
+        >
+          <SymbolView {...symbolProps("rectangle.portrait.and.arrow.right", { android: "logout" })} tintColor={colors.destructive} size={20} />
+          <Text className="flex-1 text-[15px] font-semibold text-destructive">Sign Out</Text>
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }
