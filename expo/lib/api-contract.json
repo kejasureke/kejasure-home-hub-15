@@ -815,6 +815,16 @@
               }
             ]
           },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "phoneVerified": {
             "type": "boolean"
           },
@@ -834,6 +844,7 @@
         "required": [
           "fullName",
           "phone",
+          "avatarUrl",
           "phoneVerified",
           "idVerified",
           "businessVerified",
@@ -2489,6 +2500,28 @@
       }
     },
     {
+      "name": "removeMyPhoto",
+      "method": "DELETE",
+      "path": "/api/public/me/photo",
+      "file": "src/routes/api/public/me.photo.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "reportListing",
       "method": "POST",
       "path": "/api/public/reports",
@@ -2805,6 +2838,52 @@
           "flagged",
           "hidden",
           "read"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setMyPhoto",
+      "method": "PUT",
+      "path": "/api/public/me/photo",
+      "file": "src/routes/api/public/me.photo.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "base64": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 400000
+          },
+          "contentType": {
+            "type": "string",
+            "const": "image/jpeg"
+          }
+        },
+        "required": [
+          "base64",
+          "contentType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "avatarUrl"
         ],
         "additionalProperties": false
       }
@@ -3259,7 +3338,8 @@
     "src/routes/api/public/links.ts": "sha256:681bef4d75ac9523d32256e853906c891010b48fd0040f166fc1bec08a7eb84b",
     "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
-    "src/routes/api/public/me.ts": "sha256:6c3720c10984850a9227fb3fa305b6e6b7337283c4bc482e195a1cfbbbc5c933",
+    "src/routes/api/public/me.photo.ts": "sha256:27cd8c9336855a3f4ba4ed9550d2182e530b3740e8a385475e44d330ecd83ca5",
+    "src/routes/api/public/me.ts": "sha256:db2a85fd1a38d9d5615290766822c5a13a47c79922ac84ffbfaef091eb04785c",
     "src/routes/api/public/messages.$id.report.ts": "sha256:e17e2f69681a82801f20a741fe0d4c9902bd0e9e72a7dfd13d35d5b49a470e27",
     "src/routes/api/public/my-listings.$id.photos.ts": "sha256:ba6d18091f7a0046ea4469823a4c15aedf5233470507d49c7d472e8fcf450ae0",
     "src/routes/api/public/my-listings.$id.ts": "sha256:d6d51e5aa316725707cdc6c6cd9c5a7295b220ba7c814fa98e3ca854ec0dd3f0",

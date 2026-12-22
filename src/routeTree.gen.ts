@@ -45,6 +45,7 @@ import { Route as ApiPublicBlocksIdRouteImport } from './routes/api/public/block
 import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicLinkedComputersIdRouteImport } from './routes/api/public/linked-computers.$id'
+import { Route as ApiPublicMePhotoRouteImport } from './routes/api/public/me.photo'
 import { Route as ApiPublicMyListingsIdRouteImport } from './routes/api/public/my-listings.$id'
 import { Route as ApiPublicNotificationsIdRouteImport } from './routes/api/public/notifications.$id'
 import { Route as ApiPublicRequestsIdRouteImport } from './routes/api/public/requests.$id'
@@ -237,6 +238,11 @@ const ApiPublicLinkedComputersIdRoute =
     path: '/$id',
     getParentRoute: () => ApiPublicLinkedComputersRoute,
   } as any)
+const ApiPublicMePhotoRoute = ApiPublicMePhotoRouteImport.update({
+  id: '/photo',
+  path: '/photo',
+  getParentRoute: () => ApiPublicMeRoute,
+} as any)
 const ApiPublicMyListingsIdRoute = ApiPublicMyListingsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -307,7 +313,7 @@ export interface FileRoutesByFullPath {
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
-  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/me': typeof ApiPublicMeRouteWithChildren
   '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
   '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
   '/api/public/reports': typeof ApiPublicReportsRoute
@@ -321,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/linked-computers/$id': typeof ApiPublicLinkedComputersIdRoute
+  '/api/public/me/photo': typeof ApiPublicMePhotoRoute
   '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
   '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
   '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
@@ -353,7 +360,7 @@ export interface FileRoutesByTo {
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
-  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/me': typeof ApiPublicMeRouteWithChildren
   '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
   '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
   '/api/public/reports': typeof ApiPublicReportsRoute
@@ -367,6 +374,7 @@ export interface FileRoutesByTo {
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/linked-computers/$id': typeof ApiPublicLinkedComputersIdRoute
+  '/api/public/me/photo': typeof ApiPublicMePhotoRoute
   '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
   '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
   '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
@@ -400,7 +408,7 @@ export interface FileRoutesById {
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
-  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/me': typeof ApiPublicMeRouteWithChildren
   '/api/public/my-listings': typeof ApiPublicMyListingsRouteWithChildren
   '/api/public/notifications': typeof ApiPublicNotificationsRouteWithChildren
   '/api/public/reports': typeof ApiPublicReportsRoute
@@ -414,6 +422,7 @@ export interface FileRoutesById {
   '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/linked-computers/$id': typeof ApiPublicLinkedComputersIdRoute
+  '/api/public/me/photo': typeof ApiPublicMePhotoRoute
   '/api/public/my-listings/$id': typeof ApiPublicMyListingsIdRouteWithChildren
   '/api/public/notifications/$id': typeof ApiPublicNotificationsIdRoute
   '/api/public/requests/$id': typeof ApiPublicRequestsIdRoute
@@ -462,6 +471,7 @@ export interface FileRouteTypes {
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/linked-computers/$id'
+    | '/api/public/me/photo'
     | '/api/public/my-listings/$id'
     | '/api/public/notifications/$id'
     | '/api/public/requests/$id'
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/linked-computers/$id'
+    | '/api/public/me/photo'
     | '/api/public/my-listings/$id'
     | '/api/public/notifications/$id'
     | '/api/public/requests/$id'
@@ -554,6 +565,7 @@ export interface FileRouteTypes {
     | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/linked-computers/$id'
+    | '/api/public/me/photo'
     | '/api/public/my-listings/$id'
     | '/api/public/notifications/$id'
     | '/api/public/requests/$id'
@@ -587,7 +599,7 @@ export interface RootRouteChildren {
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
   ApiPublicLoginRoute: typeof ApiPublicLoginRoute
   ApiPublicLoginCodeRoute: typeof ApiPublicLoginCodeRoute
-  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRouteWithChildren
   ApiPublicMyListingsRoute: typeof ApiPublicMyListingsRouteWithChildren
   ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRouteWithChildren
   ApiPublicReportsRoute: typeof ApiPublicReportsRoute
@@ -853,6 +865,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLinkedComputersIdRouteImport
       parentRoute: typeof ApiPublicLinkedComputersRoute
     }
+    '/api/public/me/photo': {
+      id: '/api/public/me/photo'
+      path: '/photo'
+      fullPath: '/api/public/me/photo'
+      preLoaderRoute: typeof ApiPublicMePhotoRouteImport
+      parentRoute: typeof ApiPublicMeRoute
+    }
     '/api/public/my-listings/$id': {
       id: '/api/public/my-listings/$id'
       path: '/$id'
@@ -994,6 +1013,18 @@ const ApiPublicLinkedComputersRouteWithChildren =
     ApiPublicLinkedComputersRouteChildren,
   )
 
+interface ApiPublicMeRouteChildren {
+  ApiPublicMePhotoRoute: typeof ApiPublicMePhotoRoute
+}
+
+const ApiPublicMeRouteChildren: ApiPublicMeRouteChildren = {
+  ApiPublicMePhotoRoute: ApiPublicMePhotoRoute,
+}
+
+const ApiPublicMeRouteWithChildren = ApiPublicMeRoute._addFileChildren(
+  ApiPublicMeRouteChildren,
+)
+
 interface ApiPublicMyListingsIdRouteChildren {
   ApiPublicMyListingsIdPhotosRoute: typeof ApiPublicMyListingsIdPhotosRoute
 }
@@ -1066,7 +1097,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLinksRoute: ApiPublicLinksRoute,
   ApiPublicLoginRoute: ApiPublicLoginRoute,
   ApiPublicLoginCodeRoute: ApiPublicLoginCodeRoute,
-  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMeRoute: ApiPublicMeRouteWithChildren,
   ApiPublicMyListingsRoute: ApiPublicMyListingsRouteWithChildren,
   ApiPublicNotificationsRoute: ApiPublicNotificationsRouteWithChildren,
   ApiPublicReportsRoute: ApiPublicReportsRoute,

@@ -111,3 +111,4 @@
 - [x] Add checked associated-data/upload deletion; disposable OTP account, uploaded avatar and saved search removed and read back absent; Settings deletion also removed the moderator test account, listing and report (fresh session rejected). Provider copies, backups and financial retention remain external.
 - [x] Improve moderation errors, real report IDs and honest review messaging; signed-in report/review/dismissal flow passed. Human staffing remains external.
 - [x] Refresh store checklist with external requirements and desktop functionality recommendations.
+- Profile photo (phone): upload, replace and remove work on your own Profile; still to do: show it to other people (chats, listing host card, provider requests) and on the website.

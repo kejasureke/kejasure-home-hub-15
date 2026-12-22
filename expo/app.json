@@ -40,15 +40,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "KejaSure needs your photos so you can add pictures to your listing.",
-          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer and to photograph your ID and selfie for verification.",
+          "photosPermission": "KejaSure needs your photos so you can add pictures to your listing and choose a profile photo.",
+          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer to photograph your ID and selfie for verification, and to take your profile photo.",
           "microphonePermission": false
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer and to photograph your ID and selfie for verification.",
+          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer to photograph your ID and selfie for verification, and to take your profile photo.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

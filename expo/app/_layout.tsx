@@ -99,6 +99,7 @@ export default function RootLayout() {
                       <Stack.Screen name="(tabs)" options={{ title: "Home" }} />
                       <Stack.Screen name="sign-in" options={{ presentation: "modal", headerShown: true, title: "Sign in" }} />
                       <Stack.Screen name="name" options={{ presentation: "modal", headerShown: true, title: "Your name" }} />
+                      <Stack.Screen name="profile-photo" options={{ presentation: "modal", headerShown: true, title: "Profile photo" }} />
                       <Stack.Screen
                         name="delete-account"
                         options={{ presentation: "modal", headerShown: true, title: "Delete account" }}

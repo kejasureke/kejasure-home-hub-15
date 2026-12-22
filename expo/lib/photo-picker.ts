@@ -86,3 +86,31 @@ export async function takePhoto(front: boolean): Promise<{ photo: PickedPhoto } 
     return { reason: "The camera could not be opened on this device." };
   }
 }
+
+// A profile photo is shown small: a square crop, shrunk well below a listing photo.
+export const MAX_AVATAR_BASE64 = 400_000;
+const avatarSizes: [number, number][] = [[640, 0.7], [480, 0.6], [360, 0.5]];
+
+/** One square profile photo from the camera or the photo library; `reason` is absent when the person backed out. */
+export async function pickProfilePhoto(source: "camera" | "library"): Promise<{ photo: PickedPhoto } | { reason?: string }> {
+  if (!picker || !manipulator) return { reason: "Profile photos need the latest version of the app." };
+  try {
+    if (source === "camera" && Platform.OS !== "web") {
+      const permission = await picker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        return { reason: permission.canAskAgain ? "The camera was not allowed." : "The camera is turned off for KejaSure. Turn it on in your phone's Settings." };
+      }
+    }
+    const options = { mediaTypes: ["images" as const], allowsEditing: true, aspect: [1, 1] as [number, number], quality: 0.9, exif: false };
+    const result =
+      source === "camera"
+        ? await picker.launchCameraAsync({ ...options, cameraType: picker.CameraType.front })
+        : await picker.launchImageLibraryAsync(options);
+    const asset = result.canceled ? undefined : result.assets[0];
+    if (!asset) return {};
+    const base64 = await shrink(asset.uri, asset.width, avatarSizes, MAX_AVATAR_BASE64).catch(() => null);
+    return base64 ? { photo: { uri: asset.uri, base64, contentType: "image/jpeg" } } : { reason: "That photo could not be prepared. Try another one." };
+  } catch {
+    return { reason: source === "camera" ? "The camera could not be opened on this device." : "Your photos could not be opened on this device." };
+  }
+}

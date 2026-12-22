@@ -103,17 +103,21 @@ export default function ProfileScreen() {
         </View>
       ) : signedIn ? (
         <View className="flex-row items-center gap-inset">
-          <View
-            accessible
-            accessibilityLabel={`Verification: ${ring.completed} of ${ring.total} complete`}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={profile?.avatarUrl ? "Change profile photo" : "Add profile photo"}
+            accessibilityHint={`Verification: ${ring.completed} of ${ring.total} complete`}
+            onPress={() => router.push({ pathname: "/profile-photo", params: { has: profile?.avatarUrl ? "1" : "0" } })}
+            className="active:opacity-70"
           >
             <VerificationRing
               initials={firstTwoInitials(name)}
+              photo={profile?.avatarUrl ?? null}
               share={ring.share}
               verified={isFullyVerified(mode, verified)}
               count={isTenant ? undefined : `${ring.completed}/${ring.total}`}
             />
-          </View>
+          </Pressable>
           <View className="flex-1 gap-inline">
             {name ? (
               <Text className="text-[20px] font-bold">{name}</Text>

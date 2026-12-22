@@ -1,4 +1,5 @@
 import type { AndroidSymbol, SFSymbol } from "expo-symbols";
+import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
 import { Linking, Pressable, View } from "react-native";
 import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
@@ -36,11 +37,14 @@ const menuGlyphs: Record<MenuKey, Glyph> = {
 /** The avatar inside a ring that fills as verification steps are done, with the count for providers. */
 export function VerificationRing({
   initials,
+  photo,
   share,
   verified,
   count,
 }: {
   initials: string;
+  /** The person's profile photo; the initials show without one. */
+  photo?: string | null;
   share: number;
   verified: boolean;
   count?: string;
@@ -62,8 +66,13 @@ export function VerificationRing({
           strokeDasharray={`${around * share} ${around}`}
         />
       </Svg>
-      <View className="absolute items-center justify-center bg-primary" style={{ top: 6, left: 6, right: 6, bottom: 6, borderRadius: radius.control }}>
-        {initials ? (
+      <View
+        className="absolute items-center justify-center overflow-hidden bg-primary"
+        style={{ top: 6, left: 6, right: 6, bottom: 6, borderRadius: radius.control }}
+      >
+        {photo ? (
+          <Image source={{ uri: photo }} style={{ width: "100%", height: "100%" }} contentFit="cover" transition={150} accessibilityLabel="Profile photo" />
+        ) : initials ? (
           <Text className="text-[20px] font-bold text-primary-foreground">{initials}</Text>
         ) : (
           <SymbolView {...symbolProps("person.fill")} tintColor={colors.primaryForeground} size={24} />
@@ -77,6 +86,14 @@ export function VerificationRing({
           <SymbolView {...symbolProps("checkmark.shield.fill", { android: "verified_user" })} tintColor={colors.primaryForeground} size={13} />
         </View>
       ) : null}
+      {photo === undefined ? null : (
+        <View
+          className="absolute items-center justify-center rounded-full bg-card"
+          style={{ right: -4, top: -4, width: 22, height: 22, borderWidth: hairline, borderColor: colors.border }}
+        >
+          <SymbolView {...symbolProps("camera.fill", { android: "photo_camera" })} tintColor={colors.primary} size={12} />
+        </View>
+      )}
       {count ? (
         <View
           className="absolute rounded-full bg-card px-[6px] py-[1px]"

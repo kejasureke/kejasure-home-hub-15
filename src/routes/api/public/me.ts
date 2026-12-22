@@ -7,6 +7,8 @@ import { forwardToService, serviceMessage } from "@/lib/cloud-services/forward.s
 const Profile = z.object({
   fullName: z.string().nullable(),
   phone: z.string().nullable(),
+  // A link to the profile photo that works for an hour; null when there is none.
+  avatarUrl: z.string().nullable(),
   phoneVerified: z.boolean(),
   idVerified: z.boolean(),
   businessVerified: z.boolean(),
@@ -21,12 +23,19 @@ export const Route = createFileRoute("/api/public/me")({
         output: Profile,
         handler: async ({ supabase, userId }) => {
           const [profile, roles] = await Promise.all([
-            supabase.from("profiles").select("full_name, phone, phone_verified, id_verified, business_verified").eq("id", userId).maybeSingle(),
+            supabase.from("profiles").select("full_name, phone, avatar_url, phone_verified, id_verified, business_verified").eq("id", userId).maybeSingle(),
             supabase.from("user_roles").select("role").eq("user_id", userId),
           ]);
           if (profile.error) throw profile.error;
           if (roles.error) throw roles.error;
+          const stored = profile.data?.avatar_url ?? null;
+          let avatarUrl: string | null = null;
+          if (stored && stored.startsWith(`${userId}/`)) {
+            const signed = await supabase.storage.from("avatars").createSignedUrl(stored, 3600);
+            avatarUrl = signed.data?.signedUrl ?? null;
+          }
           return {
+            avatarUrl,
             fullName: profile.data?.full_name ?? null,
             phone: profile.data?.phone ?? null,
             phoneVerified: profile.data?.phone_verified ?? false,

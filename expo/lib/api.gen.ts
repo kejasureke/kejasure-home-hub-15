@@ -234,6 +234,7 @@ export function getConversationAccess(input: GetConversationAccessInput): Promis
 export interface GetMyProfileOutput {
   fullName: string | null;
   phone: string | null;
+  avatarUrl: string | null;
   phoneVerified: boolean;
   idVerified: boolean;
   businessVerified: boolean;
@@ -575,6 +576,13 @@ export function removeListingPhoto(input: RemoveListingPhotoInput): Promise<Remo
   return api.delete<RemoveListingPhotoOutput>(`/api/public/my-listings/${encodeURIComponent(String(id))}/photos` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"removed":{"enum":[true]}}}) as RemoveListingPhotoOutput);
 }
 
+export interface RemoveMyPhotoOutput {
+  removed: true | "__unknown__";
+}
+export function removeMyPhoto(): Promise<RemoveMyPhotoOutput> {
+  return api.delete<RemoveMyPhotoOutput>(`/api/public/me/photo`).then((data) => _knownEnums(data, {"props":{"removed":{"enum":[true]}}}) as RemoveMyPhotoOutput);
+}
+
 export interface ReportListingInput {
   listingId: string;
   reason: string;
@@ -654,6 +662,17 @@ export interface SendMessageOutput {
 export function sendMessage(input: SendMessageInput): Promise<SendMessageOutput> {
   const { id, ...rest } = input;
   return api.post<SendMessageOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/messages`, rest);
+}
+
+export interface SetMyPhotoInput {
+  base64: string;
+  contentType: "image/jpeg";
+}
+export interface SetMyPhotoOutput {
+  avatarUrl: string | null;
+}
+export function setMyPhoto(input: SetMyPhotoInput): Promise<SetMyPhotoOutput> {
+  return api.put<SetMyPhotoOutput>(`/api/public/me/photo`, input);
 }
 
 export interface SubmitVerificationInput {
