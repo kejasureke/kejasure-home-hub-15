@@ -18,7 +18,7 @@ import { getMyProfile } from "@/lib/api.gen";
 import { businessCategories, feedListings, feedServices, OTHER_SERVICES, otherSubServices, serviceCategories, type ServiceSort } from "@/lib/home-feed";
 import { defaultFilters, relativeTime, segments, setHome, useHome } from "@/lib/home-state";
 import { readable } from "@/lib/layout";
-import { listings, type Listing } from "@/lib/listings";
+import { useListings, type Listing } from "@/lib/listings";
 import { sampleServices, type ServiceProvider } from "@/lib/sample-services";
 import { useSavedIds } from "@/lib/saved";
 import { removeSearch, restoreSearch, saveSearch, searchLabel, useSavedSearches } from "@/lib/saved-searches";
@@ -35,6 +35,7 @@ const sorts: { value: ServiceSort; label: string }[] = [
 ];
 
 export default function HomeScreen() {
+  const listings = useListings();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -69,7 +70,7 @@ export default function HomeScreen() {
 
   const homes = useMemo(
     () => feedListings(listings, { segment, county, estate, search: query, filters, commCategory, huntMode, campus }),
-    [segment, county, estate, query, filters, commCategory, huntMode, campus],
+    [listings, segment, county, estate, query, filters, commCategory, huntMode, campus],
   );
   const services = useMemo(() => feedServices(sampleServices, serviceCategory, otherFilter, serviceSort), [serviceCategory, otherFilter, serviceSort]);
   const isServices = segment === "Services";

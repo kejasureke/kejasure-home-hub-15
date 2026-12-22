@@ -21,12 +21,15 @@ import { Route as ApiOtpSendRouteImport } from './routes/api/otp-send'
 import { Route as ApiOtpVerifyRouteImport } from './routes/api/otp-verify'
 import { Route as ApiSmileidSubmitRouteImport } from './routes/api/smileid-submit'
 import { Route as ListingIdRouteImport } from './routes/listing.$id'
+import { Route as ApiPublicBookingsRouteImport } from './routes/api/public/bookings'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicHomesRouteImport } from './routes/api/public/homes'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
 import { Route as ApiPublicLoginRouteImport } from './routes/api/public/login'
 import { Route as ApiPublicLoginCodeRouteImport } from './routes/api/public/login-code'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicBookingsIdRouteImport } from './routes/api/public/bookings.$id'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
 import { Route as ApiPublicConversationsIdPhoneRouteImport } from './routes/api/public/conversations.$id.phone'
@@ -93,9 +96,19 @@ const ListingIdRoute = ListingIdRouteImport.update({
   path: '/listing/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBookingsRoute = ApiPublicBookingsRouteImport.update({
+  id: '/api/public/bookings',
+  path: '/api/public/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
   id: '/api/public/conversations',
   path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomesRoute = ApiPublicHomesRouteImport.update({
+  id: '/api/public/homes',
+  path: '/api/public/homes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
@@ -122,6 +135,11 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookingsIdRoute = ApiPublicBookingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicBookingsRoute,
 } as any)
 const ApiPublicConversationsIdRoute =
   ApiPublicConversationsIdRouteImport.update({
@@ -167,12 +185,15 @@ export interface FileRoutesByFullPath {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/homes': typeof ApiPublicHomesRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
@@ -192,12 +213,15 @@ export interface FileRoutesByTo {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/homes': typeof ApiPublicHomesRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
@@ -218,12 +242,15 @@ export interface FileRoutesById {
   '/api/otp-verify': typeof ApiOtpVerifyRoute
   '/api/smileid-submit': typeof ApiSmileidSubmitRoute
   '/listing/$id': typeof ListingIdRoute
+  '/api/public/bookings': typeof ApiPublicBookingsRouteWithChildren
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/homes': typeof ApiPublicHomesRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/login': typeof ApiPublicLoginRoute
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/bookings/$id': typeof ApiPublicBookingsIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
@@ -245,12 +272,15 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/bookings'
     | '/api/public/conversations'
+    | '/api/public/homes'
     | '/api/public/links'
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
@@ -270,12 +300,15 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/bookings'
     | '/api/public/conversations'
+    | '/api/public/homes'
     | '/api/public/links'
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
@@ -295,12 +328,15 @@ export interface FileRouteTypes {
     | '/api/otp-verify'
     | '/api/smileid-submit'
     | '/listing/$id'
+    | '/api/public/bookings'
     | '/api/public/conversations'
+    | '/api/public/homes'
     | '/api/public/links'
     | '/api/public/login'
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/bookings/$id'
     | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/phone'
@@ -321,7 +357,9 @@ export interface RootRouteChildren {
   ApiOtpVerifyRoute: typeof ApiOtpVerifyRoute
   ApiSmileidSubmitRoute: typeof ApiSmileidSubmitRoute
   ListingIdRoute: typeof ListingIdRoute
+  ApiPublicBookingsRoute: typeof ApiPublicBookingsRouteWithChildren
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicHomesRoute: typeof ApiPublicHomesRoute
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
   ApiPublicLoginRoute: typeof ApiPublicLoginRoute
   ApiPublicLoginCodeRoute: typeof ApiPublicLoginCodeRoute
@@ -416,11 +454,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/bookings': {
+      id: '/api/public/bookings'
+      path: '/api/public/bookings'
+      fullPath: '/api/public/bookings'
+      preLoaderRoute: typeof ApiPublicBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/conversations': {
       id: '/api/public/conversations'
       path: '/api/public/conversations'
       fullPath: '/api/public/conversations'
       preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/homes': {
+      id: '/api/public/homes'
+      path: '/api/public/homes'
+      fullPath: '/api/public/homes'
+      preLoaderRoute: typeof ApiPublicHomesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/links': {
@@ -457,6 +509,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bookings/$id': {
+      id: '/api/public/bookings/$id'
+      path: '/$id'
+      fullPath: '/api/public/bookings/$id'
+      preLoaderRoute: typeof ApiPublicBookingsIdRouteImport
+      parentRoute: typeof ApiPublicBookingsRoute
     }
     '/api/public/conversations/$id': {
       id: '/api/public/conversations/$id'
@@ -495,6 +554,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ApiPublicBookingsRouteChildren {
+  ApiPublicBookingsIdRoute: typeof ApiPublicBookingsIdRoute
+}
+
+const ApiPublicBookingsRouteChildren: ApiPublicBookingsRouteChildren = {
+  ApiPublicBookingsIdRoute: ApiPublicBookingsIdRoute,
+}
+
+const ApiPublicBookingsRouteWithChildren =
+  ApiPublicBookingsRoute._addFileChildren(ApiPublicBookingsRouteChildren)
 
 interface ApiPublicConversationsIdRouteChildren {
   ApiPublicConversationsIdMessagesRoute: typeof ApiPublicConversationsIdMessagesRoute
@@ -542,7 +612,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOtpVerifyRoute: ApiOtpVerifyRoute,
   ApiSmileidSubmitRoute: ApiSmileidSubmitRoute,
   ListingIdRoute: ListingIdRoute,
+  ApiPublicBookingsRoute: ApiPublicBookingsRouteWithChildren,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicHomesRoute: ApiPublicHomesRoute,
   ApiPublicLinksRoute: ApiPublicLinksRoute,
   ApiPublicLoginRoute: ApiPublicLoginRoute,
   ApiPublicLoginCodeRoute: ApiPublicLoginCodeRoute,

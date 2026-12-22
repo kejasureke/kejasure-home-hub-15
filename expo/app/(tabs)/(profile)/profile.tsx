@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { formatPhone, reasonFor, signOut, useSession } from "@/lib/account";
-import { getMyProfile, type GetMyProfileOutput } from "@/lib/api.gen";
+import { getMyProfile, listMyBookings, type GetMyProfileOutput } from "@/lib/api.gen";
+import { bookingsSubtitle } from "@/lib/bookings";
 import { readable } from "@/lib/layout";
 import { isFullyVerified, menu, ringProgress, verificationTiers } from "@/lib/profile";
 import { setMode, useMode } from "@/lib/role";
@@ -35,6 +36,7 @@ export default function ProfileScreen() {
   const { session, loading } = useSession();
   const [profile, setProfile] = useState<GetMyProfileOutput | null>(null);
   const [failed, setFailed] = useState(false);
+  const [bookingsLine, setBookingsLine] = useState<string | null>(null);
   const signedIn = session !== null;
 
   const load = useCallback(() => {
@@ -48,9 +50,14 @@ export default function ProfileScreen() {
     useCallback(() => {
       if (!signedIn) {
         setProfile(null);
+        setBookingsLine(null);
         return;
       }
       load();
+      // The card keeps its plain line when the count cannot be read.
+      listMyBookings()
+        .then(({ bookings }) => setBookingsLine(bookingsSubtitle(bookings)))
+        .catch(() => setBookingsLine(null));
     }, [signedIn, load]),
   );
 
@@ -142,7 +149,12 @@ export default function ProfileScreen() {
 
       <View className="gap-stack">
         {menu.map((item) => (
-          <MenuRow key={item.key} item={item.key} label={item.label} subtitle={item.subtitle} onPress={() => router.push(item.href)} />
+          <MenuRow
+            key={item.key}
+            item={item.key}
+            label={item.label}
+            subtitle={item.key === "bookings" && bookingsLine ? bookingsLine : item.subtitle}
+            onPress={() => router.push(item.href)} />
         ))}
       </View>
 

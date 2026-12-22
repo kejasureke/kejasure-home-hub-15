@@ -3,6 +3,113 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "cancelBooking",
+      "method": "PATCH",
+      "path": "/api/public/bookings/$id",
+      "file": "src/routes/api/public/bookings.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createBooking",
+      "method": "POST",
+      "path": "/api/public/bookings",
+      "file": "src/routes/api/public/bookings.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "viewing",
+              "short_stay"
+            ]
+          },
+          "checkIn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "checkOut": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "time": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "listingId",
+          "type",
+          "checkIn"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "deleteMyAccount",
       "method": "DELETE",
       "path": "/api/public/me",
@@ -242,6 +349,181 @@
       }
     },
     {
+      "name": "listLiveHomes",
+      "method": "GET",
+      "path": "/api/public/homes",
+      "file": "src/routes/api/public/homes.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "homes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "segment": {
+                  "type": "string"
+                },
+                "county": {
+                  "type": "string"
+                },
+                "subcounty": {
+                  "type": "string"
+                },
+                "estate": {
+                  "type": "string"
+                },
+                "priceKes": {
+                  "type": "number"
+                },
+                "priceUnit": {
+                  "type": "string"
+                },
+                "bedrooms": {
+                  "type": "number"
+                },
+                "bathrooms": {
+                  "type": "number"
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "boostKind": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "takenAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "amenities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "landmark": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "lat": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lng": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "furnished": {
+                  "type": "boolean"
+                },
+                "petFriendly": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "campus": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "segment",
+                "county",
+                "subcounty",
+                "estate",
+                "priceKes",
+                "priceUnit",
+                "bedrooms",
+                "bathrooms",
+                "images",
+                "verified",
+                "boostKind",
+                "available",
+                "takenAt",
+                "amenities",
+                "landmark",
+                "description",
+                "lat",
+                "lng",
+                "furnished",
+                "petFriendly",
+                "shared",
+                "campus"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "homes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listMessages",
       "method": "GET",
       "path": "/api/public/conversations/$id/messages",
@@ -309,6 +591,171 @@
         },
         "required": [
           "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyBookings",
+      "method": "GET",
+      "path": "/api/public/bookings",
+      "file": "src/routes/api/public/bookings.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bookings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "listingId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "listingTitle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "estate": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "county": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "checkIn": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "checkOut": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "guests": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "totalKes": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "time": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closeReason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "status",
+                "listingId",
+                "listingTitle",
+                "estate",
+                "county",
+                "image",
+                "checkIn",
+                "checkOut",
+                "guests",
+                "totalKes",
+                "time",
+                "closeReason",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "bookings"
         ],
         "additionalProperties": false
       }
@@ -610,17 +1057,23 @@
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/booking.ts": "sha256:16327be6a88e1da28f1bb7c71b195189cb71570bc569e9c574566865a68dadcb",
+    "src/lib/cloud-services/booking-create.server.ts": "sha256:53ca537518b2592b0858e08a2fa1444e97f58579b1e15e311897b8e71a0ce313",
     "src/lib/cloud-services/chat-send.server.ts": "sha256:12606cdd0404bc16719af0c28f705664d66f5324dbfc0eec6f40fa9bb91d5e1e",
     "src/lib/cloud-services/delete-account.server.ts": "sha256:d0d508720d7b5ec0e138b8f1354cbf72aca1c594e89212fbbdff969756cd1ea4",
     "src/lib/cloud-services/forward.server.ts": "sha256:6424a3d7c189ea00f27d61255085e4d5d8f98c193d4a7479e475c7736c3bde4b",
     "src/lib/cloud-services/otp-send.server.ts": "sha256:cee799e0744f3adc212c19383404f611d3efee933c7218778fc10598d5b7c797",
     "src/lib/cloud-services/otp-verify.server.ts": "sha256:6d005aeb8f78515deb4d7c199932505e151dad6251a06b30fbc8056616021281",
+    "src/lib/cloud-services/rateLimit.server.ts": "sha256:8365ef172674baf60e4cb978877b12f05fe78019a0d23aef103581c6c032f367",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/bookings.$id.ts": "sha256:da1a8cee8368d87fd5ea4832daa75e39bda4cbc82039a4545a40c336b159c48c",
+    "src/routes/api/public/bookings.ts": "sha256:f3dbe44b16e40de17de06d214db01724779e5382acefd102328026825d73c5ca",
     "src/routes/api/public/conversations.$id.messages.ts": "sha256:c7b06dcf94aebd06a0cf4a5c4d8b4d4bbd7618aa636053f56c83736e3ce4d949",
     "src/routes/api/public/conversations.$id.phone.ts": "sha256:14723a77ec647fa0154fd47a4769cbb2c29c8cb3fea0c9cc8b25526b9d59599b",
     "src/routes/api/public/conversations.$id.read.ts": "sha256:762e3980137af8a2acd6dac68508f8221757308dcf752c11ac62bfd0abc03683",
     "src/routes/api/public/conversations.$id.ts": "sha256:4052def8c688932d2797ce664965fd218c203b51e72fb75d8d1f8fef71bff7b9",
     "src/routes/api/public/conversations.ts": "sha256:5ee8e825ca01bacce184545c7b1190d33a1736809329b029f5428156f6782863",
+    "src/routes/api/public/homes.ts": "sha256:76d7f2bc8e57cf15e35c2fcc648642ea91006a09f659a8172b25d7f3ea8284ec",
     "src/routes/api/public/links.ts": "sha256:19508b624dd436e92ea5efa6458aec21e2e22b16197aceb129565ac9fcfe6b54",
     "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",

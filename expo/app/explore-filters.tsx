@@ -9,7 +9,7 @@ import { Text } from "@/components/ui/Text";
 import { categoriesFor, exploreHomes, exploreProviders, exploreServiceCategories, foundLine, hasPick, priceRangesFor } from "@/lib/explore";
 import { getExplore, setExplore, useExplore } from "@/lib/explore-state";
 import { readable } from "@/lib/layout";
-import { listings } from "@/lib/listings";
+import { useListings } from "@/lib/listings";
 import { sampleServices } from "@/lib/sample-services";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
@@ -26,6 +26,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 /** Explore's quick filters: each tap applies at once to the results behind the sheet. */
 export default function ExploreFiltersScreen() {
+  const listings = useListings();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const router = useRouter();
   const colors = useThemeColors();

@@ -15,7 +15,7 @@ import { useSession } from "@/lib/account";
 import { exploreHomes, exploreLabel, exploreProviders, foundLine, hasPick } from "@/lib/explore";
 import { clearExplore, currentVisit, endVisit, setExplore, useExplore, type ExploreState } from "@/lib/explore-state";
 import { readable } from "@/lib/layout";
-import { listings, type Listing } from "@/lib/listings";
+import { useListings, type Listing } from "@/lib/listings";
 import { neighborhoodProfiles } from "@/lib/neighborhoods";
 import { sampleServices, type ServiceProvider } from "@/lib/sample-services";
 import { useSavedIds } from "@/lib/saved";
@@ -26,6 +26,7 @@ type Item = { key: string; home: Listing } | { key: string; provider: ServicePro
 const pickKeys = ["category", "price", "area", "service"] as const satisfies readonly (keyof ExploreState)[];
 
 export default function ExploreResultsScreen() {
+  const listings = useListings();
   const { focus } = useLocalSearchParams<{ focus?: string }>();
   const router = useRouter();
   const colors = useThemeColors();
@@ -45,7 +46,7 @@ export default function ExploreResultsScreen() {
       isServices
         ? exploreProviders(sampleServices, explore).map((provider) => ({ key: provider.id, provider }))
         : exploreHomes(listings, explore).map((home) => ({ key: home.id, home })),
-    [isServices, explore],
+    [isServices, explore, listings],
   );
   const area = explore.area ? neighborhoodProfiles.find((n) => n.estate === explore.area) : undefined;
   const picks = pickKeys.filter((key) => explore[key]);

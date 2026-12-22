@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect } from "react";
 import { SymbolView } from "expo-symbols";
 import { ScrollView, useWindowDimensions, View } from "react-native";
@@ -7,11 +7,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PricePlate, SaveButton } from "@/components/listing/ListingCard";
 import { EmptyState } from "@/components/native";
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { readable } from "@/lib/layout";
 import { addRecentHome } from "@/lib/home-state";
-import { findListing, formatKes, photoSource, placeLabel } from "@/lib/listings";
+import { homeRequestCopy, unlockLine } from "@/lib/bookings";
+import { formatKes, photoSource, placeLabel, useListing } from "@/lib/listings";
 import { useSavedIds } from "@/lib/saved";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
@@ -41,7 +43,8 @@ export default function ListingScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const saved = useSavedIds();
-  const listing = findListing(id);
+  const router = useRouter();
+  const listing = useListing(id);
 
   // Opening a home puts it on the Home screen's Recently Viewed rail.
   useEffect(() => {
@@ -68,11 +71,14 @@ export default function ListingScreen() {
   if (listing.furnished !== undefined) facts.push({ label: "Furnished", value: listing.furnished ? "Yes" : "No" });
   if (listing.petFriendly !== undefined) facts.push({ label: "Pets", value: listing.petFriendly ? "Allowed" : "Not allowed" });
 
+  const copy = homeRequestCopy(listing);
+
   return (
+    <View className="flex-1 bg-background">
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1"
       contentInsetAdjustmentBehavior="never"
-      contentContainerStyle={{ paddingBottom: space.pause + insets.bottom }}
+      contentContainerStyle={{ paddingBottom: space.group }}
     >
       <ZoomTarget style={{ height: heroHeight, backgroundColor: colors.muted }}>
         <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} accessibilityLabel={`Photos of ${listing.title}`}>
@@ -162,5 +168,24 @@ export default function ListingScreen() {
         </Text>
       </View>
     </ScrollView>
+      <View
+        className="gap-inline bg-background px-margin pt-item"
+        style={{ paddingBottom: insets.bottom + space.item, borderTopWidth: hairline, borderTopColor: colors.border }}
+      >
+        <View style={readable} className="gap-inline">
+          <Button
+            disabled={!listing.available}
+            accessibilityState={{ disabled: !listing.available }}
+            className={listing.available ? "" : "bg-muted"}
+            onPress={() => router.push({ pathname: "/request/[id]", params: { id: listing.id } })}
+          >
+            {listing.available ? copy.cta : "Taken"}
+          </Button>
+          <Text className="text-center text-[13px] text-muted-foreground">
+            {listing.available ? unlockLine(copy) : "The landlord found a tenant. Requests are closed."}
+          </Text>
+        </View>
+      </View>
+    </View>
   );
 }

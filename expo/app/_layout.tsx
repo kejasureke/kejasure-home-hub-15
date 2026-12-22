@@ -101,6 +101,8 @@ export default function RootLayout() {
                         name="delete-account"
                         options={{ presentation: "modal", headerShown: true, title: "Delete account" }}
                       />
+                      <Stack.Screen name="my-bookings" options={{ headerShown: true, title: "My Bookings" }} />
+                      <Stack.Screen name="request/[id]" options={{ presentation: "modal", headerShown: true, title: "Request" }} />
                       <Stack.Screen name="saved-searches" options={{ headerShown: true, title: "Saved Searches" }} />
                       <Stack.Screen name="settings" options={{ headerShown: true, title: "Settings" }} />
                       <Stack.Screen name="help" options={{ headerShown: true, title: "Help & Support" }} />

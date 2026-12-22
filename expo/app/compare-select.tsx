@@ -12,12 +12,13 @@ import { tick } from "@/lib/haptics";
 import { inSegment } from "@/lib/home-feed";
 import { segments, type Segment } from "@/lib/home-state";
 import { readable } from "@/lib/layout";
-import { formatKesShort, listings, photoSource } from "@/lib/listings";
+import { formatKesShort, useListings, photoSource } from "@/lib/listings";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 export default function CompareSelectScreen() {
+  const listings = useListings();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -31,7 +32,7 @@ export default function CompareSelectScreen() {
     return listings.filter(
       (p) => inSegment(p, segment) && (q === "" || [p.title, p.estate, p.county].some((field) => field.toLowerCase().includes(q))),
     );
-  }, [segment, search]);
+  }, [segment, search, listings]);
 
   const toggle = (id: string) => {
     tick();

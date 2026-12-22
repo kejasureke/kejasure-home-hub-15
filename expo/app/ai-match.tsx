@@ -9,12 +9,13 @@ import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { matchHomes, suggestedQueries, type Match, type Recommendation } from "@/lib/ai-match";
 import { readable } from "@/lib/layout";
-import { formatKes, listings, photoSource } from "@/lib/listings";
+import { formatKes, useListings, photoSource } from "@/lib/listings";
 import { affordableRange, moveInEstimate } from "@/lib/rental-signals";
 import { sampleServices } from "@/lib/sample-services";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 
 export default function AiMatchScreen() {
+  const listings = useListings();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();

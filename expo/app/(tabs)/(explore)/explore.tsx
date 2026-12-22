@@ -15,7 +15,7 @@ import { categoriesFor, categoryHeading, exploreServiceCategories, inExploreSegm
 import { beginVisit, getExplore, setExplore, useExplore, type ExploreState } from "@/lib/explore-state";
 import { segments } from "@/lib/home-state";
 import { readable, READABLE_WIDTH, useColumns } from "@/lib/layout";
-import { listings } from "@/lib/listings";
+import { useListings } from "@/lib/listings";
 import { neighborhoodProfiles } from "@/lib/neighborhoods";
 import { sampleServices } from "@/lib/sample-services";
 import { symbolProps } from "@/lib/symbols";
@@ -24,6 +24,7 @@ import { space, useThemeColors } from "@/lib/theme";
 const countOf = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
 export default function ExploreScreen() {
+  const listings = useListings();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -31,7 +32,7 @@ export default function ExploreScreen() {
   const { segment } = useExplore();
   const { session } = useSession();
   const isServices = segment === "Services";
-  const inSegment = useMemo(() => listings.filter((l) => inExploreSegment(l, segment)), [segment]);
+  const inSegment = useMemo(() => listings.filter((l) => inExploreSegment(l, segment)), [segment, listings]);
   const topRated = useMemo(() => [...sampleServices].sort((a, b) => b.rating - a.rating).slice(0, 4), []);
   const grid = useColumns(150);
   const columns = Math.max(2, Math.min(grid.columns, 4));

@@ -47,6 +47,7 @@ export function hasFirstAndLast(name: string): boolean {
 }
 
 export const menu = [
+  { key: "bookings", label: "My Bookings", subtitle: "Track viewings and stays", href: "/my-bookings" },
   { key: "neighborhood", label: "Neighborhood Safety", subtitle: "Area scores & insights", href: "/area-intel" },
   { key: "searches", label: "Saved Searches", subtitle: "Manage alerts & filters", href: "/saved-searches" },
   { key: "settings", label: "Settings", subtitle: "Account preferences", href: "/settings" },

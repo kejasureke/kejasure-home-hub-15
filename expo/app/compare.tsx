@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { compareHomes, compareRows, type Verdict } from "@/lib/compare";
 import { readable } from "@/lib/layout";
-import { findListing, formatKes, photoSource, type Listing } from "@/lib/listings";
+import { formatKes, photoSource, useListings, type Listing } from "@/lib/listings";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -21,8 +21,9 @@ export default function CompareScreen() {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ a?: string; b?: string }>();
-  const a = params.a ? findListing(params.a) : undefined;
-  const b = params.b ? findListing(params.b) : undefined;
+  const listings = useListings();
+  const a = listings.find((l) => l.id === params.a);
+  const b = listings.find((l) => l.id === params.b);
 
   if (!a || !b) {
     return (

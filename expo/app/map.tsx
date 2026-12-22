@@ -10,7 +10,7 @@ import { Chip } from "@/components/Chip";
 import { MapCanvas, mapAvailable } from "@/components/map/MapCanvas";
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
-import { formatKes, listings, photoSource, placeLabel } from "@/lib/listings";
+import { formatKes, useListings, photoSource, placeLabel } from "@/lib/listings";
 import { mapFilters, mapPins, type MapFilter, type MapPin } from "@/lib/map-pins";
 import { sampleServices } from "@/lib/sample-services";
 import { symbolProps } from "@/lib/symbols";
@@ -71,13 +71,14 @@ function PlaceCard({ pin }: { pin: MapPin }) {
 }
 
 export default function MapScreen() {
+  const listings = useListings();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   // On iPhone the header floats over the screen, so the filter row starts beneath it.
   const headerHeight = useHeaderHeight();
   const [filter, setFilter] = useState<MapFilter>("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const pins = useMemo(() => mapPins(listings, sampleServices, filter), [filter]);
+  const pins = useMemo(() => mapPins(listings, sampleServices, filter), [filter, listings]);
   const selected = pins.find((pin) => pin.id === selectedId);
 
   const filters = (

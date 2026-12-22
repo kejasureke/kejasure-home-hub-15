@@ -20,6 +20,7 @@ const modeGlyphs: Record<Mode, Glyph> = {
 };
 
 const menuGlyphs: Record<MenuKey, Glyph> = {
+  bookings: { sf: "calendar", android: "calendar_today" },
   neighborhood: { sf: "mappin.and.ellipse", android: "location_on" },
   searches: { sf: "magnifyingglass", android: "search" },
   settings: { sf: "gearshape", android: "settings" },

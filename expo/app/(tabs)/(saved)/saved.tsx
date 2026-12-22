@@ -6,7 +6,7 @@ import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { EmptyState } from "@/components/native";
 import { readable } from "@/lib/layout";
-import { findListing, type Listing } from "@/lib/listings";
+import { useListings, type Listing } from "@/lib/listings";
 import { useSavedIds } from "@/lib/saved";
 import { space } from "@/lib/theme";
 
@@ -15,7 +15,8 @@ export default function SavedScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const saved = useSavedIds();
-  const homes = saved.map(findListing).filter((home): home is Listing => home !== undefined);
+  const listings = useListings();
+  const homes = saved.map((id) => listings.find((l) => l.id === id)).filter((home): home is Listing => home !== undefined);
 
   if (homes.length === 0) {
     return (

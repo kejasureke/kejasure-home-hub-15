@@ -35,6 +35,34 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface CancelBookingInput {
+  id: string;
+}
+export interface CancelBookingOutput {
+  id: string;
+  status: string;
+}
+export function cancelBooking(input: CancelBookingInput): Promise<CancelBookingOutput> {
+  const { id, ...rest } = input;
+  return api.patch<CancelBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface CreateBookingInput {
+  listingId: string;
+  type: "viewing" | "short_stay";
+  checkIn: string;
+  checkOut?: string;
+  guests?: number;
+  time?: string;
+}
+export interface CreateBookingOutput {
+  id: string;
+  status: string;
+}
+export function createBooking(input: CreateBookingInput): Promise<CreateBookingOutput> {
+  return api.post<CreateBookingOutput>(`/api/public/bookings`, input);
+}
+
 export interface DeleteMyAccountInput {
   confirm: "DELETE";
 }
@@ -93,6 +121,38 @@ export function listConversations(): Promise<ListConversationsOutput> {
   return api.get<ListConversationsOutput>(`/api/public/conversations`);
 }
 
+export interface ListLiveHomesOutput {
+  homes: {
+    id: string;
+    title: string;
+    segment: string;
+    county: string;
+    subcounty: string;
+    estate: string;
+    priceKes: number;
+    priceUnit: string;
+    bedrooms: number;
+    bathrooms: number;
+    images: string[];
+    verified: boolean;
+    boostKind: string | null;
+    available: boolean;
+    takenAt: string | null;
+    amenities: string[];
+    landmark: string | null;
+    description: string;
+    lat: number | null;
+    lng: number | null;
+    furnished: boolean;
+    petFriendly: boolean;
+    shared: boolean;
+    campus: string | null;
+  }[];
+}
+export function listLiveHomes(): Promise<ListLiveHomesOutput> {
+  return api.get<ListLiveHomesOutput>(`/api/public/homes`);
+}
+
 export interface ListMessagesInput {
   id: string;
 }
@@ -110,6 +170,29 @@ export interface ListMessagesOutput {
 export function listMessages(input: ListMessagesInput): Promise<ListMessagesOutput> {
   const { id, ...rest } = input;
   return api.get<ListMessagesOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/messages` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListMyBookingsOutput {
+  bookings: {
+    id: string;
+    type: string;
+    status: string;
+    listingId: string;
+    listingTitle: string | null;
+    estate: string | null;
+    county: string | null;
+    image: string | null;
+    checkIn: string | null;
+    checkOut: string | null;
+    guests: number | null;
+    totalKes: number | null;
+    time: string | null;
+    closeReason: string | null;
+    createdAt: string;
+  }[];
+}
+export function listMyBookings(): Promise<ListMyBookingsOutput> {
+  return api.get<ListMyBookingsOutput>(`/api/public/bookings`);
 }
 
 export interface MarkConversationReadInput {
