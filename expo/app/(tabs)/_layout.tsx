@@ -13,7 +13,7 @@ export default function TabsLayout() {
     <NativeTabs {...platform} tintColor={accent} indicatorColor={accentTint} labelVisibilityMode="unlabeled">
       {tabs.map((tab) => (
         <NativeTabs.Trigger key={tab.name} name={tab.name}>
-          <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md} />
+          {tab.image ? <NativeTabs.Trigger.Icon sf={tab.sf} src={tab.image} renderingMode="template" /> : <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md} />}
           <NativeTabs.Trigger.Label hidden>{tab.title}</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
       ))}

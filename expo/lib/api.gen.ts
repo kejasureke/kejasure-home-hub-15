@@ -54,6 +54,17 @@ export function getAppLinks(): Promise<GetAppLinksOutput> {
   return api.get<GetAppLinksOutput>(`/api/public/links`);
 }
 
+export interface GetConversationAccessInput {
+  id: string;
+}
+export interface GetConversationAccessOutput {
+  accepted: boolean;
+}
+export function getConversationAccess(input: GetConversationAccessInput): Promise<GetConversationAccessOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetConversationAccessOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetMyProfileOutput {
   fullName: string | null;
   phone: string | null;
@@ -90,6 +101,9 @@ export interface ListMessagesOutput {
     body: string;
     mine: boolean;
     createdAt: string;
+    flagged: boolean;
+    hidden: boolean;
+    read: boolean;
   }[];
 }
 export function listMessages(input: ListMessagesInput): Promise<ListMessagesOutput> {
@@ -108,6 +122,18 @@ export function markConversationRead(input: MarkConversationReadInput): Promise<
   return api.post<MarkConversationReadOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/read`, rest).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as MarkConversationReadOutput);
 }
 
+export interface ReportMessageInput {
+  id: string;
+  reason: string;
+}
+export interface ReportMessageOutput {
+  ok: true | "__unknown__";
+}
+export function reportMessage(input: ReportMessageInput): Promise<ReportMessageOutput> {
+  const { id, ...rest } = input;
+  return api.post<ReportMessageOutput>(`/api/public/messages/${encodeURIComponent(String(id))}/report`, rest).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ReportMessageOutput);
+}
+
 export interface RequestLoginCodeInput {
   phone: string;
 }
@@ -116,6 +142,17 @@ export interface RequestLoginCodeOutput {
 }
 export function requestLoginCode(input: RequestLoginCodeInput): Promise<RequestLoginCodeOutput> {
   return api.post<RequestLoginCodeOutput>(`/api/public/login-code`, input);
+}
+
+export interface RevealConversationPhoneInput {
+  id: string;
+}
+export interface RevealConversationPhoneOutput {
+  phone: string | null;
+}
+export function revealConversationPhone(input: RevealConversationPhoneInput): Promise<RevealConversationPhoneOutput> {
+  const { id, ...rest } = input;
+  return api.post<RevealConversationPhoneOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/phone`, rest);
 }
 
 export interface SendMessageInput {
@@ -127,6 +164,9 @@ export interface SendMessageOutput {
   body: string;
   mine: boolean;
   createdAt: string;
+  flagged: boolean;
+  hidden: boolean;
+  read: boolean;
 }
 export function sendMessage(input: SendMessageInput): Promise<SendMessageOutput> {
   const { id, ...rest } = input;

@@ -102,6 +102,10 @@ export default function RootLayout() {
                         options={{ presentation: "modal", headerShown: true, title: "Delete account" }}
                       />
                       <Stack.Screen name="chat/[id]" options={{ headerShown: true, title: "Chat" }} />
+                      <Stack.Screen name="new-message" options={{ presentation: "modal", headerShown: true, title: "New Message" }} />
+                      <Stack.Screen name="chat-actions" options={{ presentation: "modal", headerShown: true, title: "Chat" }} />
+                      <Stack.Screen name="chat-phone" options={{ presentation: "modal", headerShown: true, title: "Reveal Phone Number" }} />
+                      <Stack.Screen name="report-message" options={{ presentation: "modal", headerShown: true, title: "Report message" }} />
                       <Stack.Screen name="filters" options={{ presentation: "modal", headerShown: true, title: "Refine" }} />
                       <Stack.Screen name="explore-filters" options={{ presentation: "modal", headerShown: true, title: "Quick filters" }} />
                       <Stack.Screen name="location" options={{ presentation: "modal", headerShown: true, title: "Location" }} />

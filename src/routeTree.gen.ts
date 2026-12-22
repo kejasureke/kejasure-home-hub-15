@@ -27,8 +27,11 @@ import { Route as ApiPublicLoginRouteImport } from './routes/api/public/login'
 import { Route as ApiPublicLoginCodeRouteImport } from './routes/api/public/login-code'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
+import { Route as ApiPublicConversationsIdPhoneRouteImport } from './routes/api/public/conversations.$id.phone'
 import { Route as ApiPublicConversationsIdReadRouteImport } from './routes/api/public/conversations.$id.read'
+import { Route as ApiPublicMessagesIdReportRouteImport } from './routes/api/public/messages.$id.report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -120,17 +123,35 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConversationsIdRoute =
+  ApiPublicConversationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
 const ApiPublicConversationsIdMessagesRoute =
   ApiPublicConversationsIdMessagesRouteImport.update({
-    id: '/$id/messages',
-    path: '/$id/messages',
-    getParentRoute: () => ApiPublicConversationsRoute,
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => ApiPublicConversationsIdRoute,
+  } as any)
+const ApiPublicConversationsIdPhoneRoute =
+  ApiPublicConversationsIdPhoneRouteImport.update({
+    id: '/phone',
+    path: '/phone',
+    getParentRoute: () => ApiPublicConversationsIdRoute,
   } as any)
 const ApiPublicConversationsIdReadRoute =
   ApiPublicConversationsIdReadRouteImport.update({
-    id: '/$id/read',
-    path: '/$id/read',
-    getParentRoute: () => ApiPublicConversationsRoute,
+    id: '/read',
+    path: '/read',
+    getParentRoute: () => ApiPublicConversationsIdRoute,
+  } as any)
+const ApiPublicMessagesIdReportRoute =
+  ApiPublicMessagesIdReportRouteImport.update({
+    id: '/api/public/messages/$id/report',
+    path: '/api/public/messages/$id/report',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -152,8 +173,11 @@ export interface FileRoutesByFullPath {
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -174,8 +198,11 @@ export interface FileRoutesByTo {
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -197,8 +224,11 @@ export interface FileRoutesById {
   '/api/public/login-code': typeof ApiPublicLoginCodeRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRouteWithChildren
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/phone': typeof ApiPublicConversationsIdPhoneRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,8 +251,11 @@ export interface FileRouteTypes {
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -243,8 +276,11 @@ export interface FileRouteTypes {
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   id:
     | '__root__'
     | '/'
@@ -265,8 +301,11 @@ export interface FileRouteTypes {
     | '/api/public/login-code'
     | '/api/public/me'
     | '/api/public/version'
+    | '/api/public/conversations/$id'
     | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/phone'
     | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -288,6 +327,7 @@ export interface RootRouteChildren {
   ApiPublicLoginCodeRoute: typeof ApiPublicLoginCodeRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicMessagesIdReportRoute: typeof ApiPublicMessagesIdReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -418,33 +458,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/conversations/$id': {
+      id: '/api/public/conversations/$id'
+      path: '/$id'
+      fullPath: '/api/public/conversations/$id'
+      preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
     '/api/public/conversations/$id/messages': {
       id: '/api/public/conversations/$id/messages'
-      path: '/$id/messages'
+      path: '/messages'
       fullPath: '/api/public/conversations/$id/messages'
       preLoaderRoute: typeof ApiPublicConversationsIdMessagesRouteImport
-      parentRoute: typeof ApiPublicConversationsRoute
+      parentRoute: typeof ApiPublicConversationsIdRoute
+    }
+    '/api/public/conversations/$id/phone': {
+      id: '/api/public/conversations/$id/phone'
+      path: '/phone'
+      fullPath: '/api/public/conversations/$id/phone'
+      preLoaderRoute: typeof ApiPublicConversationsIdPhoneRouteImport
+      parentRoute: typeof ApiPublicConversationsIdRoute
     }
     '/api/public/conversations/$id/read': {
       id: '/api/public/conversations/$id/read'
-      path: '/$id/read'
+      path: '/read'
       fullPath: '/api/public/conversations/$id/read'
       preLoaderRoute: typeof ApiPublicConversationsIdReadRouteImport
-      parentRoute: typeof ApiPublicConversationsRoute
+      parentRoute: typeof ApiPublicConversationsIdRoute
+    }
+    '/api/public/messages/$id/report': {
+      id: '/api/public/messages/$id/report'
+      path: '/api/public/messages/$id/report'
+      fullPath: '/api/public/messages/$id/report'
+      preLoaderRoute: typeof ApiPublicMessagesIdReportRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface ApiPublicConversationsRouteChildren {
+interface ApiPublicConversationsIdRouteChildren {
   ApiPublicConversationsIdMessagesRoute: typeof ApiPublicConversationsIdMessagesRoute
+  ApiPublicConversationsIdPhoneRoute: typeof ApiPublicConversationsIdPhoneRoute
   ApiPublicConversationsIdReadRoute: typeof ApiPublicConversationsIdReadRoute
+}
+
+const ApiPublicConversationsIdRouteChildren: ApiPublicConversationsIdRouteChildren =
+  {
+    ApiPublicConversationsIdMessagesRoute:
+      ApiPublicConversationsIdMessagesRoute,
+    ApiPublicConversationsIdPhoneRoute: ApiPublicConversationsIdPhoneRoute,
+    ApiPublicConversationsIdReadRoute: ApiPublicConversationsIdReadRoute,
+  }
+
+const ApiPublicConversationsIdRouteWithChildren =
+  ApiPublicConversationsIdRoute._addFileChildren(
+    ApiPublicConversationsIdRouteChildren,
+  )
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdRoute: typeof ApiPublicConversationsIdRouteWithChildren
 }
 
 const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
   {
-    ApiPublicConversationsIdMessagesRoute:
-      ApiPublicConversationsIdMessagesRoute,
-    ApiPublicConversationsIdReadRoute: ApiPublicConversationsIdReadRoute,
+    ApiPublicConversationsIdRoute: ApiPublicConversationsIdRouteWithChildren,
   }
 
 const ApiPublicConversationsRouteWithChildren =
@@ -471,6 +548,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLoginCodeRoute: ApiPublicLoginCodeRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicMessagesIdReportRoute: ApiPublicMessagesIdReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

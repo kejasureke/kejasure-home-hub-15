@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 
+import { RoundBubble } from "@/components/chat/RoundBubble";
 import { FloatingTabBar } from "@/components/floating-tab-bar";
 import { accent, tabs } from "@/lib/tabs";
 
@@ -17,7 +18,8 @@ export default function TabsLayout() {
           options={{
             title: tab.title,
             tabBarAccessibilityLabel: tab.title,
-            tabBarIcon: ({ color, size }) => <SymbolView name={{ web: tab.web }} tintColor={color} size={size} />,
+            tabBarIcon: ({ color, size, focused }) =>
+              tab.image ? <RoundBubble color={color} size={size} filled={focused} /> : <SymbolView name={{ web: tab.web }} tintColor={color} size={size} />,
           }}
         />
       ))}
