@@ -1,4 +1,5 @@
 # Native mobile transition
+- [x] Clean up migrated-version rollback deployments and unused Deno helpers after verifying the published TanStack app; retain desktop linking, photo verification and external callbacks. Remove the obsolete SPA desktop exporter and superseded test-setup backup; preserve migration audit artifacts.
 - [x] Upgrade the web app to TanStack Start; 116 tests, strict types, page serve checks and phone/desktop runtime checks passed. External Cloud callers retain their addresses; authenticated SMS/identity/purchase tests on real devices remain required.
 - [ ] Add the native mobile app and replace/remove Despia dependencies — follows the completed upgrade on the next user message.
 - [ ] Replace the installed desktop screen export pipeline for the upgraded web app; the old SPA export script cannot package these pages.
