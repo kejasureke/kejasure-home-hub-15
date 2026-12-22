@@ -94,6 +94,7 @@ export type Database = {
           id: string
           listing_id: string
           message: string | null
+          service_place: string | null
           slot_at: string | null
           status: Database["public"]["Enums"]["booking_status"]
           total_kes: number | null
@@ -113,6 +114,7 @@ export type Database = {
           id?: string
           listing_id: string
           message?: string | null
+          service_place?: string | null
           slot_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           total_kes?: number | null
@@ -131,6 +133,7 @@ export type Database = {
           id?: string
           listing_id?: string
           message?: string | null
+          service_place?: string | null
           slot_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           total_kes?: number | null
@@ -1745,6 +1748,7 @@ export type Database = {
           listing_segment: string
           listing_status: string
           listing_title: string
+          service_place: string
           slot_at: string
           status: string
           type: string

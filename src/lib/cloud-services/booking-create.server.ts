@@ -17,6 +17,7 @@ const BodySchema = z.object({
   checkOut: z.string().optional(),
   guests: z.number().int().min(1).max(30).optional(),
   message: z.string().max(1000).optional(),
+  servicePlace: z.string().trim().min(2).max(120).optional(),
   totalKes: z.number().nonnegative().optional(),
 });
 
@@ -99,6 +100,7 @@ const handle = async (req: Request): Promise<Response> => {
     check_out: parsed.data.checkOut ?? null,
     guests: parsed.data.guests ?? null,
     message: parsed.data.message ?? null,
+    service_place: parsed.data.type === "service" ? (parsed.data.servicePlace ?? null) : null,
     total_kes: parsed.data.totalKes ?? null,
   }).select().single();
 

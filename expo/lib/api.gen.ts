@@ -296,6 +296,7 @@ export interface ListIncomingRequestsOutput {
     checkOut: string | null;
     guests: number | null;
     slotAt: string | null;
+    servicePlace: string | null;
     closeReason: string | null;
     createdAt: string;
     guestName: string;
@@ -436,6 +437,7 @@ export interface ListMyBookingsOutput {
     guests: number | null;
     totalKes: number | null;
     time: string | null;
+    place: string | null;
     closeReason: string | null;
     createdAt: string;
   }[];

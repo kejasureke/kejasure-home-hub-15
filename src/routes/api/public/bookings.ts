@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/public/bookings")({
           const { data, error } = await supabase
             .from("bookings")
             .select(
-              "id, type, status, listing_id, check_in, check_out, guests, total_kes, message, close_reason, created_at, listings(title, estate, county, listing_images(url, sort_order))",
+              "id, type, status, listing_id, check_in, check_out, guests, total_kes, message, service_place, close_reason, created_at, listings(title, estate, county, listing_images(url, sort_order))",
             )
             .eq("guest_id", userId)
             .order("created_at", { ascending: false })
@@ -51,6 +51,7 @@ export const Route = createFileRoute("/api/public/bookings")({
                 guests: row.guests,
                 totalKes: row.total_kes === null ? null : Number(row.total_kes),
                 time: /Preferred time: ([^\n]+)/.exec(row.message ?? "")?.[1]?.trim() ?? null,
+                place: row.service_place ?? null,
                 closeReason: row.close_reason,
                 createdAt: new Date(row.created_at).toISOString(),
               };
@@ -81,7 +82,9 @@ export const Route = createFileRoute("/api/public/bookings")({
             listingId: input.listingId,
             type: input.type,
             checkIn: input.checkIn,
-            ...(stay ? { checkOut: input.checkOut, guests: input.guests ?? 1, totalKes } : { message: `Preferred time: ${input.time}${service ? `\nPlace: ${input.place}` : ""}` }),
+            ...(stay
+              ? { checkOut: input.checkOut, guests: input.guests ?? 1, totalKes }
+              : { message: `Preferred time: ${input.time}`, ...(service ? { servicePlace: input.place } : {}) }),
           });
           const created = payload["data"] as { id?: unknown; status?: unknown } | undefined;
           if (status === 200 && typeof created?.id === "string") return { id: created.id, status: String(created.status ?? "requested") };

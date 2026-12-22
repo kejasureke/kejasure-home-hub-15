@@ -18,6 +18,7 @@ const IncomingRequest = z.object({
   checkOut: z.string().nullable(),
   guests: z.number().nullable(),
   slotAt: z.string().nullable(),
+  servicePlace: z.string().nullable(),
   closeReason: z.string().nullable(),
   createdAt: z.string(),
   /** First name only: a provider never sees the tenant's full profile before accepting. */
@@ -50,6 +51,7 @@ export const Route = createFileRoute("/api/public/requests")({
               checkOut: r.check_out ?? null,
               guests: r.guests ?? null,
               slotAt: r.slot_at ?? null,
+              servicePlace: r.service_place ?? null,
               closeReason: r.close_reason ?? null,
               createdAt: new Date(r.created_at).toISOString(),
               guestName: r.guest_name ?? "Tenant",

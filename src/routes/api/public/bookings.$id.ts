@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiError, apiHandlers, apiPatch, apiPut } from "@/lib/api-route";
-import { nightsBetween } from "@/lib/api-schemas/booking";
+import { bookingRuleMessage, nightsBetween } from "@/lib/api-schemas/booking";
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -59,6 +59,7 @@ export const Route = createFileRoute("/api/public/bookings/$id")({
             .eq("status", "requested")
             .select("id, check_in, check_out, total_kes, message")
             .maybeSingle();
+          if (error?.code === "P0001") throw apiError(409, bookingRuleMessage(error.message));
           if (error) throw error;
           if (!data) throw apiError(409, "This request was answered while you were changing it.");
           return {

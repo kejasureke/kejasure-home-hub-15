@@ -8,7 +8,7 @@ import { closeReasonLabel, expireStaleRequests, formatClock, requestErrorMessage
 type Row = {
   id: string; listing_id: string; listing_title: string; listing_segment: string; listing_status: string;
   type: string; status: string; check_in: string | null; check_out: string | null; guests: number | null;
-  slot_at: string | null; close_reason: string | null; created_at: string; guest_name: string;
+  slot_at: string | null; service_place?: string | null; close_reason: string | null; created_at: string; guest_name: string;
 };
 
 const HOME_SEGMENTS = ["rental", "commercial", "corporate"];
@@ -101,6 +101,7 @@ const IncomingRequests = ({ title = "Booking Requests" }: { title?: string }) =>
                       <CalendarDays className="w-3 h-3 text-muted-foreground" /> {when(r)}
                       {r.guests ? <span className="flex items-center gap-1 text-muted-foreground"><Users className="w-3 h-3" />{r.guests}</span> : null}
                     </p>
+                    {r.service_place ? <p className="text-xs text-muted-foreground mt-0.5 truncate">{r.service_place}</p> : null}
                   </div>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${r.status === "accepted" ? "bg-trust/10 text-trust" : "bg-accent/15 text-foreground"}`}>
                     {translate(r.status === "accepted" ? "Accepted" : "Waiting")}

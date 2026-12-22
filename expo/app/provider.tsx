@@ -295,6 +295,7 @@ export default function ProviderScreen() {
                       {requestWhen(r)}
                       {r.guests ? ` · ${r.guests} ${r.guests === 1 ? "guest" : "guests"}` : ""}
                     </Text>
+                    {r.servicePlace ? <Text className="text-[13px] text-muted-foreground">{r.servicePlace}</Text> : null}
                   </View>
                   <View className={r.status === "accepted" ? "rounded-full bg-primary/15 px-stack py-[2px]" : "rounded-full bg-muted px-stack py-[2px]"}>
                     <Text className={r.status === "accepted" ? "text-[13px] font-semibold text-primary" : "text-[13px] font-semibold"}>

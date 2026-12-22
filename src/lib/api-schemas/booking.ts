@@ -19,6 +19,8 @@ export const Booking = z.object({
   totalKes: z.number().nullable(),
   /** The viewing time the tenant asked for, such as "9:00 AM". */
   time: z.string().nullable(),
+  /** Service requests: where the job is. */
+  place: z.string().nullable(),
   /** Why it closed on its own: expired, taken, dates_taken, slot_full or unavailable. */
   closeReason: z.string().nullable(),
   createdAt: z.iso.datetime({ offset: true }),

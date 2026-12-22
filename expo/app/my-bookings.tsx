@@ -210,6 +210,7 @@ export default function MyBookingsScreen() {
                   {kindLabel[kind]}
                   {whenLine(item) ? ` · ${whenLine(item)}` : ""}
                 </Text>
+                {item.place ? <Text className="text-[13px] text-muted-foreground">{item.place}</Text> : null}
                 {kind === "stay" && item.totalKes ? (
                   <Text className="text-[13px] text-muted-foreground">Estimated cost {formatKes(item.totalKes)}</Text>
                 ) : null}

@@ -176,6 +176,13 @@
       "when": 1797536885871,
       "tag": "0024_retire_legacy_payment_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797936183349,
+      "tag": "0025_booking_service_place_and_reschedule_slot",
+      "breakpoints": true
     }
   ]
 }
