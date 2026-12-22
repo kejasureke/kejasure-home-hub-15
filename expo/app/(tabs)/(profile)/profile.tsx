@@ -13,9 +13,10 @@ import { formatPhone, reasonFor, signOut, useSession } from "@/lib/account";
 import { getMyProfile, listMyBookings, type GetMyProfileOutput } from "@/lib/api.gen";
 import { bookingsSubtitle } from "@/lib/bookings";
 import { readable } from "@/lib/layout";
-import { dashboardRow, isFullyVerified, menu, ringProgress, verificationTiers } from "@/lib/profile";
+import { dashboardRow, isFullyVerified, menu, ringProgress, verificationRow, verificationTiers } from "@/lib/profile";
 import { dashboardTitle } from "@/lib/provider";
 import { unreadLabel } from "@/lib/notices";
+import { usePriceDrops } from "@/lib/price-watch";
 import { refreshUnread, useUnread } from "@/lib/unread";
 import { setMode, useMode } from "@/lib/role";
 import { symbolProps } from "@/lib/symbols";
@@ -42,6 +43,7 @@ export default function ProfileScreen() {
   const [bookingsLine, setBookingsLine] = useState<string | null>(null);
   const signedIn = session !== null;
   const unread = useUnread();
+  const newDrops = usePriceDrops().filter((drop) => !drop.seen).length;
 
   const load = useCallback(() => {
     setFailed(false);
@@ -156,12 +158,20 @@ export default function ProfileScreen() {
         {signedIn && !isTenant ? (
           <MenuRow item={dashboardRow.key} label={dashboardTitle[mode]} subtitle={dashboardRow.subtitle} onPress={() => router.push(dashboardRow.href)} />
         ) : null}
+        {signedIn && !isTenant ? (
+          <MenuRow
+            item={verificationRow.key}
+            label={verificationRow.label}
+            subtitle={isFullyVerified(mode, verified) ? "Verified" : verificationRow.subtitle}
+            onPress={() => router.push(verificationRow.href)}
+          />
+        ) : null}
         {menu.map((item) => (
           <MenuRow
             key={item.key}
             item={item.key}
             label={item.label}
-            subtitle={item.key === "bookings" && bookingsLine ? bookingsLine : item.key === "notifications" && unread > 0 ? unreadLabel(unread) : item.subtitle}
+            subtitle={item.key === "bookings" && bookingsLine ? bookingsLine : item.key === "notifications" && unread > 0 ? unreadLabel(unread) : item.key === "prices" && newDrops > 0 ? `${newDrops} new price ${newDrops === 1 ? "drop" : "drops"}` : item.subtitle}
             onPress={() => router.push(item.href)} />
         ))}
       </View>

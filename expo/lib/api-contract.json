@@ -107,6 +107,46 @@
       }
     },
     {
+      "name": "approveComputerLink",
+      "method": "POST",
+      "path": "/api/public/linked-computers",
+      "file": "src/routes/api/public/linked-computers.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "scan": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "scan"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "blockListingOwner",
       "method": "POST",
       "path": "/api/public/blocks",
@@ -200,8 +240,14 @@
             "type": "string",
             "enum": [
               "viewing",
-              "short_stay"
+              "short_stay",
+              "service"
             ]
+          },
+          "place": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
           },
           "checkIn": {
             "type": "string",
@@ -797,6 +843,68 @@
       }
     },
     {
+      "name": "getMyVerification",
+      "method": "GET",
+      "path": "/api/public/verification",
+      "file": "src/routes/api/public/verification.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "idVerified": {
+            "type": "boolean"
+          },
+          "businessVerified": {
+            "type": "boolean"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tier": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "tier",
+                "status",
+                "reason",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "idVerified",
+          "businessVerified",
+          "checks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listBlockedPeople",
       "method": "GET",
       "path": "/api/public/blocks",
@@ -1039,6 +1147,56 @@
         },
         "required": [
           "requests"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listLinkedComputers",
+      "method": "GET",
+      "path": "/api/public/linked-computers",
+      "file": "src/routes/api/public/linked-computers.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "computers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "lastActiveAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "lastActiveAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "computers"
         ],
         "additionalProperties": false
       }
@@ -1357,6 +1515,113 @@
       }
     },
     {
+      "name": "listLiveServices",
+      "method": "GET",
+      "path": "/api/public/services",
+      "file": "src/routes/api/public/services.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "areaServed": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "priceKes": {
+                  "type": "number"
+                },
+                "busyNow": {
+                  "type": "boolean"
+                },
+                "jobCapacity": {
+                  "type": "number"
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "boostKind": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "subServices": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "lat": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lng": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "category",
+                "areaServed",
+                "description",
+                "priceKes",
+                "busyNow",
+                "jobCapacity",
+                "verified",
+                "boostKind",
+                "subServices",
+                "lat",
+                "lng"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "services"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listMessages",
       "method": "GET",
       "path": "/api/public/conversations/$id/messages",
@@ -1589,6 +1854,110 @@
         },
         "required": [
           "bookings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyDisputes",
+      "method": "GET",
+      "path": "/api/public/disputes",
+      "file": "src/routes/api/public/disputes.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "disputes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "resolution": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "bookingType": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "listingTitle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "estate": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "description",
+                "status",
+                "resolution",
+                "bookingType",
+                "listingTitle",
+                "estate",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "disputes"
         ],
         "additionalProperties": false
       }
@@ -2007,6 +2376,56 @@
       }
     },
     {
+      "name": "openDispute",
+      "method": "POST",
+      "path": "/api/public/disputes",
+      "file": "src/routes/api/public/disputes.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "bookingId",
+          "category"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "removeListingPhoto",
       "method": "DELETE",
       "path": "/api/public/my-listings/$id/photos",
@@ -2168,6 +2587,100 @@
       }
     },
     {
+      "name": "rescheduleBooking",
+      "method": "PUT",
+      "path": "/api/public/bookings/$id",
+      "file": "src/routes/api/public/bookings.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "checkIn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "checkOut": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "id",
+          "checkIn"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "checkIn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checkOut": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "totalKes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "checkIn",
+          "checkOut",
+          "totalKes",
+          "time"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "revealConversationPhone",
       "method": "POST",
       "path": "/api/public/conversations/$id/phone",
@@ -2275,6 +2788,86 @@
       }
     },
     {
+      "name": "submitVerification",
+      "method": "POST",
+      "path": "/api/public/verification",
+      "file": "src/routes/api/public/verification.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "id",
+              "business"
+            ]
+          },
+          "document": {
+            "type": "string",
+            "enum": [
+              "national_id",
+              "passport",
+              "business_cert",
+              "cr12"
+            ]
+          },
+          "idNumber": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 40
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "selfie": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 330000
+          },
+          "front": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 330000
+          },
+          "back": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 330000
+          }
+        },
+        "required": [
+          "kind",
+          "document",
+          "firstName",
+          "lastName",
+          "selfie",
+          "front"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "unblockPerson",
       "method": "DELETE",
       "path": "/api/public/blocks/$id",
@@ -2305,6 +2898,41 @@
         },
         "required": [
           "unblocked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "unlinkComputer",
+      "method": "DELETE",
+      "path": "/api/public/linked-computers/$id",
+      "file": "src/routes/api/public/linked-computers.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "unlinked": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "unlinked"
         ],
         "additionalProperties": false
       }
@@ -2579,28 +3207,33 @@
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/booking.ts": "sha256:16327be6a88e1da28f1bb7c71b195189cb71570bc569e9c574566865a68dadcb",
+    "src/lib/api-schemas/booking.ts": "sha256:f068c0673ea596ea7a81d8f05d214276ea6877ea67708e65e158055c1c6dd627",
     "src/lib/api-schemas/listing.ts": "sha256:fce5cb0ec39b809df89db4ff2ddf8c9fc2877ca0b68f39a6f74a720795d27b63",
     "src/lib/cloud-services/booking-create.server.ts": "sha256:53ca537518b2592b0858e08a2fa1444e97f58579b1e15e311897b8e71a0ce313",
     "src/lib/cloud-services/chat-send.server.ts": "sha256:12606cdd0404bc16719af0c28f705664d66f5324dbfc0eec6f40fa9bb91d5e1e",
     "src/lib/cloud-services/delete-account.server.ts": "sha256:d0d508720d7b5ec0e138b8f1354cbf72aca1c594e89212fbbdff969756cd1ea4",
+    "src/lib/cloud-services/device-link.server.ts": "sha256:8a254748bb1ad2839dce094928943489af009f1c80b1ac6858aeca3405b3e571",
     "src/lib/cloud-services/forward.server.ts": "sha256:6424a3d7c189ea00f27d61255085e4d5d8f98c193d4a7479e475c7736c3bde4b",
     "src/lib/cloud-services/otp-send.server.ts": "sha256:cee799e0744f3adc212c19383404f611d3efee933c7218778fc10598d5b7c797",
     "src/lib/cloud-services/otp-verify.server.ts": "sha256:6d005aeb8f78515deb4d7c199932505e151dad6251a06b30fbc8056616021281",
     "src/lib/cloud-services/rateLimit.server.ts": "sha256:8365ef172674baf60e4cb978877b12f05fe78019a0d23aef103581c6c032f367",
+    "src/lib/cloud-services/smileid-submit.server.ts": "sha256:149af8c361557bd273edb0bcdddd17eecddbb94955811c0a54dcb234d8d6e7b7",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/alerts.$id.ts": "sha256:2f3f269f0108895e648849328efdfbaf73b92d8fa8a3436592f1bfe00579062a",
     "src/routes/api/public/alerts.ts": "sha256:efd10d9a5b092d265912bd805272b0621aceda2901c0828f442d1ac101787416",
     "src/routes/api/public/blocks.$id.ts": "sha256:6645394576d5eb089376810056f41ab869676e5a9fd3f45213d5d42c0eedf09f",
     "src/routes/api/public/blocks.ts": "sha256:2257e0afbf83c06a19c8c66d614164fefbbc5286dab3abe92191da3236419a79",
-    "src/routes/api/public/bookings.$id.ts": "sha256:da1a8cee8368d87fd5ea4832daa75e39bda4cbc82039a4545a40c336b159c48c",
-    "src/routes/api/public/bookings.ts": "sha256:f3dbe44b16e40de17de06d214db01724779e5382acefd102328026825d73c5ca",
+    "src/routes/api/public/bookings.$id.ts": "sha256:e74fc649379410645605d779142b56caef7573bf205386cab5770a2df2f66cc8",
+    "src/routes/api/public/bookings.ts": "sha256:b318f5fede66b86f809d6d14b4e18ad4a34ec69dc6e7732a1dbd620b39ca942e",
     "src/routes/api/public/conversations.$id.messages.ts": "sha256:c7b06dcf94aebd06a0cf4a5c4d8b4d4bbd7618aa636053f56c83736e3ce4d949",
     "src/routes/api/public/conversations.$id.phone.ts": "sha256:14723a77ec647fa0154fd47a4769cbb2c29c8cb3fea0c9cc8b25526b9d59599b",
     "src/routes/api/public/conversations.$id.read.ts": "sha256:762e3980137af8a2acd6dac68508f8221757308dcf752c11ac62bfd0abc03683",
     "src/routes/api/public/conversations.$id.ts": "sha256:4052def8c688932d2797ce664965fd218c203b51e72fb75d8d1f8fef71bff7b9",
     "src/routes/api/public/conversations.ts": "sha256:5ee8e825ca01bacce184545c7b1190d33a1736809329b029f5428156f6782863",
+    "src/routes/api/public/disputes.ts": "sha256:c22f5a321cec93bf491173877c10fe7eb277b66c6bddb248ec84e354d102272a",
     "src/routes/api/public/homes.ts": "sha256:83dd1f6c0141947181c42351ee13b84e5d70fd759945a9e1cf63cf0c81e0a2d5",
+    "src/routes/api/public/linked-computers.$id.ts": "sha256:3fc10fe574dec222815f47efd83066ac355dafcb070a42b74d453359adf1f478",
+    "src/routes/api/public/linked-computers.ts": "sha256:d2f55dc33bbd42a2720386eefda0dd3ea060314c8d05feab617040c2e3c6139d",
     "src/routes/api/public/links.ts": "sha256:681bef4d75ac9523d32256e853906c891010b48fd0040f166fc1bec08a7eb84b",
     "src/routes/api/public/login-code.ts": "sha256:0a9bc6881710b4b1d07efc0176e231784f552761560034e878a4c29fc204148d",
     "src/routes/api/public/login.ts": "sha256:83f5d364eedefcb15254fafc6513aeeed6510d446ab84d67e8086f453d189b94",
@@ -2615,6 +3248,8 @@
     "src/routes/api/public/requests.$id.ts": "sha256:70f7d2ed3226297e2c84c521a356cb80a27c0bf222f3fa9653a5308933075c7b",
     "src/routes/api/public/requests.ts": "sha256:34c9d2befc709f9bdecef904d0090a15bbf327ab2e509ccb3fe60a1b82b955e4",
     "src/routes/api/public/reviews.ts": "sha256:8ac1ec236f906ef2f38b695076b65afc338331e59defd9ce21f08bf7cab0ca22",
+    "src/routes/api/public/services.ts": "sha256:078bab3c2c9a0262991b2ebeacf1567b0503dfa388f02c0fc6ce7bd13bec4838",
+    "src/routes/api/public/verification.ts": "sha256:6c55a184b870e920e3f1669cea20aeece01cd823150cc772c4b36451c78754e4",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

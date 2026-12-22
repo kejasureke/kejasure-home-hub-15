@@ -20,7 +20,8 @@ import { businessCategories, feedListings, feedServices, OTHER_SERVICES, otherSu
 import { defaultFilters, relativeTime, segments, setHome, useHome } from "@/lib/home-state";
 import { readable } from "@/lib/layout";
 import { useListings, type Listing } from "@/lib/listings";
-import { sampleServices, type ServiceProvider } from "@/lib/sample-services";
+import type { ServiceProvider } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { useSavedIds } from "@/lib/saved";
 import { removeSearch, restoreSearch, saveSearch, searchLabel, useSavedSearches } from "@/lib/saved-searches";
 import { symbolProps } from "@/lib/symbols";
@@ -37,6 +38,7 @@ const sorts: { value: ServiceSort; label: string }[] = [
 
 export default function HomeScreen() {
   const listings = useListings();
+  const providers = useServices();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -74,7 +76,7 @@ export default function HomeScreen() {
     () => feedListings(listings, { segment, county, estate, search: query, filters, commCategory, huntMode, campus }),
     [listings, segment, county, estate, query, filters, commCategory, huntMode, campus],
   );
-  const services = useMemo(() => feedServices(sampleServices, serviceCategory, otherFilter, serviceSort), [serviceCategory, otherFilter, serviceSort]);
+  const services = useMemo(() => feedServices(providers, serviceCategory, otherFilter, serviceSort), [providers, serviceCategory, otherFilter, serviceSort]);
   const isServices = segment === "Services";
   const items: Item[] = isServices ? services.map((provider) => ({ key: provider.id, provider })) : homes.map((h) => ({ key: h.id, home: h }));
   const browsing = !query && !county;
@@ -286,7 +288,7 @@ export default function HomeScreen() {
           ) : null}
           {browsing ? (
             <Rail title="Nearby Services">
-              {sampleServices.slice(0, 4).map((sp) => (
+              {providers.slice(0, 4).map((sp) => (
                 <RailService key={sp.id} provider={sp} />
               ))}
             </Rail>

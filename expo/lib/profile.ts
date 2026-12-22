@@ -50,6 +50,8 @@ export const menu = [
   { key: "bookings", label: "My Bookings", subtitle: "Track viewings and stays", href: "/my-bookings" },
   { key: "notifications", label: "Notifications", subtitle: "Replies, alerts and updates", href: "/notifications" },
   { key: "alerts", label: "New Listing Alerts", subtitle: "Get told when a home that fits is listed", href: "/listing-alerts" },
+  { key: "prices", label: "Price Drop Alerts", subtitle: "Saved homes that got cheaper", href: "/price-alerts" },
+  { key: "disputes", label: "Disputes & Safety", subtitle: "Report an issue with a booking", href: "/disputes" },
   { key: "neighborhood", label: "Neighborhood Safety", subtitle: "Area scores & insights", href: "/area-intel" },
   { key: "searches", label: "Saved Searches", subtitle: "Manage alerts & filters", href: "/saved-searches" },
   { key: "settings", label: "Settings", subtitle: "Account preferences", href: "/settings" },
@@ -59,7 +61,10 @@ export const menu = [
 /** The first card for a provider mode: their requests and listings. */
 export const dashboardRow = { key: "dashboard", label: "Dashboard", subtitle: "Requests and your listings", href: "/provider" } as const;
 
-export type MenuKey = (typeof menu)[number]["key"] | typeof dashboardRow.key;
+/** For provider modes: the ID or business check that earns the badge. */
+export const verificationRow = { key: "verification", label: "Verification", subtitle: "Get your verified badge", href: "/verification" } as const;
+
+export type MenuKey = (typeof menu)[number]["key"] | typeof dashboardRow.key | typeof verificationRow.key;
 
 export const socials = [
   { label: "TikTok", href: "https://tiktok.com/@kejasureapp" },

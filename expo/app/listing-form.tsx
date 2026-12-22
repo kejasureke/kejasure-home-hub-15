@@ -18,6 +18,7 @@ import { success } from "@/lib/haptics";
 import { kenyaLocations } from "@/lib/kenya-locations";
 import { readable } from "@/lib/layout";
 import { refreshLiveHomes } from "@/lib/listings";
+import { currentSpot, isInKenya, spotLabel, type Spot } from "@/lib/location";
 import { photoPickerAvailable, pickPhotos, type PickedPhoto } from "@/lib/photo-picker";
 import { amenitiesFor, cleanPrice, draftProblem, isSegment, priceLabel, segmentLabel, segmentsFor, serviceCategories, type Segment } from "@/lib/provider";
 import { CAMPUSES, campusName } from "@/lib/rental-signals";
@@ -69,6 +70,9 @@ export default function ListingFormScreen() {
   const [picking, setPicking] = useState<Picking>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [pin, setPin] = useState<Spot | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [pinProblem, setPinProblem] = useState<string | null>(null);
 
   useEffect(() => {
     if (!editing) return;
@@ -94,6 +98,7 @@ export default function ListingFormScreen() {
         setSubcounty(l.subcounty);
         setEstate(l.estate);
         setLandmark(l.landmark ?? "");
+        setPin(l.lat !== null && l.lng !== null ? { latitude: l.lat, longitude: l.lng } : null);
         setSubcategory(l.subcategory);
         setAmenities(l.amenities);
         setFurnished(l.furnished);
@@ -172,6 +177,18 @@ export default function ListingFormScreen() {
     });
   };
 
+  const pinPhoneLocation = () => {
+    setLocating(true);
+    setPinProblem(null);
+    void currentSpot()
+      .then((result) => {
+        if ("reason" in result) setPinProblem(result.reason);
+        else if (!isInKenya(result.spot)) setPinProblem("That location is outside Kenya, so it can't be used as the pin.");
+        else setPin(result.spot);
+      })
+      .finally(() => setLocating(false));
+  };
+
   const save = async () => {
     const missingField = draftProblem({ segment, title, price, county, estate, subcategory });
     setProblem(missingField);
@@ -193,8 +210,8 @@ export default function ListingFormScreen() {
       petFriendly: home && petFriendly,
       shared: segment === "rental" && shared,
       campus: segment === "rental" ? campus : null,
-      lat: null,
-      lng: null,
+      lat: pin?.latitude ?? null,
+      lng: pin?.longitude ?? null,
     };
     setProgress(editing ? "Saving…" : "Publishing…");
     try {
@@ -265,6 +282,28 @@ export default function ListingFormScreen() {
         {subcounties.length > 0 ? <Row label="Sub-county" value={subcounty || "Choose"} onPress={() => setPicking("subcounty")} /> : null}
         <Input value={estate} onChangeText={setEstate} placeholder={service ? "Main area, e.g. Westlands" : "Estate or area, e.g. Kilimani"} accessibilityLabel="Estate or area" autoCorrect={false} />
         {service ? null : <Input value={landmark} onChangeText={setLandmark} placeholder="Nearest landmark (optional)" accessibilityLabel="Nearest landmark" />}
+
+        <View className="gap-stack rounded-control bg-muted p-item">
+          <Text className="text-[15px] font-semibold">{pin ? "GPS pin set" : service ? "Pin where you are based (optional)" : "Pin the exact spot (optional)"}</Text>
+          <Text className="text-[13px] text-muted-foreground">
+            {pin ? `${spotLabel(pin)} — shown on the map.` : `Stand at the ${service ? "place you work from" : "property"} and tap the button. It puts ${service ? "you" : "the listing"} on the map.`}
+          </Text>
+          <View className="flex-row gap-stack">
+            <Button variant="tinted" className="flex-1" disabled={locating} onPress={pinPhoneLocation}>
+              {locating ? "Finding you…" : pin ? "Update pin" : "Use my current location"}
+            </Button>
+            {pin ? (
+              <Button variant="ghost" onPress={() => setPin(null)}>
+                Remove
+              </Button>
+            ) : null}
+          </View>
+          {pinProblem ? (
+            <Text accessibilityRole="alert" className="text-[13px] text-destructive">
+              {pinProblem}
+            </Text>
+          ) : null}
+        </View>
 
         {home ? (
           <>

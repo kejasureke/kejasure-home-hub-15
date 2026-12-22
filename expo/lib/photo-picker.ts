@@ -18,15 +18,15 @@ export const MAX_PHOTO_BASE64 = 900_000;
 const sizes: [number, number][] = [[1600, 0.6], [1280, 0.5], [960, 0.45]];
 
 /** Shrinks a photo until it is small enough to send; null when it cannot be made to fit. */
-async function shrink(uri: string, width: number): Promise<string | null> {
+async function shrink(uri: string, width: number, steps: [number, number][] = sizes, max = MAX_PHOTO_BASE64): Promise<string | null> {
   if (!manipulator) return null;
-  for (const [edge, compress] of sizes) {
+  for (const [edge, compress] of steps) {
     const result = await manipulator.manipulateAsync(uri, width > edge ? [{ resize: { width: edge } }] : [], {
       compress,
       format: manipulator.SaveFormat.JPEG,
       base64: true,
     });
-    if (result.base64 && result.base64.length <= MAX_PHOTO_BASE64) return result.base64;
+    if (result.base64 && result.base64.length <= max) return result.base64;
   }
   return null;
 }
@@ -56,4 +56,33 @@ export async function pickPhotos(limit: number): Promise<{ photos: PickedPhoto[]
     else skipped += 1;
   }
   return { photos, skipped };
+}
+
+// Identity photos travel three to a request, so each is kept much smaller than a listing photo.
+export const MAX_DOCUMENT_BASE64 = 320_000;
+const documentSizes: [number, number][] = [[1100, 0.5], [900, 0.45], [720, 0.4], [600, 0.35]];
+
+/** Opens the phone's camera for one photo; `reason` says why there is none, and is absent when the person backed out. */
+export async function takePhoto(front: boolean): Promise<{ photo: PickedPhoto } | { reason?: string }> {
+  if (!picker) return { reason: "The camera needs the latest version of the app." };
+  try {
+    if (Platform.OS !== "web") {
+      const permission = await picker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        return { reason: permission.canAskAgain ? "The camera was not allowed." : "The camera is turned off for KejaSure. Turn it on in your phone's Settings." };
+      }
+    }
+    const result = await picker.launchCameraAsync({
+      mediaTypes: ["images"],
+      cameraType: front ? picker.CameraType.front : picker.CameraType.back,
+      quality: 0.8,
+      exif: false,
+    });
+    const asset = result.canceled ? undefined : result.assets[0];
+    if (!asset) return {};
+    const base64 = await shrink(asset.uri, asset.width, documentSizes, MAX_DOCUMENT_BASE64).catch(() => null);
+    return base64 ? { photo: { uri: asset.uri, base64, contentType: "image/jpeg" } } : { reason: "That photo could not be prepared. Try again." };
+  } catch {
+    return { reason: "The camera could not be opened on this device." };
+  }
 }

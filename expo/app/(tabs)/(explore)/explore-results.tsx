@@ -17,7 +17,8 @@ import { clearExplore, currentVisit, endVisit, setExplore, useExplore, type Expl
 import { readable } from "@/lib/layout";
 import { useListings, type Listing } from "@/lib/listings";
 import { neighborhoodProfiles } from "@/lib/neighborhoods";
-import { sampleServices, type ServiceProvider } from "@/lib/sample-services";
+import type { ServiceProvider } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { useSavedIds } from "@/lib/saved";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -27,6 +28,7 @@ const pickKeys = ["category", "price", "area", "service"] as const satisfies rea
 
 export default function ExploreResultsScreen() {
   const listings = useListings();
+  const providers = useServices();
   const { focus } = useLocalSearchParams<{ focus?: string }>();
   const router = useRouter();
   const colors = useThemeColors();
@@ -44,7 +46,7 @@ export default function ExploreResultsScreen() {
   const items = useMemo<Item[]>(
     () =>
       isServices
-        ? exploreProviders(sampleServices, explore).map((provider) => ({ key: provider.id, provider }))
+        ? exploreProviders(providers, explore).map((provider) => ({ key: provider.id, provider }))
         : exploreHomes(listings, explore).map((home) => ({ key: home.id, home })),
     [isServices, explore, listings],
   );

@@ -11,11 +11,12 @@ import { matchHomes, suggestedQueries, type Match, type Recommendation } from "@
 import { readable } from "@/lib/layout";
 import { formatKes, useListings, photoSource } from "@/lib/listings";
 import { affordableRange, moveInEstimate } from "@/lib/rental-signals";
-import { sampleServices } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 
 export default function AiMatchScreen() {
   const listings = useListings();
+  const providers = useServices();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -37,7 +38,7 @@ export default function AiMatchScreen() {
     setSearching(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      setResults(matchHomes(q, listings, sampleServices));
+      setResults(matchHomes(q, listings, providers));
       setSearching(false);
     }, 500);
   };

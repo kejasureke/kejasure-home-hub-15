@@ -10,7 +10,7 @@ import { categoriesFor, exploreHomes, exploreProviders, exploreServiceCategories
 import { getExplore, setExplore, useExplore } from "@/lib/explore-state";
 import { readable } from "@/lib/layout";
 import { useListings } from "@/lib/listings";
-import { sampleServices } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
@@ -27,13 +27,14 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 /** Explore's quick filters: each tap applies at once to the results behind the sheet. */
 export default function ExploreFiltersScreen() {
   const listings = useListings();
+  const providers = useServices();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const explore = useExplore();
   const isServices = explore.segment === "Services";
-  const count = isServices ? exploreProviders(sampleServices, explore).length : exploreHomes(listings, explore).length;
+  const count = isServices ? exploreProviders(providers, explore).length : exploreHomes(listings, explore).length;
 
   // Opened from Explore itself, the picks made here open the results once the sheet is gone.
   useEffect(

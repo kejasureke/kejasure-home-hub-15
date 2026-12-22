@@ -69,8 +69,11 @@ export const Route = createFileRoute("/api/public/bookings")({
           const { data: listing, error } = await supabase.from("listings").select("price_kes, segment").eq("id", input.listingId).maybeSingle();
           if (error) throw error;
           if (!listing) throw apiError(409, "This listing is no longer available.");
+          const service = input.type === "service";
+          if (service !== (listing.segment === "service")) throw apiError(400, service ? "This listing is a home, not a service." : "Services are requested from the provider's card.");
+          if (service && !input.place) throw apiError(400, "Say where the job is.");
           // Stays are booked by the night and every other home is viewed; a request of the wrong kind is refused.
-          if (stay !== (listing.segment === "short_stay")) throw apiError(400, stay ? "This home takes viewing requests, not stay bookings." : "This stay is booked by the night.");
+          if (!service && stay !== (listing.segment === "short_stay")) throw apiError(400, stay ? "This home takes viewing requests, not stay bookings." : "This stay is booked by the night.");
           // The estimate is worked out here from the listed price, never taken from the phone.
           const totalKes = stay && input.checkOut ? Number(listing.price_kes) * nightsBetween(input.checkIn, input.checkOut) : undefined;
           const { handleRequest } = await import("@/lib/cloud-services/booking-create.server");
@@ -78,7 +81,7 @@ export const Route = createFileRoute("/api/public/bookings")({
             listingId: input.listingId,
             type: input.type,
             checkIn: input.checkIn,
-            ...(stay ? { checkOut: input.checkOut, guests: input.guests ?? 1, totalKes } : { message: `Preferred time: ${input.time}` }),
+            ...(stay ? { checkOut: input.checkOut, guests: input.guests ?? 1, totalKes } : { message: `Preferred time: ${input.time}${service ? `\nPlace: ${input.place}` : ""}` }),
           });
           const created = payload["data"] as { id?: unknown; status?: unknown } | undefined;
           if (status === 200 && typeof created?.id === "string") return { id: created.id, status: String(created.status ?? "requested") };

@@ -26,7 +26,9 @@ export const Booking = z.object({
 
 export const NewBooking = z.object({
   listingId: z.uuid(),
-  type: z.enum(["viewing", "short_stay"]),
+  type: z.enum(["viewing", "short_stay", "service"]),
+  /** Service requests: where the job is. */
+  place: z.string().trim().min(2).max(120).optional(),
   checkIn: day,
   checkOut: day.optional(),
   guests: z.number().int().min(1).max(12).optional(),

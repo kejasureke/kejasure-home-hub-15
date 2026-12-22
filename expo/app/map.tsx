@@ -8,11 +8,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/Chip";
 import { MapCanvas, mapAvailable } from "@/components/map/MapCanvas";
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
+import { useToast } from "@/components/ui/Toast";
 import { readable } from "@/lib/layout";
 import { formatKes, useListings, photoSource, placeLabel } from "@/lib/listings";
 import { mapFilters, mapPins, type MapFilter, type MapPin } from "@/lib/map-pins";
-import { sampleServices } from "@/lib/sample-services";
+import { allowLocation } from "@/lib/location";
+import { useServices } from "@/lib/services";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 
@@ -53,7 +56,7 @@ function PlaceCard({ pin }: { pin: MapPin }) {
   const provider = pin.provider;
   if (!provider) return null;
   return (
-    <View accessible accessibilityLabel={`${provider.name}, ${provider.category}, rated ${provider.rating}`} className="min-h-[72px] flex-row items-center gap-item bg-card p-item" style={frame}>
+    <View accessible accessibilityLabel={`${provider.name}, ${provider.category}, ${provider.reviews > 0 ? `rated ${provider.rating}` : "new on KejaSure"}`} className="min-h-[72px] flex-row items-center gap-item bg-card p-item" style={frame}>
       <View className="h-[48px] w-[48px] items-center justify-center rounded-control bg-muted">
         <Text className="text-[22px] leading-[30px]">{provider.avatar}</Text>
       </View>
@@ -63,7 +66,7 @@ function PlaceCard({ pin }: { pin: MapPin }) {
         </Text>
         <Text className="text-[15px] text-muted-foreground">{provider.category}</Text>
         <Text className="text-[13px] text-muted-foreground">
-          ⭐ {provider.rating} ({provider.reviews})
+          {provider.reviews > 0 ? `⭐ ${provider.rating} (${provider.reviews})` : "New on KejaSure"}
         </Text>
       </View>
     </View>
@@ -72,13 +75,16 @@ function PlaceCard({ pin }: { pin: MapPin }) {
 
 export default function MapScreen() {
   const listings = useListings();
+  const providers = useServices();
+  const toast = useToast();
+  const [showMe, setShowMe] = useState(false);
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   // On iPhone the header floats over the screen, so the filter row starts beneath it.
   const headerHeight = useHeaderHeight();
   const [filter, setFilter] = useState<MapFilter>("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const pins = useMemo(() => mapPins(listings, sampleServices, filter), [filter, listings]);
+  const pins = useMemo(() => mapPins(listings, providers, filter), [filter, listings, providers]);
   const selected = pins.find((pin) => pin.id === selectedId);
 
   const filters = (
@@ -128,7 +134,23 @@ export default function MapScreen() {
         {filters}
       </View>
       <View className="flex-1">
-        <MapCanvas pins={pins} onSelect={setSelectedId} />
+        <MapCanvas pins={pins} onSelect={setSelectedId} showMe={showMe} />
+        {showMe ? null : (
+          <View style={{ position: "absolute", right: space.margin, top: space.item }}>
+            <Button
+              variant="default"
+              accessibilityLabel="Show my location"
+              onPress={() => {
+                void allowLocation().then((refused) => {
+                  if (refused) toast.show({ message: refused });
+                  else setShowMe(true);
+                });
+              }}
+            >
+              My location
+            </Button>
+          </View>
+        )}
         {selected ? (
           <View style={{ position: "absolute", left: space.margin, right: space.margin, bottom: insets.bottom + space.item }}>
             <View style={readable}>

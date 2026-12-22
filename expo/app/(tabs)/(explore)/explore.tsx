@@ -17,7 +17,7 @@ import { segments } from "@/lib/home-state";
 import { readable, READABLE_WIDTH, useColumns } from "@/lib/layout";
 import { useListings } from "@/lib/listings";
 import { neighborhoodProfiles } from "@/lib/neighborhoods";
-import { sampleServices } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 
@@ -25,6 +25,7 @@ const countOf = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
 export default function ExploreScreen() {
   const listings = useListings();
+  const providers = useServices();
   const router = useRouter();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -33,7 +34,7 @@ export default function ExploreScreen() {
   const { session } = useSession();
   const isServices = segment === "Services";
   const inSegment = useMemo(() => listings.filter((l) => inExploreSegment(l, segment)), [segment, listings]);
-  const topRated = useMemo(() => [...sampleServices].sort((a, b) => b.rating - a.rating).slice(0, 4), []);
+  const topRated = useMemo(() => [...providers].sort((a, b) => b.rating - a.rating).slice(0, 4), [providers]);
   const grid = useColumns(150);
   const columns = Math.max(2, Math.min(grid.columns, 4));
   const inner = Math.min(grid.width * grid.columns + space.item * (grid.columns - 1), READABLE_WIDTH - space.margin * 2);
@@ -96,7 +97,7 @@ export default function ExploreScreen() {
                     label={cat.label}
                     icon={cat.icon}
                     width={tileWidth}
-                    count={countOf(sampleServices.filter((s) => s.category === cat.label).length, "provider")}
+                    count={countOf(providers.filter((s) => s.category === cat.label).length, "provider")}
                     onPress={() => open({ service: cat.label })}
                   />
                 ))}

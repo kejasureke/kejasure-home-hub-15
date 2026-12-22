@@ -10,6 +10,7 @@ import { Text } from "@/components/ui/Text";
 import { serviceRequestCopy, unlockLine } from "@/lib/request-copy";
 import type { ServiceProvider } from "@/lib/sample-services";
 import { siteUrl } from "@/lib/site";
+import { isLiveId } from "@/lib/listings";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 
@@ -58,7 +59,7 @@ export function ServiceCard({ provider, signedIn }: { provider: ServiceProvider;
             <Text numberOfLines={1} className="shrink text-[17px] font-semibold">
               {provider.name}
             </Text>
-            <Text className="text-[13px] font-semibold text-primary">{provider.tier}</Text>
+            {isLiveId(provider.id) ? null : <Text className="text-[13px] font-semibold text-primary">{provider.tier}</Text>}
           </View>
           <Text className="text-[15px] text-muted-foreground">
             {provider.category}
@@ -70,9 +71,10 @@ export function ServiceCard({ provider, signedIn }: { provider: ServiceProvider;
       <Text className="text-[15px] text-muted-foreground">{provider.description}</Text>
       <View className="flex-row flex-wrap items-center gap-item">
         <Text className="text-[13px] font-semibold">
-          ⭐ {provider.rating} <Text className="text-[13px] font-normal text-muted-foreground">({provider.reviews})</Text>
+          {provider.reviews > 0 ? `⭐ ${provider.rating} ` : "New on KejaSure"}
+          {provider.reviews > 0 ? <Text className="text-[13px] font-normal text-muted-foreground">({provider.reviews})</Text> : null}
         </Text>
-        <Text className="text-[13px] text-muted-foreground">🕒 {provider.responseSpeed}</Text>
+        {provider.responseSpeed ? <Text className="text-[13px] text-muted-foreground">🕒 {provider.responseSpeed}</Text> : null}
         <Text className="text-[13px] text-muted-foreground">📍 {provider.areaServed}</Text>
       </View>
       {provider.busyNow ? (

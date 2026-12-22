@@ -4,17 +4,15 @@ import { useSyncExternalStore } from "react";
 // Saved homes live on this phone, so they open without a signal or an account.
 const KEY = "kejasure.saved-homes";
 let ids: readonly string[] = [];
-let loaded = false;
+let ready: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 function emit() {
   listeners.forEach((listener) => listener());
 }
 
-function load() {
-  if (loaded) return;
-  loaded = true;
-  AsyncStorage.getItem(KEY)
+function load(): Promise<void> {
+  ready ??= AsyncStorage.getItem(KEY)
     .then((raw) => {
       if (!raw) return;
       const parsed: unknown = JSON.parse(raw);
@@ -26,10 +24,16 @@ function load() {
     .catch(() => {
       // Unreadable storage starts the list empty; saving again rewrites it.
     });
+  return ready;
+}
+
+/** The saved homes once the phone has read them: before that the list only looks empty. */
+export function readSavedIds(): Promise<readonly string[]> {
+  return load().then(() => ids);
 }
 
 function subscribe(listener: () => void) {
-  load();
+  void load();
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

@@ -78,6 +78,7 @@ export default function SettingsScreen() {
       {session ? (
         <Section title="Account">
           <Row label="Notifications" onPress={() => router.push("/notifications")} />
+          <Row label="Linked computers" onPress={() => router.push("/linked-computers")} />
           <Row label="Blocked users" onPress={() => router.push("/blocked")} />
           <Row label="Delete Account" destructive last onPress={() => router.push("/delete-account")} />
         </Section>

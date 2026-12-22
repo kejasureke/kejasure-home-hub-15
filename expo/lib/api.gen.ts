@@ -62,6 +62,17 @@ export function answerRequest(input: AnswerRequestInput): Promise<AnswerRequestO
   return api.patch<AnswerRequestOutput>(`/api/public/requests/${encodeURIComponent(String(id))}`, rest);
 }
 
+export interface ApproveComputerLinkInput {
+  id: string;
+  scan: string;
+}
+export interface ApproveComputerLinkOutput {
+  name: string;
+}
+export function approveComputerLink(input: ApproveComputerLinkInput): Promise<ApproveComputerLinkOutput> {
+  return api.post<ApproveComputerLinkOutput>(`/api/public/linked-computers`, input);
+}
+
 export interface BlockListingOwnerInput {
   listingId: string;
 }
@@ -86,7 +97,8 @@ export function cancelBooking(input: CancelBookingInput): Promise<CancelBookingO
 
 export interface CreateBookingInput {
   listingId: string;
-  type: "viewing" | "short_stay";
+  type: "viewing" | "short_stay" | "service";
+  place?: string;
   checkIn: string;
   checkOut?: string;
   guests?: number;
@@ -231,6 +243,20 @@ export function getMyProfile(): Promise<GetMyProfileOutput> {
   return api.get<GetMyProfileOutput>(`/api/public/me`);
 }
 
+export interface GetMyVerificationOutput {
+  idVerified: boolean;
+  businessVerified: boolean;
+  checks: {
+    tier: string;
+    status: string;
+    reason: string | null;
+    createdAt: string;
+  }[];
+}
+export function getMyVerification(): Promise<GetMyVerificationOutput> {
+  return api.get<GetMyVerificationOutput>(`/api/public/verification`);
+}
+
 export interface ListBlockedPeopleOutput {
   blocks: {
     id: string;
@@ -277,6 +303,17 @@ export interface ListIncomingRequestsOutput {
 }
 export function listIncomingRequests(): Promise<ListIncomingRequestsOutput> {
   return api.get<ListIncomingRequestsOutput>(`/api/public/requests`);
+}
+
+export interface ListLinkedComputersOutput {
+  computers: {
+    id: string;
+    name: string;
+    lastActiveAt: string | null;
+  }[];
+}
+export function listLinkedComputers(): Promise<ListLinkedComputersOutput> {
+  return api.get<ListLinkedComputersOutput>(`/api/public/linked-computers`);
 }
 
 export interface ListListingAlertsOutput {
@@ -344,6 +381,27 @@ export function listLiveHomes(): Promise<ListLiveHomesOutput> {
   return api.get<ListLiveHomesOutput>(`/api/public/homes`);
 }
 
+export interface ListLiveServicesOutput {
+  services: {
+    id: string;
+    name: string;
+    category: string;
+    areaServed: string;
+    description: string;
+    priceKes: number;
+    busyNow: boolean;
+    jobCapacity: number;
+    verified: boolean;
+    boostKind: string | null;
+    subServices: string[];
+    lat: number | null;
+    lng: number | null;
+  }[];
+}
+export function listLiveServices(): Promise<ListLiveServicesOutput> {
+  return api.get<ListLiveServicesOutput>(`/api/public/services`);
+}
+
 export interface ListMessagesInput {
   id: string;
 }
@@ -384,6 +442,23 @@ export interface ListMyBookingsOutput {
 }
 export function listMyBookings(): Promise<ListMyBookingsOutput> {
   return api.get<ListMyBookingsOutput>(`/api/public/bookings`);
+}
+
+export interface ListMyDisputesOutput {
+  disputes: {
+    id: string;
+    category: string;
+    description: string | null;
+    status: string;
+    resolution: string | null;
+    bookingType: string | null;
+    listingTitle: string | null;
+    estate: string | null;
+    createdAt: string;
+  }[];
+}
+export function listMyDisputes(): Promise<ListMyDisputesOutput> {
+  return api.get<ListMyDisputesOutput>(`/api/public/disputes`);
 }
 
 export interface ListMyListingsOutput {
@@ -473,6 +548,19 @@ export function markNotificationRead(input: MarkNotificationReadInput): Promise<
   return api.patch<MarkNotificationReadOutput>(`/api/public/notifications/${encodeURIComponent(String(id))}`, rest).then((data) => _knownEnums(data, {"props":{"read":{"enum":[true]}}}) as MarkNotificationReadOutput);
 }
 
+export interface OpenDisputeInput {
+  bookingId: string;
+  category: string;
+  description?: string;
+}
+export interface OpenDisputeOutput {
+  id: string;
+  status: string;
+}
+export function openDispute(input: OpenDisputeInput): Promise<OpenDisputeOutput> {
+  return api.post<OpenDisputeOutput>(`/api/public/disputes`, input);
+}
+
 export interface RemoveListingPhotoInput {
   id: string;
   photoId: string;
@@ -519,6 +607,24 @@ export function requestLoginCode(input: RequestLoginCodeInput): Promise<RequestL
   return api.post<RequestLoginCodeOutput>(`/api/public/login-code`, input);
 }
 
+export interface RescheduleBookingInput {
+  id: string;
+  checkIn: string;
+  checkOut?: string;
+  time?: string;
+}
+export interface RescheduleBookingOutput {
+  id: string;
+  checkIn: string | null;
+  checkOut: string | null;
+  totalKes: number | null;
+  time: string | null;
+}
+export function rescheduleBooking(input: RescheduleBookingInput): Promise<RescheduleBookingOutput> {
+  const { id, ...rest } = input;
+  return api.put<RescheduleBookingOutput>(`/api/public/bookings/${encodeURIComponent(String(id))}`, rest);
+}
+
 export interface RevealConversationPhoneInput {
   id: string;
 }
@@ -548,6 +654,23 @@ export function sendMessage(input: SendMessageInput): Promise<SendMessageOutput>
   return api.post<SendMessageOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/messages`, rest);
 }
 
+export interface SubmitVerificationInput {
+  kind: "id" | "business";
+  document: "national_id" | "passport" | "business_cert" | "cr12";
+  idNumber?: string;
+  firstName: string;
+  lastName: string;
+  selfie: string;
+  front: string;
+  back?: string;
+}
+export interface SubmitVerificationOutput {
+  status: string;
+}
+export function submitVerification(input: SubmitVerificationInput): Promise<SubmitVerificationOutput> {
+  return api.post<SubmitVerificationOutput>(`/api/public/verification`, input);
+}
+
 export interface UnblockPersonInput {
   id: string;
 }
@@ -557,6 +680,17 @@ export interface UnblockPersonOutput {
 export function unblockPerson(input: UnblockPersonInput): Promise<UnblockPersonOutput> {
   const { id, ...rest } = input;
   return api.delete<UnblockPersonOutput>(`/api/public/blocks/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"unblocked":{"enum":[true]}}}) as UnblockPersonOutput);
+}
+
+export interface UnlinkComputerInput {
+  id: string;
+}
+export interface UnlinkComputerOutput {
+  unlinked: true | "__unknown__";
+}
+export function unlinkComputer(input: UnlinkComputerInput): Promise<UnlinkComputerOutput> {
+  const { id, ...rest } = input;
+  return api.delete<UnlinkComputerOutput>(`/api/public/linked-computers/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"unlinked":{"enum":[true]}}}) as UnlinkComputerOutput);
 }
 
 export interface UpdateMyListingInput {

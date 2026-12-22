@@ -9,10 +9,14 @@ import { DateField, EmptyState } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
-import { useSession } from "@/lib/account";
+import { reasonFor, useSession } from "@/lib/account";
+import { createBooking } from "@/lib/api.gen";
+import { dayKey } from "@/lib/bookings";
+import { success } from "@/lib/haptics";
+import { isLiveId } from "@/lib/listings";
 import { readable } from "@/lib/layout";
 import { serviceRequestCopy, slotIsPast, timeSlots, unlockLine } from "@/lib/request-copy";
-import { sampleServices } from "@/lib/sample-services";
+import { useServices } from "@/lib/services";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -34,12 +38,15 @@ export default function ServiceRequestScreen() {
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useSession();
-  const provider = sampleServices.find((s) => s.id === id);
+  const providers = useServices();
+  const provider = providers.find((s) => s.id === id);
   const [day, setDay] = useState(() => new Date());
   const [time, setTime] = useState("");
   const [location, setLocation] = useState("");
   const [step, setStep] = useState<"details" | "confirm">("details");
   const [problem, setProblem] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
   if (!provider) {
     return (
@@ -60,6 +67,19 @@ export default function ServiceRequestScreen() {
           title="Sign in free to send your request"
           description={unlockLine(copy)}
           action={{ label: "Sign in", onPress: () => router.push("/sign-in") }}
+        />
+      </View>
+    );
+  }
+
+  if (sent) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: "center" }}>
+        {title}
+        <EmptyState
+          title="Request sent"
+          description={`${provider.name} has 2 hours to answer. You'll see the reply in My Bookings and your notifications.`}
+          action={{ label: "See My Bookings", onPress: () => router.replace("/my-bookings") }}
         />
       </View>
     );
@@ -90,7 +110,7 @@ export default function ServiceRequestScreen() {
                   {provider.price ? ` · ${provider.price}` : ""}
                 </Text>
               </View>
-              <Text className="text-[13px] font-medium text-primary">⭐ {provider.rating}</Text>
+              {provider.reviews > 0 ? <Text className="text-[13px] font-medium text-primary">⭐ {provider.rating}</Text> : null}
             </View>
 
             {provider.busyNow ? (
@@ -194,12 +214,26 @@ export default function ServiceRequestScreen() {
             </View>
             {problem ? <Text className="text-center text-[15px] text-destructive">{problem}</Text> : null}
             <Button
-              onPress={() =>
-                // Only the website's example providers are on the phone so far, and they cannot receive requests.
-                setProblem("This is a sample provider. Requests open on live providers who joined KejaSure.")
-              }
+              disabled={sending}
+              className={sending ? "opacity-50" : ""}
+              onPress={() => {
+                // The website's example providers cannot receive requests; only providers who published from an account can.
+                if (!isLiveId(provider.id)) {
+                  setProblem("This is a sample provider. Requests open on live providers who joined KejaSure.");
+                  return;
+                }
+                setSending(true);
+                setProblem(null);
+                createBooking({ listingId: provider.id, type: "service", checkIn: dayKey(day), time, place: location.trim() })
+                  .then(() => {
+                    success();
+                    setSent(true);
+                  })
+                  .catch((error: unknown) => setProblem(reasonFor(error, "Your request could not be sent. Try again.")))
+                  .finally(() => setSending(false));
+              }}
             >
-              Send request
+              {sending ? "Sending…" : "Send request"}
             </Button>
             <Button variant="tinted" onPress={() => setStep("details")}>
               Go Back

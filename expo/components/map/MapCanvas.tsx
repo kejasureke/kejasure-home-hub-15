@@ -16,7 +16,7 @@ export const mapAvailable = maps !== null && (Platform.OS === "ios" || (Platform
 const camera = { coordinates: mapCentre, zoom: 11.5 };
 
 /** Apple Maps on iPhone, Google Maps on Android, with one pin per home or provider. */
-export function MapCanvas({ pins, onSelect }: { pins: MapPin[]; onSelect: (id: string | null) => void }) {
+export function MapCanvas({ pins, onSelect, showMe = false }: { pins: MapPin[]; onSelect: (id: string | null) => void; showMe?: boolean }) {
   const colors = useThemeColors();
   if (!maps || !mapAvailable) return null;
   if (Platform.OS === "ios") {
@@ -25,7 +25,8 @@ export function MapCanvas({ pins, onSelect }: { pins: MapPin[]; onSelect: (id: s
         style={{ flex: 1 }}
         cameraPosition={camera}
         colorScheme={maps.AppleMaps.MapColorScheme.DARK}
-        uiSettings={{ compassEnabled: true, myLocationButtonEnabled: false, scaleBarEnabled: false, togglePitchEnabled: false }}
+        properties={{ isMyLocationEnabled: showMe }}
+        uiSettings={{ compassEnabled: true, myLocationButtonEnabled: showMe, scaleBarEnabled: false, togglePitchEnabled: false }}
         markers={pins.map((pin) => ({
           id: pin.id,
           coordinates: { latitude: pin.latitude, longitude: pin.longitude },
@@ -43,7 +44,8 @@ export function MapCanvas({ pins, onSelect }: { pins: MapPin[]; onSelect: (id: s
       style={{ flex: 1 }}
       cameraPosition={camera}
       colorScheme={maps.GoogleMaps.MapColorScheme.DARK}
-      uiSettings={{ compassEnabled: true, myLocationButtonEnabled: false, mapToolbarEnabled: false, zoomControlsEnabled: false }}
+      properties={{ isMyLocationEnabled: showMe }}
+      uiSettings={{ compassEnabled: true, myLocationButtonEnabled: showMe, mapToolbarEnabled: false, zoomControlsEnabled: false }}
       markers={pins.map((pin) => ({
         id: pin.id,
         coordinates: { latitude: pin.latitude, longitude: pin.longitude },

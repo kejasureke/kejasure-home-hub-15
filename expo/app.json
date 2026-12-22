@@ -41,13 +41,35 @@
         "expo-image-picker",
         {
           "photosPermission": "KejaSure needs your photos so you can add pictures to your listing.",
-          "cameraPermission": false,
+          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer and to photograph your ID and selfie for verification.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "KejaSure uses the camera to scan the code that links your computer and to photograph your ID and selfie for verification.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "KejaSure uses your location to pin your listing on the map and to show where you are on the Map screen.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false,
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
         }
       ]
     ],
     "android": {
-      "package": "app.kejasureapp.w9w642"
+      "package": "app.kejasureapp.w9w642",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A6B3C"
+      }
     }
   }
 }

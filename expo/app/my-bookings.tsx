@@ -26,6 +26,8 @@ import {
 } from "@/lib/bookings";
 import { readable } from "@/lib/layout";
 import { formatKes, photoSource } from "@/lib/listings";
+import { readNotes } from "@/lib/phone-notes";
+import { noteSummary, type ViewingNote } from "@/lib/viewing-notes";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +64,7 @@ export default function MyBookingsScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [asking, setAsking] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState<string | null>(null);
+  const [notes, setNotes] = useState<Record<string, ViewingNote>>({});
 
   const load = useCallback(
     () =>
@@ -76,10 +79,22 @@ export default function MyBookingsScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      void readNotes().then(setNotes);
       if (signedIn) void load();
       else setBookings(null);
     }, [signedIn, load]),
   );
+
+  const openNote = (b: Booking) =>
+    router.push({
+      pathname: "/viewing-note/[id]",
+      params: {
+        id: b.id,
+        title: b.listingTitle ?? "Viewing",
+        place: [b.estate, b.county].filter(Boolean).join(", "),
+        date: shortDay(b.checkIn),
+      },
+    });
 
   if (!sessionLoading && !signedIn) {
     return (
@@ -230,16 +245,72 @@ export default function MyBookingsScreen() {
                 </View>
               </View>
             ) : open ? (
+              <View className="gap-stack">
+                <View className="flex-row gap-stack">
+                  {state === "accepted" ? (
+                    <Button className="flex-1" onPress={() => router.navigate("/chats")}>
+                      Chat
+                    </Button>
+                  ) : (
+                    <Button
+                      className="flex-1"
+                      accessibilityLabel={`Reschedule ${item.listingTitle ?? "request"}`}
+                      onPress={() =>
+                        router.push({
+                          pathname: "/reschedule/[id]",
+                          params: {
+                            id: item.id,
+                            type: item.type,
+                            ...(item.checkIn ? { checkIn: item.checkIn } : {}),
+                            ...(item.checkOut ? { checkOut: item.checkOut } : {}),
+                            ...(item.time ? { time: item.time } : {}),
+                            ...(item.listingTitle ? { title: item.listingTitle } : {}),
+                          },
+                        })
+                      }
+                    >
+                      Reschedule
+                    </Button>
+                  )}
+                  <Button variant="tinted" className="flex-1" onPress={() => setAsking(item.id)}>
+                    Cancel booking
+                  </Button>
+                </View>
+                {state === "accepted" && kind === "viewing" ? (
+                  <View className="flex-row gap-stack">
+                    <Button variant="tinted" className="flex-1" onPress={() => openNote(item)}>
+                      {notes[item.id] ? "My viewing notes" : "Add viewing notes"}
+                    </Button>
+                    <Button
+                      variant="tinted"
+                      className="flex-1"
+                      onPress={() => router.push({ pathname: "/move-in/[id]", params: { id: item.listingId, ...(item.listingTitle ? { title: item.listingTitle } : {}) } })}
+                    >
+                      Move-in checklist
+                    </Button>
+                  </View>
+                ) : null}
+              </View>
+            ) : state === "completed" ? (
               <View className="flex-row gap-stack">
-                {state === "accepted" ? (
-                  <Button className="flex-1" onPress={() => router.navigate("/chats")}>
-                    Chat
+                {kind === "service" ? null : (
+                  <Button
+                    className="flex-1"
+                    accessibilityLabel={`Review ${item.listingTitle ?? "this place"}`}
+                    onPress={() => router.push({ pathname: "/review/[id]", params: { id: item.listingId, ...(item.listingTitle ? { title: item.listingTitle } : {}) } })}
+                  >
+                    {kind === "stay" ? "Review your stay" : "Write a review"}
+                  </Button>
+                )}
+                {kind === "viewing" ? (
+                  <Button variant="tinted" className="flex-1" onPress={() => openNote(item)}>
+                    {notes[item.id] ? "My viewing notes" : "Add viewing notes"}
                   </Button>
                 ) : null}
-                <Button variant="tinted" className="flex-1" onPress={() => setAsking(item.id)}>
-                  Cancel booking
-                </Button>
               </View>
+            ) : null}
+            {notes[item.id] && noteSummary(notes[item.id] ?? { checks: {} }) ? (
+              <Text className="text-[13px] text-muted-foreground">Your notes: {noteSummary(notes[item.id] ?? { checks: {} })}</Text>
             ) : null}
           </View>
         );
