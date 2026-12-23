@@ -2777,6 +2777,56 @@
       }
     },
     {
+      "name": "scamCheck",
+      "method": "GET",
+      "path": "/api/public/scam-check",
+      "file": "src/routes/api/public/scam-check.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "pattern": "^254[17]\\d{8}$"
+          },
+          "listingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reports": {
+            "type": "number"
+          },
+          "topReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "reports",
+          "topReason",
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "sendMessage",
       "method": "POST",
       "path": "/api/public/conversations/$id/messages",
@@ -3350,6 +3400,7 @@
     "src/routes/api/public/requests.$id.ts": "sha256:70f7d2ed3226297e2c84c521a356cb80a27c0bf222f3fa9653a5308933075c7b",
     "src/routes/api/public/requests.ts": "sha256:3598009881ae63a90e7c0d331e73133bbff6ad6d76b48ea0f2c1f9c4d9b9bc1d",
     "src/routes/api/public/reviews.ts": "sha256:8ac1ec236f906ef2f38b695076b65afc338331e59defd9ce21f08bf7cab0ca22",
+    "src/routes/api/public/scam-check.ts": "sha256:3eaac04521034b2d8ce1a11f9232829e4cc2899a306067fbcc58fcc25a716d11",
     "src/routes/api/public/services.ts": "sha256:078bab3c2c9a0262991b2ebeacf1567b0503dfa388f02c0fc6ce7bd13bec4838",
     "src/routes/api/public/verification.ts": "sha256:6c55a184b870e920e3f1669cea20aeece01cd823150cc772c4b36451c78754e4",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"

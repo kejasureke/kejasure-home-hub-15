@@ -51,6 +51,7 @@ export const menu = [
   { key: "notifications", label: "Notifications", subtitle: "Replies, alerts and updates", href: "/notifications" },
   { key: "alerts", label: "New Listing Alerts", subtitle: "Get told when a home that fits is listed", href: "/listing-alerts" },
   { key: "prices", label: "Price Drop Alerts", subtitle: "Saved homes that got cheaper", href: "/price-alerts" },
+  { key: "scam", label: "Scam Check", subtitle: "Check a number or listing before you pay", href: "/scam-check" },
   { key: "disputes", label: "Disputes & Safety", subtitle: "Report an issue with a booking", href: "/disputes" },
   { key: "neighborhood", label: "Neighborhood Safety", subtitle: "Area scores & insights", href: "/area-intel" },
   { key: "searches", label: "Saved Searches", subtitle: "Manage alerts & filters", href: "/saved-searches" },

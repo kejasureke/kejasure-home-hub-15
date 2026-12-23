@@ -131,6 +131,7 @@ export default function RootLayout() {
                       <Stack.Screen name="review/[id]" options={{ presentation: "modal", headerShown: true, title: "Write a review" }} />
                       <Stack.Screen name="blocked" options={{ headerShown: true, title: "Blocked users" }} />
                       <Stack.Screen name="listing-alerts" options={{ headerShown: true, title: "New Listing Alerts" }} />
+                      <Stack.Screen name="scam-check" options={{ headerShown: true, title: "Scam check" }} />
                       <Stack.Screen name="disputes" options={{ headerShown: true, title: "Disputes & Safety" }} />
                       <Stack.Screen name="linked-computers" options={{ headerShown: true, title: "Linked computers" }} />
                       <Stack.Screen name="verification" options={{ headerShown: true, title: "Verification" }} />

@@ -646,6 +646,19 @@ export function revealConversationPhone(input: RevealConversationPhoneInput): Pr
   return api.post<RevealConversationPhoneOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/phone`, rest);
 }
 
+export interface ScamCheckInput {
+  phone?: string;
+  listingId?: string;
+}
+export interface ScamCheckOutput {
+  reports: number;
+  topReason: string | null;
+  removed: boolean;
+}
+export function scamCheck(input: ScamCheckInput = {}): Promise<ScamCheckOutput> {
+  return api.get<ScamCheckOutput>(`/api/public/scam-check` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface SendMessageInput {
   id: string;
   body: string;

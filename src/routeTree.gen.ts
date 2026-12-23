@@ -37,6 +37,7 @@ import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/
 import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
 import { Route as ApiPublicRequestsRouteImport } from './routes/api/public/requests'
 import { Route as ApiPublicReviewsRouteImport } from './routes/api/public/reviews'
+import { Route as ApiPublicScamCheckRouteImport } from './routes/api/public/scam-check'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
 import { Route as ApiPublicVerificationRouteImport } from './routes/api/public/verification'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -196,6 +197,11 @@ const ApiPublicReviewsRoute = ApiPublicReviewsRouteImport.update({
   path: '/api/public/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicScamCheckRoute = ApiPublicScamCheckRouteImport.update({
+  id: '/api/public/scam-check',
+  path: '/api/public/scam-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicServicesRoute = ApiPublicServicesRouteImport.update({
   id: '/api/public/services',
   path: '/api/public/services',
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/scam-check': typeof ApiPublicScamCheckRoute
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/verification': typeof ApiPublicVerificationRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -366,6 +373,7 @@ export interface FileRoutesByTo {
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/scam-check': typeof ApiPublicScamCheckRoute
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/verification': typeof ApiPublicVerificationRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -414,6 +422,7 @@ export interface FileRoutesById {
   '/api/public/reports': typeof ApiPublicReportsRoute
   '/api/public/requests': typeof ApiPublicRequestsRouteWithChildren
   '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/scam-check': typeof ApiPublicScamCheckRoute
   '/api/public/services': typeof ApiPublicServicesRoute
   '/api/public/verification': typeof ApiPublicVerificationRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -463,6 +472,7 @@ export interface FileRouteTypes {
     | '/api/public/reports'
     | '/api/public/requests'
     | '/api/public/reviews'
+    | '/api/public/scam-check'
     | '/api/public/services'
     | '/api/public/verification'
     | '/api/public/version'
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/api/public/reports'
     | '/api/public/requests'
     | '/api/public/reviews'
+    | '/api/public/scam-check'
     | '/api/public/services'
     | '/api/public/verification'
     | '/api/public/version'
@@ -557,6 +568,7 @@ export interface FileRouteTypes {
     | '/api/public/reports'
     | '/api/public/requests'
     | '/api/public/reviews'
+    | '/api/public/scam-check'
     | '/api/public/services'
     | '/api/public/verification'
     | '/api/public/version'
@@ -605,6 +617,7 @@ export interface RootRouteChildren {
   ApiPublicReportsRoute: typeof ApiPublicReportsRoute
   ApiPublicRequestsRoute: typeof ApiPublicRequestsRouteWithChildren
   ApiPublicReviewsRoute: typeof ApiPublicReviewsRoute
+  ApiPublicScamCheckRoute: typeof ApiPublicScamCheckRoute
   ApiPublicServicesRoute: typeof ApiPublicServicesRoute
   ApiPublicVerificationRoute: typeof ApiPublicVerificationRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -807,6 +820,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/reviews'
       fullPath: '/api/public/reviews'
       preLoaderRoute: typeof ApiPublicReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/scam-check': {
+      id: '/api/public/scam-check'
+      path: '/api/public/scam-check'
+      fullPath: '/api/public/scam-check'
+      preLoaderRoute: typeof ApiPublicScamCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/services': {
@@ -1103,6 +1123,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicReportsRoute: ApiPublicReportsRoute,
   ApiPublicRequestsRoute: ApiPublicRequestsRouteWithChildren,
   ApiPublicReviewsRoute: ApiPublicReviewsRoute,
+  ApiPublicScamCheckRoute: ApiPublicScamCheckRoute,
   ApiPublicServicesRoute: ApiPublicServicesRoute,
   ApiPublicVerificationRoute: ApiPublicVerificationRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

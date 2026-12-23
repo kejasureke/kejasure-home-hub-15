@@ -1783,6 +1783,14 @@ export type Database = {
         Args: { _type: Database["public"]["Enums"]["booking_type"] }
         Returns: string
       }
+      scam_check: {
+        Args: { _listing?: string; _phone?: string }
+        Returns: {
+          removed: boolean
+          reports: number
+          top_reason: string
+        }[]
+      }
       service_status: {
         Args: { _ids: string[] }
         Returns: {

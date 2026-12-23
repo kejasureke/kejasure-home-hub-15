@@ -26,6 +26,7 @@ const menuGlyphs: Record<MenuKey, Glyph> = {
   notifications: { sf: "bell", android: "notifications" },
   alerts: { sf: "bell.badge", android: "notification_add" },
   prices: { sf: "tag", android: "sell" },
+  scam: { sf: "shield.lefthalf.filled", android: "security" },
   disputes: { sf: "exclamationmark.shield", android: "gpp_maybe" },
   verification: { sf: "checkmark.shield", android: "verified_user" },
   neighborhood: { sf: "mappin.and.ellipse", android: "location_on" },
